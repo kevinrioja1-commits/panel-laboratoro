@@ -34,7 +34,7 @@ import h5py
 import numpy as np
 
 PANEL = "http://127.0.0.1:8765"
-BASE = r"C:\Proyectos\Osciloscopio"
+BASE = r"C:\Proyectos Local\Osciloscopio"
 RESULTADOS = []                      # (grupo, prueba, estado, detalle)
 
 

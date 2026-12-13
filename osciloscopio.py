@@ -59,7 +59,7 @@ CANAL = {
     "etiqueta": ("DISPlay:SIGNal:LABel? C{c}", None, str),       # la que se pone en el osciloscopio (p. ej. Icab)
 }
 N_CANALES = 4
-DATALOGGER = r"C:\Proyectos\_HERRAMIENTAS\Osciloscopio_datalogger\datalogger.py"
+DATALOGGER = r"C:\Proyectos Local\_HERRAMIENTAS\Osciloscopio_datalogger\datalogger.py"
 # Vista en vivo del osciloscopio sin ensayo ni registro (2026-11-04): un datalogger a un fichero TEMPORAL, para ver el
 # osciloscopio en En vivo y, al pararla, ampliar sus puntos reales o guardar un tramo. Se borra al empezar otra vista o
 # al arrancar el panel.
@@ -520,7 +520,12 @@ class Osciloscopio:
             for k, v in (cambios.get(grupo) or {}).items():
                 if k not in tabla or tabla[k][1] is None:
                     raise ValueError(f"{grupo}.{k} no se puede cambiar desde el panel")
-                ordenes.append((f"{grupo}.{k}", tabla[k][1].format(_seguro(v))))
+                plantilla = tabla[k][1]
+                if grupo == "disparo" and k == "nivel_V":
+                    fuente = (cambios.get("disparo") or {}).get("fuente") or \
+                        ((base or self.estado or {}).get("disparo") or {}).get("fuente")
+                    plantilla = _cmd_nivel(fuente)[1]
+                ordenes.append((f"{grupo}.{k}", plantilla.format(_seguro(v))))
         for c, campos in (cambios.get("canales") or {}).items():
             if not 1 <= int(c) <= N_CANALES:
                 raise ValueError(f"canal {c} no existe")
@@ -583,6 +588,8 @@ class Osciloscopio:
             if partes[1] not in tabla:
                 raise ValueError(f"campo desconocido: {clave}")
             consulta, plantilla, tipo = tabla[partes[1]]
+            if clave == "disparo.nivel_V":
+                consulta, plantilla = _cmd_nivel(((self.estado or {}).get("disparo") or {}).get("fuente"))
         else:
             raise ValueError(f"campo desconocido: {clave}")
         if plantilla is None:
@@ -1014,6 +1021,9 @@ class Osciloscopio:
         if abs(div - round(div)) > 1e-9:
             raise ValueError(f"{sr:g} Sa/s no divide exactamente 5 GSa/s: el osciloscopio interpolaría y no hay "
                              "continuidad garantizada")
+        if sr < 5e3:     # 9-nov: mínimo medido en Roll (a 2 y 1 kSa/s el datalogger se quedaba colgado)
+            raise ValueError(f"{sr:g} Sa/s está por debajo del mínimo que admite el osciloscopio en Roll "
+                             "(5 kSa/s, medido el 9-nov)")
         if sr * len(canales) > 12.5e6:
             raise ValueError(f"{sr * len(canales) / 1e6:g} MSa/s en total supera el máximo medido (~12,5 MSa/s). "
                              f"Con {len(canales)} canales, como mucho {12.5 / len(canales):g} MSa/s por canal")
@@ -1045,7 +1055,7 @@ class Osciloscopio:
                                "canales": [f"C{c}" for c in canales], "muestreo_Sa_s": sr, "duracion_s": duracion,
                                "osciloscopio_al_empezar": actual}, f, ensure_ascii=False, indent=1)
             else:
-                carpeta_vieja = os.path.join(r"C:\Proyectos\Osciloscopio", proyecto or "")
+                carpeta_vieja = os.path.join(r"C:\Proyectos Local\Osciloscopio", proyecto or "")
                 os.makedirs(carpeta_vieja, exist_ok=True)
                 fichero = os.path.join(carpeta_vieja, time.strftime("datalogger_%Y%m%d_%H%M%S.h5"))
             self._cerrar(devolver_local=False)   # el datalogger abre su propia sesion
@@ -1311,10 +1321,25 @@ def _iguales(a, b):
     return str(a).strip().upper() == str(b).strip().upper()
 
 
+def _canal_nivel(fuente):
+    """Sufijo de TRIGger:EVENt1:LEVel<n>: el canal de la fuente del disparo (C2 -> 2). Otra fuente -> 1."""
+    f = str(fuente or "").strip().upper()
+    if len(f) == 2 and f[0] == "C" and f[1].isdigit() and 1 <= int(f[1]) <= N_CANALES:
+        return int(f[1])
+    return 1
+
+
+def _cmd_nivel(fuente):
+    n = _canal_nivel(fuente)
+    return f"TRIGger:EVENt1:LEVel{n}:VALue?", f"TRIGger:EVENt1:LEVel{n}:VALue {{}}"
+
+
 def _consultas():
     """Lista ordenada de (destino, consulta, tipo) para leer todo el estado."""
     out = [(("horizontal", k), q, t) for k, (q, _, t) in HORIZONTAL.items()]
     out += [(("disparo", k), q, t) for k, (q, _, t) in DISPARO.items()]
+    # el nivel de cada canal: nivel_V sera el del canal que sea la fuente (ver _leer_todo)
+    out += [(("disparo", f"_nivel_{c}"), f"TRIGger:EVENt1:LEVel{c}:VALue?", float) for c in range(2, N_CANALES + 1)]
     out += [(("canales", str(c), k), q.format(c=c), t) for c in range(1, N_CANALES + 1) for k, (q, _, t) in CANAL.items()]
     return out + [(("adquisiciones",), "ACQuire:CURRent?", float)]
 
@@ -1419,6 +1444,12 @@ def _leer_todo(o):
             est["canales"][destino[1]][destino[2]] = _valor(r, tipo)
         else:
             est[destino[0]][destino[1]] = _valor(r, tipo)
+    d = est["disparo"]
+    n = _canal_nivel(d.get("fuente"))
+    if n != 1 and d.get(f"_nivel_{n}") is not None:
+        d["nivel_V"] = d[f"_nivel_{n}"]        # el nivel que cuenta es el del canal de la fuente
+    for c in range(2, N_CANALES + 1):
+        d.pop(f"_nivel_{c}", None)
     est["avisos"] = coherencia(est["horizontal"])
     return est
 
