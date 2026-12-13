@@ -19,7 +19,7 @@ import threading
 import time
 import urllib.request
 
-PANEL = r"C:\Proyectos\_HERRAMIENTAS\Panel_laboratorio"
+PANEL = r"C:\Proyectos Local\_HERRAMIENTAS\Panel_laboratorio"
 
 
 def ok(nombre, cond, detalle="", res=None):

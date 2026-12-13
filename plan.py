@@ -21,6 +21,7 @@ Fase 4 (9-nov-2026, propuesta de coherencia aprobada): varias fuentes y condicio
     "spd.CH1", "spd.CH2" o "spd.CH3" (Siglent SPD3303X; CH3 solo on/off). {"tipo": "apagar", "fuente": "todo"}
     apaga todas las salidas de todas las fuentes.
   - "maximos_spd": {"V": 5, "I": 0.5}: techos del plan para la Siglent (obligatorio si la usa).
+  - «esperar» y «mantener» admiten "texto" (10-dic-2026): queda en el registro y en la página, sin marca aparte.
   - {"tipo": "esperar", "condicion": "cdaq.T0 >= 60", "max_s": 600, "si_no": "parar" | "seguir"}: espera a que una
     medida cumpla la condición (sin max_s: sin límite).
   - "guardas": ["cdaq.T0 >= 80", "ea.I > 2"]: si alguna se cumple en cualquier momento, se APAGA TODO y se para.
@@ -42,6 +43,7 @@ import time
 import operator
 
 import almacen
+import plan_bloques                      # 17-nov-2026 (banco): planes por bloques, desplegados a etapas
 import siglent_modelo as SM
 from fuente import ControlPerdido, EncendidoBloqueado
 
@@ -85,9 +87,12 @@ def describir(e):
     """Texto corto de una etapa (eventos de fuente.csv, resumen y pagina)."""
     t = e.get("tipo")
     f = _fuente(e)
+    # 10-dic-2026 (Kevin): «esperar» y «mantener» llevan su propio texto (antes hacía falta una marca aparte) y la espera
+    # dice sus dos salidas: la condición o «Siguiente»
+    pos_txt = f": {e['texto']}" if e.get("texto") and t in ("esperar", "mantener") else ""     # como «marca: texto»
     if t == "esperar":
         lim = f" (máx. {_hms(e['max_s'])}; si no, {'sigue' if e.get('si_no') == 'seguir' else 'PARA'})" if e.get("max_s") else ""
-        return f"esperar hasta {e['condicion']}{lim}"
+        return f"esperar hasta {e['condicion']} o «Siguiente»{lim}{pos_txt}"
     if f != "ea" and t in ("consignas", "rampa", "apagar"):
         if t == "apagar":
             return "apagar " + ("TODAS las salidas" if f == "todo" else f"Siglent {f[4:]}")
@@ -112,7 +117,7 @@ def describir(e):
         return (f"rampa {e['magnitud']} hasta {e['hasta']:g} {u} en pasos de {e['paso']:g} {u}"
                 f" durante {_hms(e['duracion_s'])}")
     if t == "mantener":
-        return f"mantener {_hms(e['duracion_s'])}" if e.get("duracion_s") else "mantener hasta pulsar Siguiente"
+        return (f"mantener {_hms(e['duracion_s'])}" if e.get("duracion_s") else "mantener hasta pulsar Siguiente") + pos_txt
     if t == "captura":
         return f"captura del osciloscopio «{e['nombre']}»"
     if t == "marca":
@@ -242,7 +247,7 @@ def _comprobar_ea(plan, topes, equipo, consignas_actuales, con_osc_registrando=F
                                    f"pasa el máximo del plan ({maximos[m]:g} {u}): fíjala en el plan antes de encender")
             if cuenta:
                 alcanzado[m] = max(alcanzado[m], k[m])
-        e["texto"] = e.get("texto") if t == "marca" else None
+        e["texto"] = e.get("texto") if t == "marca" else (str(e.get("texto") or "").strip() or None) if t in ("esperar", "mantener") else None
         e = {kk: v for kk, v in e.items() if v is not None}
         norm.append(e)
     if errores:
@@ -279,6 +284,10 @@ def comprobar(plan, topes, equipo, consignas_actuales, con_osc_registrando=False
     condiciones (None = no se comprueban); ea_conectada: si la fuente EA está conectada."""
     if not isinstance(plan, dict):
         raise ValueError("El plan no es válido")
+    try:
+        plan = plan_bloques.desplegar(plan)          # con «bloques»: las etapas de siempre + de qué bloque sale cada una
+    except ValueError as x:
+        raise ValueError("El plan no se puede usar:\n- " + str(x))
     p = copy.deepcopy(plan)
     errores = []
     etapas = p.get("etapas") or []
@@ -460,6 +469,8 @@ def comprobar(plan, topes, equipo, consignas_actuales, con_osc_registrando=False
     if not u["ea"] and not u["spd"] and not any(isinstance(e, dict) and e.get("tipo") == "apagar" for e in etapas):
         pass                             # un plan de solo esperas, marcas y capturas también vale
     if errores:
+        if p.get("origen") and not u["ea"]:      # (con la EA sus números de etapa son otros: se dejan como vienen)
+            errores = _errores_por_bloque(errores, p["origen"])
         raise ValueError("El plan no se puede usar:\n- " + "\n- ".join(dict.fromkeys(errores)))
     p["etapas"] = norm
     enciende_ea = bool(res_ea and res_ea["enciende"])
@@ -478,7 +489,46 @@ def comprobar(plan, topes, equipo, consignas_actuales, con_osc_registrando=False
     return p, {"duracion_s": duracion, "abierta": abierta, "alcanzado": alcanzado, "alcanzado_spd": alc_spd,
                "enciende": enciende_ea or enciende_spd, "enciende_ea": enciende_ea, "enciende_spd": enciende_spd,
                "usa_ea": u["ea"], "usa_spd": u["spd"], "guardas": guardas,
-               "texto": "; ".join(partes), "etapas": [describir(x) for x in norm]}
+               "texto": "; ".join(partes), "etapas": [describir(x) for x in norm],
+               "bloques": _resumen_bloques(p, norm)}
+
+
+def _errores_por_bloque(errores, origen):
+    """«Etapa 37: …» -> «Bloque «Escalones», paso 2 (vuelta 9, I = 0.45): …», una sola vez por paso."""
+    vistos, out = set(), []
+    for t in errores:
+        m = re.match(r"Etapa (\d+)", t)
+        if not m or not 1 <= int(m.group(1)) <= len(origen):
+            out.append(t)
+            continue
+        o = origen[int(m.group(1)) - 1]
+        clave = (o["bloque"], o["paso"], re.sub(r"[-+]?\d+(\.\d+)?", "#", t[m.end():]))
+        if clave in vistos:
+            continue
+        vistos.add(clave)
+        v = f" (vuelta {o['vuelta']}, {o['variable']} = {o['valor']:g})" if o.get("vuelta") else ""
+        out.append(f"Bloque «{o['nombre']}», paso {o['paso']}{v}" + t[m.end():])
+    return out
+
+
+def _resumen_bloques(p, norm):
+    """Para la página: una entrada por bloque (nombre, vueltas, etapas, duración y sus pasos descritos), o None."""
+    if not p.get("origen"):
+        return None
+    out = []
+    for nb, b in enumerate(p["bloques"], 1):
+        mias = [(o, e) for o, e in zip(p["origen"], norm) if o["bloque"] == nb]
+        o0 = mias[0][0] if mias else {}
+        vals = plan_bloques.valores(b["repetir"]) if "repetir" in b else None
+        d = {"nombre": o0.get("nombre") or str(b.get("nombre") or f"Bloque {nb}"), "etapas": len(mias),
+             "duracion_s": sum(e.get("duracion_s") or 0 for _, e in mias if e["tipo"] in ("mantener", "rampa")),
+             "vueltas": len(vals) if vals else None, "variable": b["repetir"]["variable"] if vals else None,
+             "valores": [vals[0], vals[-1]] if vals else None,
+             "pasos": [describir(e) for o, e in mias if (o["vuelta"] or 1) == (2 if vals and len(vals) > 1 else 1)]}
+        d["texto"] = (f"{d['nombre']}: " + (f"{d['vueltas']} vueltas ({d['variable']} = {vals[0]:g} … {vals[-1]:g}), " if vals else "")
+                      + f"{d['etapas']} etapas, {_hms(d['duracion_s'])}")
+        out.append(d)
+    return out
 
 
 def medidas_disponibles(ens):
@@ -521,7 +571,12 @@ def listar(proyecto):
 
 
 def leer(proyecto, nombre):
-    with open(os.path.join(_dir_planes(proyecto), almacen._limpio(nombre) + ".json"), encoding="utf-8") as fh:
+    # 27-nov-2026: un plan creado fuera del panel puede llevar en el nombre signos que _limpio quita (p. ej. «A+B») y no
+    # se podía abrir. Si el nombre tal cual es uno de los archivos de la carpeta (los que da listar), se abre ese.
+    d = _dir_planes(proyecto)
+    tal_cual = nombre + ".json"
+    archivo = tal_cual if os.path.isdir(d) and tal_cual in os.listdir(d) else almacen._limpio(nombre) + ".json"
+    with open(os.path.join(d, archivo), encoding="utf-8") as fh:
         return json.load(fh)
 
 
@@ -544,6 +599,9 @@ class _Saltar(Exception):
     """«Siguiente» pulsado en una pausa antes de una orden: se salta el resto de la etapa (p. ej. la rampa)."""
 
 
+GUARDA_SIN_DATO_S = 5.0      # segundos seguidos sin dato de una medida vigilada antes de que su guarda salte
+
+
 class Ejecucion:
     """Corre un plan ya comprobado dentro de un ensayo en marcha. La crea Ensayos.iniciar y la cierra Ensayos."""
 
@@ -553,6 +611,7 @@ class Ejecucion:
         u = usos(plan)
         self.usa_ea, self.usa_spd = u["ea"], u["spd"]
         self.guardas = [condicion(g) for g in plan.get("guardas") or []]
+        self._sin_dato = {}                  # medida de una guarda -> desde cuándo no tiene dato
         self.esperado_spd = {}               # {CH1: {"V", "I", "salida"}} lo que el plan dio a la Siglent
         self.a, self.plan, self.autor = a, plan, autor
         self.etapas = plan["etapas"]
@@ -615,6 +674,11 @@ class Ejecucion:
         return {"nombre": self.plan.get("nombre", ""), "estado": self.estado, "mensaje": self.mensaje,
                 "etapa": self.i + 1, "etapas": len(self.etapas), "texto": describir(e) if e else "",
                 "lista": [describir(x) for x in self.etapas],
+                # planes por bloques (17-nov): dónde está (bloque, vuelta, paso) y de qué bloque sale cada etapa
+                "situacion": plan_bloques.situacion(self.plan, self.i),
+                "origen": ([[o["bloque"], o["vuelta"], o["paso"]] for o in self.plan["origen"]] if self.plan.get("origen") else None),
+                "bloques": ([str(b.get("nombre") or f"Bloque {k}") for k, b in enumerate(self.plan["bloques"], 1)]
+                            if self.plan.get("origen") else None),
                 "transcurrido_etapa_s": round(ahora - self.t_etapa, 1) if self.t_etapa else None,
                 "queda_etapa_s": (round(self.restante_pausa, 1) if self.restante_pausa is not None else
                                   round(max(0.0, fin - ahora), 1) if fin else None),
@@ -794,12 +858,25 @@ class Ejecucion:
         return _medidas(self.ens).get(medida)
 
     def _guarda(self):
-        """Primera guarda que se cumple (texto con el valor) o None."""
+        """Primera guarda que se cumple (texto con el valor) o None.
+        17-nov-2026 (banco; al panel real el 30-nov): una guarda SIN DATO también salta. Antes, con el termopar abierto
+        o el equipo sin medir, el valor era None y la guarda dejaba de vigilar sin avisar. Ahora, si su medida lleva más
+        de GUARDA_SIN_DATO_S segundos seguidos sin dato, se da por cumplida (apagar todo y parar): no se puede vigilar
+        lo que no se mide."""
+        ahora = time.time()
+        falta = None
         for m, op, v in self.guardas:
             x = self._valor(m)
-            if x is not None and OPS[op](x, v):
+            if x is None:
+                t0 = self._sin_dato.setdefault(m, ahora)
+                if falta is None and ahora - t0 >= GUARDA_SIN_DATO_S:
+                    falta = (f"{m} SIN DATO desde hace {ahora - t0:.0f} s (termopar abierto o equipo sin medir): "
+                             f"la guarda {m} {op} {v:g} no puede vigilar")
+                continue
+            self._sin_dato.pop(m, None)
+            if OPS[op](x, v):
                 return f"{m} {op} {v:g} (vale {x:.4g})"
-        return None
+        return falta
 
     def _por_guarda(self, g):
         """Una guarda se ha cumplido: APAGAR TODO (todas las fuentes conectadas) y parar el plan."""
@@ -845,7 +922,7 @@ class Ejecucion:
         t0 = time.time()
         fin = t0 + e["max_s"] if e.get("max_s") else None
         self.fin_etapa = fin
-        self.mensaje = f"Esperando a que {e['condicion']}"
+        self.mensaje = (f"{e['texto']} · " if e.get("texto") else "") + f"Esperando a que {e['condicion']} (o pulsa «Siguiente»)"
         while True:
             x = self._valor(m)
             if x is not None and OPS[op](x, v):
@@ -886,7 +963,9 @@ class Ejecucion:
                 self._siguiente.clear()
                 self.t_etapa, self.fin_etapa, self._pausado_etapa = time.time(), None, 0.0
                 txt = describir(e)
-                self._anotar("plan", f"etapa {self.i + 1}/{len(self.etapas)}: {txt}")
+                sit = plan_bloques.situacion(self.plan, self.i)
+                donde = (f" [{sit['nombre']}" + (f" · vuelta {sit['vuelta']}/{sit['vueltas']}" if sit["vuelta"] else "") + "]") if sit else ""
+                self._anotar("plan", f"etapa {self.i + 1}/{len(self.etapas)}{donde}: {txt}")
                 h = {"etapa": self.i + 1, "texto": txt, "inicio": time.strftime("%Y-%m-%dT%H:%M:%S")}
                 self.historial.append(h)
                 try:
@@ -969,7 +1048,7 @@ class Ejecucion:
         if t == "mantener":
             if e.get("duracion_s"):
                 return self._esperar(e["duracion_s"])
-            self.estado, self.mensaje = "esperando usuario", "Mantener: pulsa Siguiente para seguir"
+            self.estado, self.mensaje = "esperando usuario", (f"{e['texto']} · pulsa Siguiente para seguir" if e.get("texto") else "Mantener: pulsa Siguiente para seguir")
             r = self._esperar(None)
             if self.estado == "esperando usuario":
                 self.estado = "en marcha"

@@ -232,7 +232,7 @@ def fase2():
     time.sleep(3)
     api("/api/cdaq/registro/parar", {}, error=True)
     if c == 200:
-        ruta = os.path.join(r"C:\Proyectos\Osciloscopio", r["ruta"], "cdaq.csv") if "ruta" in r else None
+        ruta = os.path.join(r"C:\Proyectos Local\Osciloscopio", r["ruta"], "cdaq.csv") if "ruta" in r else None
         if ruta and os.path.exists(ruta):
             filas = [l for l in open(ruta, encoding="utf-8") if not l.startswith("#")][1:]
             n0 = sum(1 for l in filas if l.split(",")[3])            # T0
@@ -259,7 +259,7 @@ def fase3():
     if c != 200:
         chk(g, "registro con TDMS: empieza", False, r)
         return
-    carpeta = os.path.join(r"C:\Proyectos\Osciloscopio", r["ruta"])
+    carpeta = os.path.join(r"C:\Proyectos Local\Osciloscopio", r["ruta"])
     p = os.path.join(carpeta, "cdaq_tensiones.tdms")
     ok = esperar(lambda: os.path.exists(p) and os.path.getsize(p) > 0, 5)
     n = None

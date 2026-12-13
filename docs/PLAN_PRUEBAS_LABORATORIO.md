@@ -29,7 +29,7 @@ Cada resultado se apunta en la tabla del paso. Al final se actualizan el estudio
 | # | Qué | Cómo / qué debería verse | Resultado |
 |---|---|---|---|
 | 0.1 | **El VI de LabVIEW del compañero está CERRADO** | Confirmarlo con él. Aquí no hay LabVIEW de desarrollo, pero sí el runtime 2026, que podría ejecutar un VI compilado. Comprobar: `tasklist /FI "IMAGENAME eq LabVIEW.exe"` y preguntar el nombre de su ejecutable. Mientras su VI tenga un módulo, el panel saldrá «ocupado» (decisión 1: el servidor es el único dueño) | |
-| 0.2 | Rama y versiones | `git -C C:\Proyectos\_HERRAMIENTAS\Panel_laboratorio status` limpio, en `feature/cdaq`. `python -c "import nidaqmx, importlib.metadata as m; print(m.version('nidaqmx'))"` → `1.7.0` | |
+| 0.2 | Rama y versiones | `git -C C:\Proyectos Local\_HERRAMIENTAS\Panel_laboratorio status` limpio, en `feature/cdaq`. `python -c "import nidaqmx, importlib.metadata as m; print(m.version('nidaqmx'))"` → `1.7.0` | |
 | 0.3 | Regresiones sin hardware siguen bien | `python pruebas\prueba_cdaq_sin_hardware.py` (95 OK) y `python pruebas\prueba_cdaq_servidor.py` (27 OK). Si el chasis ya está conectado, el bloque «driver real sin chasis» saldrá OMITIDA: es lo correcto | |
 
 ## 1. Conexión y NI MAX

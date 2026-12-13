@@ -29,6 +29,7 @@ from siglent import Siglent, config_por_defecto as spd_config_por_defecto
 from registro import Registro
 from detalle_osc import DetalleOsc
 from tramo import Tramos
+from compactador import Compactador
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 CONFIG = os.path.join(AQUI, "config.json")
@@ -71,7 +72,9 @@ class _Temperaturas:
     El cDAQ NO entra aquí (9-nov, pedido del usuario): puede medir a la vez que PicoLog y es un equipo aparte, con
     su historia (/api/cdaq/historia), su cdaq.csv en Registro, Ensayo y Tramo, y su sitio propio en En vivo."""
     def activa(self):
-        return tc if (tc.estado == "midiendo" or tc.grab) else pl
+        # 30-nov: «reconectando» (TC-08 sin respuesta, el panel reintenta solo) sigue siendo el TC-08: antes la
+        # página pasaba a mirar PicoLog y decía «Esperando lecturas…» sin explicar nada
+        return tc if (tc.estado in ("midiendo", "reconectando") or tc.grab) else pl
 
     def nombre(self):
         return "tc08" if self.activa() is tc else "picolog"
@@ -90,6 +93,57 @@ ensayos.tc = tc
 ensayos.daq = daq                  # 9-nov: el cDAQ, equipo aparte (su cdaq.csv en el ensayo)
 ensayos.spd = spd                  # 9-nov: la Siglent, segunda fuente (su siglent.csv en el ensayo)
 
+
+def _grabando():
+    """True si se está grabando algo (ensayo, registro de cualquier equipo, datalogger o vista del osciloscopio):
+    mientras tanto no se compacta nada (cargar disco y procesador puede dejar huecos en el registro)."""
+    return bool(ensayos.actual or osc.modo == "datalogger" or osc._datalogger_vivo() or fte.grab or daq.grab
+                or spd.grab or pl.grab or tc.grab)
+
+
+# 11-nov-2026: al terminar cada ensayo se compacta sin pérdida, en segundo plano (compactador.py). Se apaga con
+# «compactar_ensayos»: false en config.json
+compactador = Compactador(reg, _grabando, activo=cfg.get("compactar_ensayos", True))
+ensayos.compactador = compactador
+
+# 11-nov-2026 (pedido del usuario: una sola pestaña del panel). ARRANQUE identifica a este servidor: la página lo
+# recibe en /api/estado y, si cambia, es que el panel se ha reiniciado y se recarga sola. Al arrancar NO se abre otra
+# pestaña si el reinicio se pidió con /api/cerrar {"reinicio": true} o si una página ya abierta vuelve a conectar.
+ARRANQUE = time.time()
+PUERTO = cfg.get("puerto_panel", 8765)
+_PAGINA = {"vista": 0.0}
+
+
+def _marca_reinicio(puerto):
+    import tempfile
+    return os.path.join(tempfile.gettempdir(), f"panel_laboratorio_reinicio_{puerto}.flag")
+
+
+def abrir_navegador_si_hace_falta(puerto, espera_s=6.0, abrir=None):
+    """Abre el panel en el navegador solo si no hay ya una pestaña suya. Devuelve el hilo que lo decide."""
+    abrir = abrir or webbrowser.open
+
+    def decidir():
+        marca, pedido = _marca_reinicio(puerto), False
+        try:
+            pedido = os.path.exists(marca) and time.time() - os.path.getmtime(marca) < 600
+            if os.path.exists(marca):
+                os.remove(marca)
+        except OSError:
+            pass
+        if pedido:
+            return                             # reinicio pedido: la pestaña que hubiera se recarga sola
+        fin = time.time() + espera_s
+        while time.time() < fin:
+            if _PAGINA["vista"] >= ARRANQUE:
+                return                         # una pestaña ya abierta ha vuelto a conectar
+            time.sleep(0.25)
+        abrir(f"http://127.0.0.1:{puerto}")
+    h = threading.Thread(target=decidir, daemon=True, name="abrir-navegador")
+    h.start()
+    return h
+
+
 app = FastAPI(title="Panel de laboratorio")
 app.mount("/static", StaticFiles(directory=os.path.join(AQUI, "static")), name="static")
 
@@ -100,6 +154,8 @@ async def exigir_autor(request, call_next):
     # mande esa cabecera a 127.0.0.1 sin permiso (CORS), asi una web ajena no puede manejar los equipos.
     if request.method == "POST" and not request.headers.get("x-autor"):
         return JSONResponse(status_code=403, content={"detail": "Falta la cabecera X-Autor"})
+    if request.url.path == "/api/estado" and request.headers.get("referer"):
+        _PAGINA["vista"] = time.time()         # una página del panel abierta en un navegador (no un script)
     respuesta = await call_next(request)
     # que el navegador no guarde la pagina: si no, tras una mejora se seguia viendo la version vieja
     if request.url.path == "/" or request.url.path.startswith("/static"):
@@ -137,7 +193,27 @@ def estado():
             "temperaturas": {"fuente": temps.nombre(), "grabando": REG_TEMP["ruta"]},
             "cdaq": dict(daq.resumen(), grabando=REG_CDAQ["ruta"]),
             "siglent": dict(spd.resumen(), grabando=REG_SPD["ruta"]),
+            "compactador": compactador.resumen(),
+            "arranque": ARRANQUE,
             "registro": reg.ultimos(60)}
+
+
+@app.post("/api/ensayo/compactar")
+def ensayo_compactar(p: dict = Body(...), x_autor: str = Header(None)):
+    """{ruta}: carpeta de un ensayo o registro YA TERMINADO, relativa a C:\\Proyectos Local\\Osciloscopio. La pone en la
+    cola del compactador (sin pérdida; originales a la Papelera tras comparar). No empieza mientras se graba algo."""
+    def hacer():
+        ruta = os.path.normpath(os.path.join(almacen.BASE, str(p.get("ruta", ""))))
+        if not ruta.lower().startswith(almacen.BASE.lower() + os.sep) or not os.path.isdir(ruta):
+            raise ValueError("No existe esa carpeta dentro de " + almacen.BASE)
+        if ensayos.actual and os.path.normpath(ensayos.actual["ruta"]).lower() == ruta.lower():
+            raise RuntimeError("Ese ensayo está en marcha")
+        if not compactador.activo:
+            raise RuntimeError("La compactación está apagada en config.json («compactar_ensayos»)")
+        compactador.encolar(ruta)
+        reg.anotar(autor_de(x_autor), "ensayo", "compactar: carpeta en cola", {"ruta": ruta})
+        return compactador.resumen()
+    return ejecutar(hacer)
 
 
 @app.get("/api/registro")
@@ -145,7 +221,7 @@ def registro(n: int = 200):
     return reg.ultimos(n)
 
 
-CARPETA_CONTEXTO = cfg.get("carpeta_contexto", r"C:\Proyectos\Osciloscopio\Contexto Claude")
+CARPETA_CONTEXTO = cfg.get("carpeta_contexto", r"C:\Proyectos Local\Osciloscopio\Contexto Claude")
 
 
 @app.get("/api/contexto")
@@ -788,6 +864,10 @@ def al_cerrar():
     except Exception as e:
         reg.anotar("panel (cierre)", "ensayo", "error al cerrar", str(e))
     try:
+        compactador.cerrar()                     # una compactación a medias se corta (el original sigue intacto)
+    except Exception:
+        pass
+    try:
         tc.cerrar()                              # el TC-08 queda libre (si no, el proceso no terminaba)
     except Exception:
         pass
@@ -867,6 +947,21 @@ def plan_comprobar(p: dict = Body(...)):
     return ejecutar(hacer)
 
 
+@app.post("/api/plan/agrupar")
+def plan_agrupar(p: dict = Body(...)):
+    """{etapas}: los mismos pasos agrupados en bloques (lo que se repite, una vez), o bloques: null si no hay repetición."""
+    import plan_bloques
+    return ejecutar(lambda: {"bloques": plan_bloques.agrupar(p.get("etapas") or [])})
+
+
+@app.post("/api/plan/desplegar")
+def plan_desplegar(p: dict = Body(...)):
+    """{bloques}: las etapas, una a una, que salen de esos bloques. Solo despliega: no comprueba equipos ni máximos, para
+    que «Lista de etapas» funcione también con un plan que ahora no se puede iniciar (27-nov-2026)."""
+    import plan_bloques
+    return ejecutar(lambda: {"etapas": plan_bloques.desplegar({"bloques": p.get("bloques") or []})["etapas"]})
+
+
 @app.post("/api/ensayo/preparar")
 def ensayo_preparar(p: dict = Body(...), x_autor: str = Header(None)):
     """{proyecto, plan}: la pagina abierta abre «Ensayo… → Programado» con ese plan guardado y sus opciones, para
@@ -897,7 +992,7 @@ def ensayo_terminar(x_autor: str = Header(None)):
 
 @app.post("/api/abrir_carpeta")
 def abrir_carpeta(p: dict = Body(...)):
-    r"""Abre en el Explorador una carpeta de C:\Proyectos\Osciloscopio (p. ej. fotos\ del ensayo en curso)."""
+    r"""Abre en el Explorador una carpeta de C:\Proyectos Local\Osciloscopio (p. ej. fotos\ del ensayo en curso)."""
     ruta = os.path.realpath(os.path.join(almacen.BASE, p.get("rel", "")))
     base = os.path.realpath(almacen.BASE)
     # con separador: «...\OsciloscopioX» ya no pasa por estar dentro (revisión del 2026-11-04, hallazgo 17)
@@ -908,9 +1003,16 @@ def abrir_carpeta(p: dict = Body(...)):
 
 
 @app.post("/api/cerrar")
-def cerrar_panel(x_autor: str = Header(None)):
-    """Cierra el panel de forma ordenada (lo mismo que Ctrl+C en la consola)."""
-    reg.anotar(autor_de(x_autor), "panel", "cerrar panel")
+def cerrar_panel(p: dict = Body({}), x_autor: str = Header(None)):
+    """Cierra el panel de forma ordenada (lo mismo que Ctrl+C en la consola). Con {"reinicio": true} deja dicho que
+    se va a volver a arrancar: el siguiente arranque no abre otra pestaña (la que haya se recarga sola)."""
+    if (p or {}).get("reinicio"):
+        try:
+            with open(_marca_reinicio(PUERTO), "w") as fh:
+                fh.write(str(time.time()))
+        except OSError:
+            pass
+    reg.anotar(autor_de(x_autor), "panel", "cerrar panel" + (" (para reiniciarlo)" if (p or {}).get("reinicio") else ""))
     al_cerrar()
     threading.Timer(0.5, lambda: os._exit(0)).start()
     return {"ok": True}
@@ -947,6 +1049,7 @@ if __name__ == "__main__":
         if _i == 0:
             print(f"El puerto {puerto} sigue ocupado (el panel anterior se está cerrando): espero...", flush=True)
         time.sleep(1)
+    PUERTO = puerto
     if cfg.get("abrir_navegador", True):
-        threading.Timer(1.5, lambda: webbrowser.open(f"http://127.0.0.1:{puerto}")).start()
+        abrir_navegador_si_hace_falta(puerto)
     uvicorn.run(app, host="127.0.0.1", port=puerto, log_level="warning")

@@ -506,7 +506,7 @@ class Siglent:
         cols = {"#6250d6": "CH1", "#0f8b8d": "CH2"}
         canales, datos = [], {}
         with self.lock:
-            filas = [f for f in self.hist if f["t"] > desde]
+            filas = [f for f in self.hist if round(f["t"], 3) > desde]   # 10-nov: la hora sale redondeada (si no, repetía la última)
         for color, c in cols.items():
             for k, u in (("V", "V"), ("I", "A")):
                 i = f"{c}.{k}"
@@ -547,8 +547,12 @@ class Siglent:
             t0 = time.time()
             f = open(fichero, "w", encoding="utf-8", newline="")
             self._cabecera(f, t0, cabecera)
-            self.grab = {"fichero": fichero, "f": f, "t0": t0, "filas": 0, "id": str(uuid.uuid4())}
-            previas = [x for x in self.hist if x["t"] >= t0 - max(0.0, float(pre_s or 0))]
+            # ult_marca: solo marcas desde el principio del pre-registro (10-nov: con 0, la primera fila del
+            # siglent.csv se llevaba TODAS las marcas desde que arranco el panel, intentos anteriores incluidos)
+            desde = t0 - max(0.0, float(pre_s or 0))
+            self.grab = {"fichero": fichero, "f": f, "t0": t0, "filas": 0, "id": str(uuid.uuid4()),
+                         "ult_marca": desde}
+            previas = [x for x in self.hist if x["t"] >= desde]
             self._escribir(previas)
         self.reg.anotar(autor, "siglent", "registro de la Siglent iniciado", {"fichero": fichero})
 

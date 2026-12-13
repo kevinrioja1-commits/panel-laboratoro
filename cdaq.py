@@ -57,6 +57,11 @@ CICLO_RELOJ_S = 0.1                   # con reloj de hardware, el hilo recoge lo
 REINTENTO_MIN_S = 2.0
 REINTENTO_OCUPADO_S = 30.0          # sin reintentos agresivos si el módulo lo tiene otro programa
 TIMEOUT_LECTURA_S = 10.0
+# 11-nov-2026: si Windows cambia la hora (sincronización NTP: +152 s en mitad de un ensayo), los sellos t0 + i/fs se
+# quedaban desfasados para siempre (termopares «desaparecidos» de En vivo). Si el sello de la última muestra leída se
+# separa del reloj del PC más de esto, se rehace t0 y se anota. El retraso normal del hilo no lo dispara: siempre se
+# lee TODO lo acumulado, así que la última muestra es de «ahora»
+SALTO_RELOJ_S = 2.0
 TIPOS_TC = "".join(M.TC_TIPOS)        # los 10 tipos, validados con el 9213 real el 9-nov (A y C incluidos)
 MODOS_ADC = M.TC_MODO_ADC
 AUTOZERO = M.TC_AUTOZERO
@@ -280,6 +285,7 @@ class BackendDAQmx:
         chasis = equipos[0]["nombre"]
         drv = types.SimpleNamespace(Task=self.Task, constants=self.K)
         self.modos = {}
+        self.saltos = []                       # [(rol, segundos)]: cambios de hora del PC detectados; los recoge el hilo
         try:
             for rol, hay in (("termopares", tc), ("tensiones", v)):
                 if not hay:
@@ -289,7 +295,10 @@ class BackendDAQmx:
                 self.tareas[rol] = t
                 info = {"muestreo": mc["muestreo"], "fs": mc.get("tasa_S_s"), "n": 0, "t0": None,
                         "terminada": False, "siguiente": 0.0, "muestras": int(mc.get("muestras") or 0),
-                        "tdms": None, "esperando_disparo": mc.get("disparo") in ("inicio", "referencia")}
+                        "tdms": None, "esperando_disparo": mc.get("disparo") in ("inicio", "referencia"),
+                        # solo donde muestras y tiempo van a la par: con reloj externo o pausa por disparo, no
+                        "vigila_reloj": (mc["muestreo"] == "continuo" and mc.get("reloj", "interno") == "interno"
+                                         and mc.get("disparo", "ninguno") == "ninguno")}
                 if mc["muestreo"] != "bajo_demanda":
                     if not mc.get("bufer_muestras"):        # 10 s de margen por si el hilo se retrasa
                         t.in_stream.input_buf_size = max(1000, int(info["fs"] * 10))
@@ -303,12 +312,24 @@ class BackendDAQmx:
                                                       operation=self.K.LoggingOperation.CREATE_OR_REPLACE)
                         t.in_stream.logging_pause = True
                         info["tdms"], info["tdms_espera"] = "preparado", espera
-                t.start()                          # reserva el módulo (aquí sale el «ocupado» si lo tiene otro)
-                try:                                   # lo que tiene programado el DRIVER (no lo que pidió el panel)
-                    info["driver"] = _leer_driver(t, rol)
-                except Exception as e:                 # informativo: nunca impide medir
-                    info["driver"] = {"error": f"{type(e).__name__}: {e}"}
                 self.modos[rol] = info
+            self._arrancar(chasis)                 # reserva los módulos (aquí sale el «ocupado» si los tiene otro)
+            for rol, t in self.tareas.items():
+                try:                                   # lo que tiene programado el DRIVER (no lo que pidió el panel)
+                    self.modos[rol]["driver"] = _leer_driver(t, rol)
+                except Exception as e:                 # informativo: nunca impide medir
+                    self.modos[rol]["driver"] = {"error": f"{type(e).__name__}: {e}"}
+                self.modos[rol]["sincronizado"] = self.sincronizado
+                # 11-nov (propuesta 3): los sellos t0 + i/fs usan la tasa REAL que programa el driver, no la pedida.
+                # El chasis solo da divisiones enteras de su reloj de 80 MHz: 98 S/s pedidos son 98,000 063 7 reales
+                # (0,65 ppm: 0,6 ms en 15 min, 2,3 ms por hora de desfase entre termopares y tensión)
+                if self.modos[rol]["muestreo"] != "bajo_demanda":
+                    try:
+                        real = float(t.timing.samp_clk_rate)
+                        if real > 0 and abs(real / self.modos[rol]["fs"] - 1) < 0.01:
+                            self.modos[rol]["fs_pedida"], self.modos[rol]["fs"] = self.modos[rol]["fs"], real
+                    except Exception:
+                        pass                           # tareas sustitutas de las pruebas, o reloj externo
         except Exception:
             self.cerrar()
             raise
@@ -316,6 +337,46 @@ class BackendDAQmx:
         self.canales = _descripcion_canales(cfg, "sim." if simulado else "")
         return {"equipos": equipos, "canales": self.canales, "simulado": simulado,
                 "aviso": "Dispositivo SIMULADO de NI MAX: " + AVISO_SIM if simulado else ""}
+
+    def _arrancar(self, chasis=None):
+        """Arranca las tareas. 11-nov-2026 (pedido del usuario: certeza de que los dos módulos van a la vez): si
+        están las dos en continuo con reloj interno y sin disparo, la de tensión espera al disparo de inicio de la de
+        termopares (/<chasis>/ai/StartTrigger): las dos empiezan en el MISMO instante de hardware y cuentan con el
+        mismo reloj del chasis, y los termopares usan la base de tiempos (t0) de la tensión.
+        Medido con el cDAQ real (herramientas/cdaq_sincronia_modulos.py y _sobremuestreo.py): arrancando cada una
+        por su cuenta y sellando con la primera lectura, los termopares salían ~74 ms TARDE respecto a la tensión
+        (sus datos llegan al PC con ese retraso leyendo cada 0,1 s; leyendo cada 2 ms llegan a la vez)."""
+        chasis = chasis or getattr(self, "chasis", None)
+        self.chasis = chasis
+        self.sincronizado = False
+        self._conteo = collections.deque(maxlen=50)    # vigilancia por conteo (ver leer): últimos ~5 s
+        ttc, tv = self.tareas.get("termopares"), self.tareas.get("tensiones")
+        juntas = (ttc is not None and tv is not None and chasis
+                  and all(self.modos.get(r, {}).get("vigila_reloj") for r in ("termopares", "tensiones")))
+        if juntas:
+            try:
+                reservar, disparo = ttc.control, tv.triggers.start_trigger
+            except AttributeError:                 # tareas sustitutas de las pruebas: sin sincronía
+                juntas = False
+        if juntas:
+            reservar(self.K.TaskMode.TASK_RESERVE)     # la primera en reservar se queda el motor «ai» del chasis
+            try:
+                disparo.cfg_dig_edge_start_trig(f"/{chasis}/ai/StartTrigger")
+                tv.start()                         # armada: no toma muestras hasta el inicio de los termopares
+            except Exception as e:                 # si el chasis no lo admite: como antes, cada una por su cuenta
+                self.sincro_error = f"{type(e).__name__}: {e}"
+                try:
+                    tv.stop()
+                except Exception:
+                    pass
+                disparo.disable_start_trig()
+                juntas = False
+        if juntas:
+            ttc.start()                            # este es el instante común
+            self.sincronizado = True
+        else:
+            for t in self.tareas.values():
+                t.start()
 
     def espera(self, periodo_s):
         """Cuánto dormir hasta el próximo ciclo: con reloj de hardware, CICLO_RELOJ_S; si todo es bajo demanda, el periodo."""
@@ -328,8 +389,28 @@ class BackendDAQmx:
         K = self.K
         out = {}
         ahora = time.time()
-        for rol, t in self.tareas.items():
+        # Cambio de hora del PC (Windows al sincronizar con NTP): se detecta comparando el reloj de pared con el
+        # monótono entre dos ciclos seguidos; si saltan más de SALTO_RELOJ_S, todas las bases de tiempo se mueven
+        # exactamente ese salto. (La 1.ª versión, del 11-nov por la mañana, miraba el retraso de la última muestra
+        # leída: con el PC cargado los datos de los termopares llegaron segundos tarde y dio 5 saltos FALSOS.)
+        rel = ahora - time.perf_counter()
+        ant = getattr(self, "_rel_reloj", None)
+        self._rel_reloj = rel
+        if ant is not None and abs(rel - ant) > SALTO_RELOJ_S:
+            movidos = [i for i in self.modos.values() if i.get("vigila_reloj") and i.get("t0") is not None]
+            for i in movidos:
+                i["t0"] += rel - ant
+            if movidos:
+                self.saltos.append(("reloj del PC", rel - ant))
+        sinc = getattr(self, "sincronizado", False)
+        # con inicio común, primero la tensión: su t0 (el de menos retraso de entrega) es la base de los dos módulos
+        for rol, t in sorted(self.tareas.items(), key=lambda rt: rt[0] != "tensiones") if sinc else self.tareas.items():
             info = self.modos.get(rol, {"muestreo": "bajo_demanda", "siguiente": 0.0})
+            esclavo = sinc and rol == "termopares"
+            if esclavo:
+                if self.modos["tensiones"]["t0"] is None:
+                    continue                           # aún no hay base común: sus muestras esperan en el búfer
+                info["t0"] = self.modos["tensiones"]["t0"]
             mios = [c for c in self.canales if c["modulo"] == rol]
             if info["muestreo"] == "bajo_demanda":
                 if ahora < info["siguiente"]:
@@ -375,6 +456,16 @@ class BackendDAQmx:
                 else:          # tensión: ya escalada por el DRIVER (escala propia = ganancia y desplazamiento)
                     av = "modo_comun" if c["virtual"] in modo_comun else ""
                     out[c["id"]] = [(s, float(x), av) for s, x in zip(sellos, xs)]
+        if sinc:
+            # 11-nov (pedido del usuario): VIGILANCIA POR CONTEO. Con inicio común y el mismo reloj, lo contado por
+            # cada módulo, pasado a segundos, solo puede diferir en el retraso de entrega de los termopares (~74 ms).
+            # Se guarda la mediana de los últimos ciclos: si un módulo perdiera o repitiera una muestra, ese valor
+            # daría un escalón (10 ms por muestra de termopar) y quedaría anotado al cerrar el registro.
+            mt, mv = self.modos["termopares"], self.modos["tensiones"]
+            if mt["n"] and mv["n"]:
+                self._conteo.append(mv["n"] / mv["fs"] - mt["n"] / mt["fs"])
+                cola = sorted(self._conteo)
+                mt["retraso_conteo_s"] = mv["retraso_conteo_s"] = cola[len(cola) // 2]
         return out
 
     def tdms(self, rol, ruta):
@@ -390,11 +481,20 @@ class BackendDAQmx:
             # El driver solo vuelca y cierra el fichero del registro al PARAR la tarea (probado el 9-nov: con la tarea
             # en marcha, ni pausando ni con start_new_file se escribe nada). Se para un instante, se vuelve a dejar el
             # TDMS preparado en pausa y se arranca otra vez (hueco de milisegundos en En vivo, ya fuera del registro)
+            sinc = getattr(self, "sincronizado", False) and rol == "tensiones" and "termopares" in self.tareas
+            if sinc:                                 # 11-nov: con inicio común se rearrancan LAS DOS, para que sigan
+                self.tareas["termopares"].stop()     # compartiendo el instante de inicio (y la base de tiempos)
             t.stop()
             t.in_stream.configure_logging(info["tdms_espera"], logging_mode=self.K.LoggingMode.LOG_AND_READ,
                                           operation=self.K.LoggingOperation.CREATE_OR_REPLACE)
             t.in_stream.logging_pause = True
-            t.start()
+            t.start()                                # con inicio común queda armada hasta el inicio de los termopares
+            if sinc:
+                self.tareas["termopares"].start()
+                self.modos["termopares"]["t0"], self.modos["termopares"]["n"] = None, 0
+                self._conteo.clear()                 # cuenta nueva desde el nuevo inicio común
+                for i in self.modos.values():
+                    i.pop("retraso_conteo_s", None)
             info["t0"], info["n"] = None, 0          # nueva base de tiempos tras el rearranque
             info["tdms"] = "preparado"
         return True
@@ -671,6 +771,15 @@ class CDAQ:
                         self._hueco(mensaje)
                     self._esperar(max(REINTENTO_MIN_S, float(self.cfg.get("reintento_s", 10))))
                     continue
+                saltos = getattr(b, "saltos", None)
+                if saltos:                              # 11-nov: Windows ha cambiado la hora (ver SALTO_RELOJ_S)
+                    b.saltos = []
+                    txt = "; ".join(f"{r} {s:+.1f} s" for r, s in saltos)
+                    with self.lock:
+                        self.acum.clear()               # medias de 0,1 s a medias: su tiempo ya no vale
+                        self._hueco("cambio de hora del PC, sellos recolocados: " + txt)
+                    self.reg.anotar("panel (automático)", "cdaq", "el reloj del PC ha cambiado: sellos del cDAQ recolocados",
+                                    {r: round(s, 3) for r, s in saltos})
                 with self.lock:
                     if lect:
                         self.lecturas += 1
@@ -945,7 +1054,12 @@ class CDAQ:
                         "tasa_efectiva": cfg_modelo(self.cfg, rol).get("tasa_S_s"),
                         "muestras": c.get("muestras"), "disparo": c.get("disparo", "ninguno"),
                         "reloj": c.get("reloj", "interno"), "situacion": situacion,
-                        "leidas": i.get("n", 0), "tdms": i.get("tdms"), "driver": i.get("driver")}
+                        "leidas": i.get("n", 0), "tdms": i.get("tdms"), "driver": i.get("driver"),
+                        # True = inicio común por hardware con el otro módulo y misma base de tiempos (11-nov)
+                        "sincronizado": bool(i.get("sincronizado")),
+                        # tasa real del driver (la de los sellos) y vigilancia por conteo entre módulos (11-nov)
+                        "tasa_real_S_s": i.get("fs"),
+                        "retraso_conteo_ms": None if i.get("retraso_conteo_s") is None else round(i["retraso_conteo_s"] * 1000, 2)}
         return out
 
     def _lectura_txt(self):
@@ -1016,7 +1130,8 @@ class CDAQ:
                     + "\n")
             self.grab = {"fichero": fichero, "f": f, "t0": t0, "filas": 0, "canales": [c["id"] for c in cans],
                          "nombres": {c["id"]: c["nombre"] for c in cans},
-                         "modulos": sorted({c["modulo"] for c in cans})}
+                         "modulos": sorted({c["modulo"] for c in cans}),
+                         "conteo_ini": self._foto_conteo()}
             desde = t0 - max(0.0, float(pre_s or 0))
             previas = [(i, t, v, "abierto" if v is None else "") for i in self.grab["canales"]
                        for t, v in self.hist.get(i, ()) if t >= desde]
@@ -1061,11 +1176,42 @@ class CDAQ:
                 return None
             g["f"].close()
             self.grab = None
+            conteo = self._conteo_registro(g.get("conteo_ini"), self._foto_conteo())   # ANTES de rearrancar las tareas
+            self.ultimo_conteo = conteo
         if g.get("tdms"):
             self._orden_tdms("tensiones", None)      # pausa: la tarea sigue midiendo
         self.reg.anotar(autor, "cdaq", "registro del cDAQ terminado",
-                        {"fichero": g["fichero"], "filas": g["filas"], "motivo": motivo, "tdms": g.get("tdms")})
+                        {"fichero": g["fichero"], "filas": g["filas"], "motivo": motivo, "tdms": g.get("tdms"),
+                         "conteo": conteo})
+        if conteo and conteo.get("cuadra") is False:
+            self.reg.anotar("panel (automático)", "cdaq", "¡OJO! el conteo de muestras entre los dos módulos NO cuadra", conteo)
         return g["fichero"]
+
+    def _foto_conteo(self):
+        """Lo contado por cada módulo desde el inicio común (con self.lock tomado). None si no van sincronizados."""
+        mt, mv = self.modos.get("termopares") or {}, self.modos.get("tensiones") or {}
+        if not (mt.get("sincronizado") and mv.get("sincronizado")) or mt.get("retraso_conteo_s") is None:
+            return None
+        return {"n_termopares": mt["n"], "n_tensiones": mv["n"], "fs_termopares": mt["fs"], "fs_tensiones": mv["fs"],
+                "retraso_s": mt["retraso_conteo_s"]}
+
+    @staticmethod
+    def _conteo_registro(ini, fin):
+        """Vigilancia por conteo de un registro: muestras de cada módulo entre el principio y el final y cuánto ha
+        cambiado el retraso de entrega (mediana de ~5 s). Si un módulo pierde o repite UNA muestra de termopar, ese
+        retraso cambia 1/fs (10 ms a 100 S/s): «cuadra» es False si cambia más de media muestra."""
+        if not ini or not fin or fin["n_termopares"] < ini["n_termopares"] or fin["n_tensiones"] < ini["n_tensiones"]:
+            return None
+        cambio = fin["retraso_s"] - ini["retraso_s"]
+        rel = fin["fs_tensiones"] / fin["fs_termopares"]
+        return {"muestras_termopares": fin["n_termopares"] - ini["n_termopares"],
+                "muestras_tensiones": fin["n_tensiones"] - ini["n_tensiones"],
+                "tasa_termopares_S_s": fin["fs_termopares"], "tasa_tensiones_S_s": fin["fs_tensiones"],
+                "muestras_de_tension_por_termopar": rel if abs(rel - round(rel)) > 1e-9 else int(round(rel)),
+                "retraso_entrega_al_empezar_ms": round(ini["retraso_s"] * 1000, 2),
+                "retraso_entrega_al_terminar_ms": round(fin["retraso_s"] * 1000, 2),
+                "cambio_ms": round(cambio * 1000, 2),
+                "cuadra": abs(cambio) < 0.5 / fin["fs_termopares"]}
 
     def _hueco(self, motivo):
         """Deja constancia en el CSV de que se ha perdido la comunicación (fila sin datos con el motivo)."""

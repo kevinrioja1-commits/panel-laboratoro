@@ -166,7 +166,7 @@ def main():
     n = sum(1 for _, c, _ in RES if c)
     txt = f"Validación de seguridad {time.strftime('%Y-%m-%d %H:%M')}: {n} OK de {len(RES)}\n" + \
           "\n".join(("OK    " if c else "FALLO ") + p + (f"  [{d}]" if d else "") for p, c, d in RES)
-    car = os.path.join(r"C:\Proyectos\Osciloscopio", a.proyecto, "ensayos", "_validacion_seguridad")
+    car = os.path.join(r"C:\Proyectos Local\Osciloscopio", a.proyecto, "ensayos", "_validacion_seguridad")
     os.makedirs(car, exist_ok=True)
     with open(os.path.join(car, time.strftime("validacion_seguridad_%Y%m%d_%H%M.txt")), "w", encoding="utf-8") as fh:
         fh.write(txt + "\n")

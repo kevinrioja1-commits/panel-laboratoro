@@ -232,8 +232,8 @@
           "AVISO": 0,
           "OMITIDA": 0,
           "fallos": [
-            "[A1] 2 kSa/s: fichero  [[Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Proyectos\\Osciloscopio\\PR00737-ECOCOOK\\registros\\_validacion_laboratorio\\20261109_0815_sr_2000\\osc.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)]",
-            "[A1] 1 kSa/s: fichero  [[Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Proyectos\\Osciloscopio\\PR00737-ECOCOOK\\registros\\_validacion_laboratorio\\20261109_0816_sr_1000\\osc.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)]",
+            "[A1] 2 kSa/s: fichero  [[Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Proyectos Local\\Osciloscopio\\PR00737-ECOCOOK\\registros\\_validacion_laboratorio\\20261109_0815_sr_2000\\osc.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)]",
+            "[A1] 1 kSa/s: fichero  [[Errno 2] Unable to synchronously open file (unable to open file: name = 'C:\\Proyectos Local\\Osciloscopio\\PR00737-ECOCOOK\\registros\\_validacion_laboratorio\\20261109_0816_sr_1000\\osc.h5', errno = 2, error message = 'No such file or directory', flags = 0, o_flags = 0)]",
             "[A2] ✂ Tramo durante la vista queda PENDIENTE  [{'ruta': 'PR00737-ECOCOOK\\\\tramos\\\\_validacion_laboratorio\\\\20261109_0818_tramo_vista', 'carpeta': 'C:\\\\Proyectos\\\\Osciloscopio\\\\PR00737-ECOCOOK\\\\tramos\\\\_validacion_laboratorio\\\\20261109_0818_tramo_vista', 'ficheros': {'osc.h5': 'solo resumen en vivo (osc_resumen.csv): no hay osc.h5 que cubra el tramo'}}]",
             "[A2] el tramo se recorta al parar (≈ 3 s a 100 kSa/s)  [None muestras]"
           ]
@@ -310,8 +310,16 @@
       "aprovecha": [],
       "enciende_salida": false,
       "instrucciones": "Con el panel abierto, apaga y enciende el osciloscopio. NO toques el panel mientras arranca. Cuando la píldora vuelva a «Osciloscopio · listo» (sin recargar la página), dímelo y compruebo el historial y la IP.",
-      "estado": "pendiente",
-      "historial": []
+      "estado": "validada",
+      "historial": [
+        {
+          "fecha": "2026-11-10 09:08",
+          "equipos": [
+            "osc"
+          ],
+          "resultado": "OK: reconectado solo 63 s tras perder el ping, sin recargar; frontal (botones y ruletas) OK según el usuario. Mejora menor: durante el arranque registró «IP nueva» 169.254.110.222 (APIPA) y volvió a 10.127.105.107 a los 6 s; ignorar 169.254.x."
+        }
+      ]
     },
     {
       "id": "manual_senal_recortada_vivo",
@@ -335,9 +343,15 @@
       "necesita": [],
       "aprovecha": [],
       "enciende_salida": false,
-      "instrucciones": "En MATLAB: cd('C:\\Proyectos\\Osciloscopio\\Visor_osciloscopio'); osc  → en el árbol debe salir «Tramos» con los tramos guardados (p. ej. el de la prueba osc_muestreos_vista_tramo).",
-      "estado": "pendiente",
-      "historial": []
+      "instrucciones": "En MATLAB: cd('C:\\Proyectos Local\\Osciloscopio\\Visor_osciloscopio'); osc  → en el árbol debe salir «Tramos» con los tramos guardados (p. ej. el de la prueba osc_muestreos_vista_tramo).",
+      "estado": "validada",
+      "historial": [
+        {
+          "fecha": "2026-11-10 08:50",
+          "equipos": [],
+          "resultado": "OK (usuario)."
+        }
+      ]
     },
     {
       "id": "regresion_cdaq_sin_hardware",
@@ -757,8 +771,17 @@
       "aprovecha": [],
       "enciende_salida": true,
       "instrucciones": "Con la EA sobre la resistencia de 1 Ω (≤ 1 A) y la Siglent SIN carga: enciende las dos desde sus tarjetas (EA 2 V / 0,5 A; Siglent CH1 2 V / 0,1 A). Pulsa APAGAR en la cabecera (arriba a la derecha): las dos deben quedar apagadas (0 V medidos en las tarjetas) y el aviso debe decir «EA apagada · Siglent apagada». Las guardas de los planes ya apagan las dos (validado en plan_fase4); falta el botón.",
-      "estado": "pendiente",
-      "historial": []
+      "estado": "validada",
+      "historial": [
+        {
+          "fecha": "2026-11-10 08:50",
+          "equipos": [
+            "fuente",
+            "siglent"
+          ],
+          "resultado": "OK: EA (CC 0,49 A sobre 1 Ω) y Siglent CH1 (2 V sin carga) apagadas con APAGAR de la cabecera; EA queda bloqueada. Siglent confirma OFF ~2 s después que la EA (orden en serie + esperas de confirmación); en el panel se ve con retraso. Mejora anotada."
+        }
+      ]
     },
     {
       "id": "manual_osc_m_equipos_nuevos",
@@ -768,9 +791,15 @@
       "necesita": [],
       "aprovecha": [],
       "enciende_salida": false,
-      "instrucciones": "En MATLAB: cd('C:\\Proyectos\\Osciloscopio\\Visor_osciloscopio'); osc  → en el árbol, Ensayos → «demo_fase4_pagina» (09/11 15:58) debe mostrar Fuente, Fuente Siglent, cDAQ y Osciloscopio; «▶ Todo el ensayo junto» los dibuja juntos en hora real (EA 0,2→0,8 A, Siglent CH1 3→5 V, T0/T1 ≈ 25 °C, C1 0,2→0,8 V). Y d = osc('C:\\Proyectos\\Osciloscopio\\PR00737-ECOCOOK\\ensayos\\20261109_1558_demo_fase4_pagina\\siglent.csv'); {d.canales.nombre} → CH1 V, CH1 I, CH1 P, CH2 V, CH2 I, CH2 P. Copia de antes: osc.m.antes_equipos_20261109.",
-      "estado": "pendiente",
-      "historial": []
+      "instrucciones": "En MATLAB: cd('C:\\Proyectos Local\\Osciloscopio\\Visor_osciloscopio'); osc  → en el árbol, Ensayos → «demo_fase4_pagina» (09/11 15:58) debe mostrar Fuente, Fuente Siglent, cDAQ y Osciloscopio; «▶ Todo el ensayo junto» los dibuja juntos en hora real (EA 0,2→0,8 A, Siglent CH1 3→5 V, T0/T1 ≈ 25 °C, C1 0,2→0,8 V). Y d = osc('C:\\Proyectos Local\\Osciloscopio\\PR00737-ECOCOOK\\ensayos\\20261109_1558_demo_fase4_pagina\\siglent.csv'); {d.canales.nombre} → CH1 V, CH1 I, CH1 P, CH2 V, CH2 I, CH2 P. Copia de antes: osc.m.antes_equipos_20261109.",
+      "estado": "validada",
+      "historial": [
+        {
+          "fecha": "2026-11-10 08:50",
+          "equipos": [],
+          "resultado": "OK (usuario). Arreglados: nombres/unidades I y P de siglent.csv, franjas con alto mínimo y desplazamiento, hora solo abajo, fila de etapas con botón."
+        }
+      ]
     },
     {
       "id": "manual_cdaq_tension_ai0",
@@ -783,8 +812,17 @@
       "aprovecha": [],
       "enciende_salida": false,
       "instrucciones": "Pon una tensión fija conocida (1-9 V) en AI0 del NI 9201 (masa en el borne 9 = COM) y dímelo: lanzo validar_cdaq_panel.py (sus 2 comprobaciones OMITIDAS «V0 se mide» y «escala ×10 lee 10 veces lo mismo» pasan a probarse). Si tienes multímetro, anota su lectura (paso 7.1 del plan: ±26 mV).",
-      "estado": "pendiente",
-      "historial": []
+      "estado": "validada",
+      "historial": [
+        {
+          "fecha": "2026-11-10 10:10",
+          "equipos": [
+            "cdaq",
+            "siglent"
+          ],
+          "resultado": "OK con el LED a 100 mA: Vf_LED 2,731 V (cDAQ) frente a 2,728 V (Siglent); escala ×10 = 27,308 V y vuelta a 2,731. validar_cdaq_panel.py 36 OK: sus 5 FALLO son del script (busca los canales por nombre T0/V0, renombrados; y la cuenta del TDMS incluye 3,3 s de respuesta de «parar»: 5,03 s de muestras para 3 s pedidos). TDMS a 200 kS/s: 10,14 s completos. Mejora: el validador debe buscar por canal (ai0), no por nombre."
+        }
+      ]
     },
     {
       "id": "manual_carpeta_nueva_ensayo",
@@ -797,8 +835,18 @@
       ],
       "enciende_salida": false,
       "instrucciones": "Visto el 9-nov al lanzar el ensayo programado desde la página por script: el ensayo se guardó en la raíz de ensayos\\ y no en la carpeta nueva escrita. Hazlo a mano: Ensayo… → Dónde → Carpeta «+ nueva…», escribe un nombre, un ensayo manual corto y Terminar. Comprueba que la carpeta se crea y el ensayo queda dentro (si no, es un fallo de la página).",
-      "estado": "pendiente",
-      "historial": []
+      "estado": "validada",
+      "historial": [
+        {
+          "fecha": "2026-11-10 11:12",
+          "equipos": [
+            "siglent",
+            "cdaq",
+            "osc"
+          ],
+          "resultado": "OK: ensayo programado del LED iniciado desde la página con la carpeta nueva Caracterizacion_diodo (creada por el plan con «ensayo preparado» = mismo camino que «+ Nueva carpeta → Crear»): quedó en SMART RADIANT\\ensayos\\Caracterizacion_diodo61110_1112_LED_Vf_vs_T_100mA (luego a la Papelera, pedido del usuario)."
+        }
+      ]
     },
     {
       "id": "auditoria_independiente_20261109",
@@ -808,7 +856,410 @@
       "necesita": [],
       "aprovecha": [],
       "enciende_salida": false,
-      "instrucciones": "Encargo completo en C:\\Proyectos\\Osciloscopio\\Contexto Claude\\http\\AUDITORIA_PENDIENTE_20261109.md. La hace un revisor que no haya participado (otra sesión u otro agente) con SOLO ese documento y acceso de lectura; entrega REVISION_EXTERNA_AAAAMMDD.md en la misma carpeta (ALTA/MEDIA/BAJA con fichero:línea). Pídelo con: «lanza la auditoría independiente pendiente».",
+      "instrucciones": "Encargo completo en C:\\Proyectos Local\\Osciloscopio\\Contexto Claude\\http\\AUDITORIA_PENDIENTE_20261109.md. La hace un revisor que no haya participado (otra sesión u otro agente) con SOLO ese documento y acceso de lectura; entrega REVISION_EXTERNA_AAAAMMDD.md en la misma carpeta (ALTA/MEDIA/BAJA con fichero:línea). Pídelo con: «lanza la auditoría independiente pendiente».",
+      "estado": "pendiente",
+      "historial": []
+    },
+    {
+      "id": "vivo_mostrar_por_equipo",
+      "tipo": "manual",
+      "titulo": "Gráfica En vivo: cada equipo sigue su casilla «en uso» (Siglent/cDAQ ya no dependen de PicoLog) y «Mostrar» con un grupo por equipo",
+      "desde": "2026-11-10",
+      "necesita": [
+        "siglent",
+        "cdaq"
+      ],
+      "aprovecha": [],
+      "enciende_salida": false,
+      "instrucciones": "Con solo Siglent y cDAQ en uso: la gráfica (dentro y sacada) dibuja sus franjas; «Mostrar» solo lista los equipos en uso.",
+      "estado": "validada",
+      "historial": [
+        {
+          "fecha": "2026-11-10 09:10",
+          "equipos": [
+            "siglent",
+            "cdaq"
+          ],
+          "resultado": "OK en Edge por CDP (3 combinaciones) y el usuario en su Edge. Copias vivo.html.antes_usoorigen/_mostrar_equipos_20261110."
+        }
+      ]
+    },
+    {
+      "id": "vivo_lectura_sin_duplicados",
+      "tipo": "automatica",
+      "titulo": "En vivo: series sin duplicados ni saltos atrás (lectura del ratón correcta con Siglent y cDAQ a 98 S/s)",
+      "cambio": "10-nov: peticiones periódicas sin solaparse (sinSolape), series siempre en orden en traerOrigen; siglent.historia_desde compara con la hora redondeada (EN EL SERVIDOR: entra al reiniciar el panel).",
+      "desde": "2026-11-10",
+      "necesita": [
+        "siglent",
+        "cdaq"
+      ],
+      "aprovecha": [],
+      "enciende_salida": false,
+      "instrucciones": "Tras reiniciar el panel: GET /api/siglent/historia?desde=<t de la última fila> debe volver vacío (antes repetía la última). En la página: ningún punto con t <= anterior en T.datos.",
+      "estado": "pendiente",
+      "historial": [
+        {
+          "fecha": "2026-11-10 10:15",
+          "equipos": [
+            "siglent",
+            "cdaq"
+          ],
+          "resultado": "Página OK en Chrome: 0 desórdenes en 8 series; lectura a las 10:00:30 Vf_LED 2,732 V, Siglent 2,728 V / 0,100 A. Falta el arreglo del servidor (reinicio)."
+        },
+        {
+          "fecha": "2026-11-10 14:57",
+          "resultado": "OK (servidor)",
+          "detalle": "Panel reiniciado: /api/siglent/historia?desde=<ultima hora> no repite ningun punto en 12 consultas seguidas. Falta mirarlo en la pagina En vivo (lectura al pasar el raton)."
+        }
+      ]
+    },
+    {
+      "id": "banco_sin_pruebakevin",
+      "tipo": "manual",
+      "titulo": "Banco sin equipos: PRUEBAKEVIN enviado a la Papelera (10-nov, pedido del usuario); usar el osc.h5 del ensayo del LED (SMART RADIANT\\ensayos\\Caracterizacion_diodo) como registro del banco",
+      "desde": "2026-11-10",
+      "necesita": [],
+      "aprovecha": [],
+      "enciende_salida": false,
+      "instrucciones": "Cambiar la ruta del osc.h5 en las instrucciones de banco_sin_equipos.py / validar_rediseno.py cuando exista el ensayo del LED.",
+      "estado": "pendiente",
+      "historial": []
+    },
+    {
+      "id": "regresion_datalogger_parar_bloqueado",
+      "tipo": "regresion",
+      "titulo": "Datalogger: .parar en uso por otro proceso no corta el cierre; conversion a V e inicio guardados aunque el cierre falle (osciloscopio simulado, 11 comprobaciones)",
+      "desde": "2026-11-10",
+      "necesita": [],
+      "aprovecha": [],
+      "enciende_salida": false,
+      "comando": [
+        "C:\\Proyectos Local\\_HERRAMIENTAS\\Osciloscopio_datalogger\\prueba_parar_bloqueado.py"
+      ],
+      "estado": "siempre",
+      "historial": [
+        {
+          "fecha": "2026-11-10 13:38",
+          "equipos": [
+            "cdaq",
+            "siglent"
+          ],
+          "OK": 11,
+          "FALLO": 0,
+          "AVISO": 0,
+          "OMITIDA": 0,
+          "fallos": []
+        }
+      ]
+    },
+    {
+      "id": "manual_datalogger_conversion_al_empezar",
+      "tipo": "manual",
+      "titulo": "Datalogger con el MXO real tras el arreglo del .parar (10-nov): registro corto parado desde el panel; el osc.h5 debe cerrarse bien y llevar conversion_ref = polyfit, escala/offset/posicion de la config al empezar e inicio_unix; el .parar borrado",
+      "desde": "2026-11-10",
+      "necesita": [
+        "osc"
+      ],
+      "aprovecha": [],
+      "enciende_salida": false,
+      "instrucciones": "Registrar 30 s con el datalogger desde el panel, Parar, y abrir el osc.h5: sin 'incompleto', C1 con ganancia_V/offset_V (conversion_ref 'polyfit...'), offset_cfg_V y posicion_div iguales a la config del canal, inicio_unix presente y sin osc.h5.parar en la carpeta. Comprobar tambien que la grafica en vivo sigue mostrando la senal en voltios (VIVO_INFO).",
+      "estado": "validada",
+      "historial": [
+        {
+          "fecha": "2026-11-10 13:42",
+          "resultado": "OK",
+          "detalle": "MXO real, C1 500 kSa/s, 32,2 s; .parar creado y BLOQUEADO 8 s por otro proceso (lo que fallo en el ensayo del LED): aviso y cierre correcto, sin 'incompleto', 0 huecos, conversion_ref polyfit (ganancia = config x 1,000000002; offset +0,000006 mV), offset_cfg_V 3,255 y posicion_div 0 iguales al canal, inicio_unix presente, configuracion previa restaurada; vivo OK (media -0,057 V igual que el h5). Fichero: C:\\Proyectos Local\\Osciloscopio\\datalogger_20261110_134150.h5"
+        },
+        {
+          "fecha": "2026-11-10 16:20",
+          "resultado": "OK",
+          "detalle": "Ensayo real de 26 min 55 s (LED 200 mA): osc.h5 cerrado bien, 804 M muestras, 0 huecos, conversion_ref polyfit, offset_cfg_V 2,31 y escala 0,5 V/div del usuario, inicio_unix presente, sin .parar."
+        }
+      ]
+    },
+    {
+      "id": "manual_osc_m_eventos_siglent",
+      "tipo": "manual",
+      "titulo": "Visor osc.m: franja de eventos con la Siglent (10-nov): fila por canal encendido (CH1 · CC · regula I), ON/OFF del canal, etapas E1-E79 y lineas en las graficas",
+      "desde": "2026-11-10",
+      "necesita": [],
+      "aprovecha": [],
+      "enciende_salida": false,
+      "instrucciones": "En MATLAB: d = osc('C:\\Proyectos Local\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo\\20261110_1143_LED_Vf_vs_T_100mA'). Debe salir arriba la fila CH1 (apagada / CC · regula I), ON verde a ~47 s y OFF rojo a ~847 s, las etapas E1..E79 en su fila (boton Etapas) y nada de etapas falsas al principio. Comprobar que un ensayo con fuente.csv de la EA se sigue viendo igual.",
+      "estado": "pendiente",
+      "historial": []
+    },
+    {
+      "id": "siglent_marcas_desde_inicio",
+      "tipo": "manual",
+      "titulo": "siglent.csv: la primera fila ya no arrastra todas las marcas desde que arranco el panel (10-nov, siglent.py ult_marca); necesita REINICIAR el panel",
+      "desde": "2026-11-10",
+      "necesita": [
+        "siglent"
+      ],
+      "aprovecha": [],
+      "enciende_salida": false,
+      "instrucciones": "Tras reiniciar el panel: cambiar una consigna de la Siglent, esperar 10 s, registrar la Siglent 10 s y comprobar que la columna marcas de siglent.csv no lleva la consigna anterior ni marcas viejas.",
+      "estado": "validada",
+      "historial": [
+        {
+          "fecha": "2026-11-10 16:20",
+          "resultado": "OK",
+          "detalle": "Ensayo real 20261110_1551_LED_Vf_vs_T_200mA tras reiniciar el panel: la primera fila de siglent.csv no lleva marcas; 247 marcas, 160 etapas distintas."
+        }
+      ]
+    },
+    {
+      "id": "manual_osc_m_velocidad_AB",
+      "tipo": "manual",
+      "titulo": "Visor osc.m mas rapido (10-nov): A) etapas y ON/OFF en una sola linea por grafica (YLimInclude off; si no, xline como antes); B) casillas de fuentes/canales: un solo redibujado 0,4 s tras el ultimo clic",
+      "desde": "2026-11-10",
+      "necesita": [],
+      "aprovecha": [],
+      "enciende_salida": false,
+      "instrucciones": "Abrir el ensayo del LED (Caracterizacion_diodo61110_1143_LED_Vf_vs_T_100mA) y anadir otro: zoom y desplazamiento mas fluidos; las lineas de etapas/ON/OFF cruzan cada grafica de arriba abajo SIN cambiar su escala Y; desmarcar 3 canales seguidos = un solo redibujado; mover una fuente con las flechas mueve tambien sus lineas; boton Etapas las quita. Comprobar un ensayo con la EA (fuente.csv).",
+      "estado": "pendiente",
+      "historial": [
+        {
+          "fecha": "2026-11-10 13:59",
+          "resultado": "OK parcial",
+          "detalle": "prueba_velocidad_AB.m en el MATLAB del usuario: checkcode sin errores; YLimInclude OK en R2022b; 3 objetos de eventos por grafica (antes ~81); escalas Y correctas; abrir 18,1 s, zoom 688 ms con 12 graficas. Anadido: canales de la Siglent nunca encendidos desmarcados al abrir y lecturas falsas aisladas quitadas (29,08 V / 11,6 W a 288,2 s)."
+        }
+      ]
+    },
+    {
+      "id": "manual_osc_m_optimizacion_perfil",
+      "tipo": "manual",
+      "titulo": "Visor osc.m optimizado con perfil (10-nov): CSV del panel leidos como numeros, eje x con linkprop (una vez), lineas de eventos sin consultar YLim, leyendas AutoUpdate off, franja de eventos sin interacciones por defecto; leyendas ligeras (texto), franjas a 110 px, espera al tamano real al abrir, boton Info (pestañas de abajo ocultas por defecto); regla de tiempo fija bajo las graficas; texto de estados centrado en la vista",
+      "desde": "2026-11-10",
+      "necesita": [],
+      "aprovecha": [],
+      "enciende_salida": false,
+      "instrucciones": "Medido con pruebas\\prueba_perfil.m (antes en prueba_perfil_antes.txt). FALTA la mano del usuario: zoom con rueda y lupa en las graficas (todas se mueven juntas, tambien la franja de eventos), mover una fuente con las flechas, linea guia, boton Ajustar, modo Hora real/Relativo, un ensayo con fuente.csv de la EA y una captura con FFT (eje Hz). Copia previa: osc.m.antes_optimizar_20261110. Tambien: clic en una fila de la leyenda oculta/muestra su curva (con lupa o mano activas no responde); boton Leyendas; boton Info / Info grande / Solo graficas y Esc; Guardar PNG.",
+      "estado": "validada",
+      "historial": [
+        {
+          "fecha": "2026-11-10 14:22",
+          "resultado": "OK medido",
+          "detalle": "Con perfil activo: abrir 32,0 -> 9,0 s; cdaq.csv 14,7 -> 0,23 s con sumas de control identicas a las del fichero (4 canales cDAQ, 6 Siglent, 126 eventos); pintar 12,1 -> 1,8 s; redibujado entero 11,2 -> 5,1 s (pintar 10,7 -> 1,9 s); zoom 945 -> 751 ms. disableDefaultInteractivity en la franja de eventos: sin efecto medible (TextControl.process igual)."
+        },
+        {
+          "fecha": "2026-11-10 14:37",
+          "resultado": "OK medido",
+          "detalle": "prueba_medidas.m (sin perfil): abrir 16,6 -> ~3 s; zoom de 10 niveles 974 -> 407 ms (leyendas de MATLAB ~250-340 ms, sustituidas por un texto por grafica); franjas 82 -> 110 px; panel con su tamano real desde el primer pintado (antes 260x221). Corregido por captura: lineas de eventos con largo 1e12 no se recortaban (ahora 1000 x el maximo de la senal). disableDefaultInteractivity deshecho (sin ganancia). Boton Info anadido despues de esta medida: sin verificar."
+        },
+        {
+          "fecha": "2026-11-10 14:55",
+          "resultado": "OK medido + visto por el usuario",
+          "detalle": "prueba_medidas.m: regla fija alineada (x 557, ancho 902 = graficas), marcas 11:44..11:56 y con zoom 11:52:30..11:53:30, rotulo «Hora del 10/11/2026» entero (usuario: «se ve bastante bien, me convence»); pestañas de info ocultas al abrir (boton Info); texto de estado centrado en la vista (0,50). Zoom tal como se usa 644 ms (407 ms antes de la regla y de las marcas mas densas: por aclarar si es ruido); sin etapas 346 ms. Falta la comprobacion a mano."
+        },
+        {
+          "fecha": "2026-11-10 14:57",
+          "resultado": "medido",
+          "detalle": "Lo medido con pruebas queda validado; lo que necesita la mano del usuario pasa a manual_osc_m_visor_a_mano."
+        }
+      ]
+    },
+    {
+      "id": "manual_osc_m_visor_a_mano",
+      "tipo": "manual",
+      "titulo": "Visor osc.m tras la optimizacion del 10-nov: comprobaciones a mano que las pruebas automaticas no cubren",
+      "desde": "2026-11-10",
+      "necesita": [],
+      "aprovecha": [],
+      "enciende_salida": false,
+      "instrucciones": "Abrir en MATLAB el ensayo del LED (PR00769-SMART RADIANT, Caracterizacion_diodo, 20261110_1143_LED_Vf_vs_T_100mA) y comprobar: (1) clic en una fila de la leyenda oculta/muestra su curva y la fila queda en gris; boton Leyendas; (2) zoom con rueda y con lupa: todas las graficas, la franja de eventos y la regla de tiempo se mueven juntas; (3) mover una fuente con las flechas: sus curvas, lineas de eventos y texto de estado la acompanan; (4) linea guia: se coloca con clic y se arrastra; (5) Solo graficas y Esc; Info e Info grande; (6) cambiar el tamano de la ventana: la regla de tiempo sigue alineada con las graficas; (7) Guardar PNG: la imagen lleva la hora (ver manual_osc_m_png_con_hora); (8) Relativo / Hora real; (9) un ensayo con fuente.csv de la fuente EA y una captura con FFT (eje en Hz) se ven como antes.",
+      "estado": "pendiente",
+      "historial": []
+    },
+    {
+      "id": "manual_osc_m_bloqueo_casillas",
+      "tipo": "manual",
+      "titulo": "Visor osc.m: bloqueo de MATLAB al marcar «Junto» mientras dibujaba (10-nov 15:10, sin CPU, sin atender Ctrl+C ni el cierre). CAUSA NO IDENTIFICADA",
+      "desde": "2026-11-10",
+      "necesita": [],
+      "aprovecha": [],
+      "enciende_salida": false,
+      "instrucciones": "Quitados los dos sospechosos (temporizador de 0,4 s de las casillas y getpixelposition recursivo de la regla); copia de antes: pruebas\\osc_antes_bloqueo.m. Medido: MATLAB atiende temporizadores a mitad de un redibujado en las dos versiones (prueba_reentrada.m). Falta: lanzar prueba_anidada('osc') (ya corregida: clics espaciados, maximo 120, se para creando pruebas\\PARAR.txt) y, si el usuario acepta el riesgo de otro cierre forzado, prueba_anidada('osc_antes_bloqueo') para reproducirlo. El usuario debe probar a mano: juntar senales marcando casillas seguidas mientras aun dibuja.",
+      "estado": "pendiente",
+      "historial": [
+        {
+          "fecha": "2026-11-10 15:36",
+          "resultado": "indicio a favor, no concluyente",
+          "detalle": "prueba_anidada('osc') con el temporizador sin limite (fallo de la prueba: no terminaba y hubo que cerrar MATLAB): mas de 60 clics de casillas a mitad de un redibujado en el visor actual sin bloqueo ni error; el visor repite el dibujo mientras llegan clics. La X de la ventana no cerro durante el redibujado continuo."
+        },
+        {
+          "fecha": "2026-11-10 15:45",
+          "resultado": "OK segun el usuario",
+          "detalle": "Anadido: mientras dibuja, las tablas de fuentes y canales quedan desactivadas y el titulo dice «Dibujando…» (osc.m, copia antes_bloqueo_tablas). El usuario junto senales a mano: «ya funciona perfecto». Causa exacta del bloqueo sin identificar; el usuario vio CPU alta en los dos cierres forzados."
+        }
+      ]
+    },
+    {
+      "id": "siglent_lecturas_falsas",
+      "tipo": "manual",
+      "titulo": "Siglent: lecturas falsas aisladas de 28-30 V por USB (1 en el ensayo de 100 mA, 6 en el de 200 mA): falta un filtro de plausibilidad en siglent.py",
+      "desde": "2026-11-10",
+      "necesita": [
+        "siglent"
+      ],
+      "aprovecha": [],
+      "enciende_salida": false,
+      "instrucciones": "Hoy solo las descarta el visor osc.m. Una guarda del plan sobre spd.CH1.V saltaria en falso. Proponer al usuario: releer cuando una lectura se separa mucho de la anterior con la salida encendida, y anotar el descarte.",
+      "estado": "pendiente",
+      "historial": []
+    },
+    {
+      "id": "ensayo_compacto_propuesta",
+      "tipo": "manual",
+      "titulo": "Ensayo compacto: compactar sin perdida cada ensayo al terminar (2,9 GB -> ~0,77 GB medido). PROPUESTA presentada, falta el «adelante» del usuario",
+      "desde": "2026-11-10",
+      "necesita": [],
+      "aprovecha": [],
+      "enciende_salida": false,
+      "instrucciones": "Leer C:/Proyectos Local/Osciloscopio/Contexto Claude/ensayo_compacto/PROPUESTA_ENSAYO_COMPACTO_20261110.md. Paso 1: compactar_ensayo.py sobre una COPIA del ensayo de 200 mA. Paso 2: osc.m lee cdaq_tensiones.h5. Paso 3: el panel lo lanza al terminar; pasar por los dos ensayos del 10-nov con permiso. HECHO el 11-nov (pasos 1 y 3): herramientas/compactar_ensayo.py + compactador.py; los cinco ensayos de Caracterizacion_diodo pasados por el compactador del panel (12,6 -> 3,2 GB, verificados, originales en la Papelera). FALTA el paso 2: que osc.m lea cdaq_tensiones.h5 (hoy dibuja la Vf del cDAQ desde cdaq.csv).",
+      "estado": "validada_parcial",
+      "historial": []
+    },
+    {
+      "id": "cdaq_inicio_comun_modulos",
+      "tipo": "automatica",
+      "titulo": "cDAQ: los dos módulos arrancan con el mismo disparo de inicio del chasis y comparten base de tiempos (11-nov). Antes los termopares salían sellados ~74 ms tarde respecto a la tensión (medido: herramientas/cdaq_sincronia_modulos.py y cdaq_sincronia_sobremuestreo.py). VALIDADA el 11-nov con el cDAQ real: herramientas/cdaq_validar_sincronia.py, 19 OK (arranque, registro TDMS y rearranque de las dos tareas)",
+      "desde": "2026-11-11",
+      "necesita": [
+        "cdaq"
+      ],
+      "aprovecha": [],
+      "enciende_salida": false,
+      "instrucciones": "Con el panel SIN el cDAQ (POST /api/cdaq/soltar o panel cerrado): python herramientas\\cdaq_validar_sincronia.py. Los ensayos de Caracterizacion_diodo del 10 y 11-nov (100 a 500 mA) son ANTERIORES: sus termopares van ~74 ms tarde respecto a Vf del cDAQ.",
+      "estado": "validada",
+      "historial": [
+        {
+          "fecha": "2026-11-11 11:50",
+          "equipos": [
+            "cdaq"
+          ],
+          "OK": 19,
+          "FALLO": 0,
+          "AVISO": 0,
+          "OMITIDA": 0
+        }
+      ]
+    },
+    {
+      "id": "manual_osc_m_detalle_cdaq",
+      "tipo": "manual",
+      "titulo": "osc.m: la tensión del cDAQ con sus muestras completas (cdaq_tensiones.h5) al acercarse y por script (.detalle.leer). Escrito el 11-nov SIN ejecutar MATLAB (copia osc.m.antes_detalle_cdaq_20261111)",
+      "desde": "2026-11-11",
+      "necesita": [],
+      "aprovecha": [],
+      "enciende_salida": false,
+      "instrucciones": "El usuario lanza en MATLAB: run('C:\\Proyectos Local\\Osciloscopio\\Visor_osciloscopio\\pruebas\\prueba_detalle_cdaq.m') y dice «hecho»; leer pruebas\\prueba_detalle_cdaq.txt (valores entre paréntesis = los de Python) y MIRAR las tres imágenes de pruebas\\capturas\\detalle_cdaq_*.png.",
+      "estado": "pendiente",
+      "historial": []
+    },
+    {
+      "id": "regresion_compactar",
+      "tipo": "regresion",
+      "titulo": "Compactación sin pérdida de ensayos: herramienta y compactador del panel con ensayos sintéticos (30 comprobaciones: identidad, fallo de comparación, restos de una pasada cortada, canal con NaN, espera mientras se graba, corte a mitad y repetición)",
+      "desde": "2026-11-11",
+      "necesita": [],
+      "aprovecha": [],
+      "enciende_salida": false,
+      "comando": [
+        "prueba_compactar.py"
+      ],
+      "estado": "siempre",
+      "historial": []
+    },
+    {
+      "id": "manual_compactar_tras_ensayo_real",
+      "tipo": "manual",
+      "titulo": "Compactación AUTOMÁTICA al terminar un ensayo real: el 11-nov solo se probó poniendo en cola a mano ensayos ya terminados (5 de 5 bien); falta ver que un ensayo que acaba entra solo en la cola y se compacta a los 30 s de quedar libre el banco, y que si se inicia otro ensayo a mitad se corta y se repite",
+      "desde": "2026-11-11",
+      "necesita": [
+        "osc"
+      ],
+      "aprovecha": [
+        "cdaq",
+        "siglent"
+      ],
+      "enciende_salida": false,
+      "instrucciones": "Tras el siguiente ensayo del usuario: mirar /api/estado -> compactador (cola, en_curso, ultimo) y el registro («ensayo compactado sin pérdida»). Comprobar que en la carpeta quedan osc.h5 (gzip) y cdaq_tensiones.h5 y que los originales están en la Papelera.",
+      "estado": "pendiente",
+      "historial": []
+    },
+    {
+      "id": "regresion_cdaq_salto_reloj",
+      "tipo": "regresion",
+      "titulo": "cDAQ: si Windows cambia la hora, los sellos t0 + i/fs se recolocan y queda anotado (reloj y tarea falsos, 15 comprobaciones). Arreglo del 11-nov tras el salto de +152 s en mitad de un ensayo; con el chasis real solo se ha comprobado que sigue midiendo al día (no se puede cambiar la hora del PC para provocarlo)",
+      "desde": "2026-11-11",
+      "necesita": [],
+      "aprovecha": [],
+      "enciende_salida": false,
+      "comando": [
+        "prueba_cdaq_salto_reloj.py"
+      ],
+      "estado": "siempre",
+      "historial": []
+    },
+    {
+      "id": "manual_plan_bloques_ensayo_real",
+      "tipo": "manual",
+      "titulo": "Planes por bloques en el panel REAL (pasados del banco el 27-nov: plan_bloques.py, plan.py, /api/plan/agrupar, editor por bloques y seguimiento bloque/vuelta/paso; un plan guardado como lista se abre ya agrupado). Sin equipos: 40 planes D89 iguales, 66 de 83 planes agrupados e idénticos al desplegar, editor visto en el navegador sin errores. Falta un ensayo programado de verdad iniciado desde el plan agrupado",
+      "desde": "2026-11-27",
+      "necesita": [
+        "siglent",
+        "cdaq"
+      ],
+      "aprovecha": [
+        "osc"
+      ],
+      "enciende_salida": true,
+      "instrucciones": "Lo inicia Kevin. En el siguiente ensayo programado largo: abrir el plan (debe salir «3 bloques»), iniciar y comprobar en la página «Bloque 2/3 · vuelta n de N · paso k» con la barra de avance; al terminar, comparar las marcas de siglent.csv y las etapas de ensayo.json con las de un ensayo anterior del mismo plan (mismas etapas y duración). Volver atrás: copias *.antes_20261127_bloques de plan.py, servidor.py y static\\index.html.",
+      "estado": "pendiente",
+      "historial": []
+    },
+    {
+      "id": "manual_conectar_cabecera_fuente_real",
+      "tipo": "manual",
+      "titulo": "Botón «Conectar» junto al nombre de la fuente EA (pasado del banco el 30-nov: solo static\\index.html). Sale solo con la fuente desconectada, dice el puerto que recomienda y al pulsar conecta a la única EA que vea. Sin equipos: una EA, varias, ninguna, sin puertos y simulada, con los puertos fingidos en la página del banco; en el panel real solo visto oculto con la fuente conectada y sin errores. Falta pulsarlo con la fuente real desconectada",
+      "desde": "2026-11-30",
+      "necesita": [
+        "fuente"
+      ],
+      "aprovecha": [],
+      "enciende_salida": false,
+      "instrucciones": "Con la salida apagada y sin ensayo: «Desconectar» en el desplegable de la tarjeta EA. Debe aparecer «Conectar» junto a «EA PS 9000 desconectada» y debajo «fuente EA vista en COMx». Pulsarlo: conecta a ese puerto, el botón desaparece y queda «COMx»; no toma el remoto ni toca la salida. Probar también tras cambiar el cable de puerto USB (esperar 10 s). Volver atrás: copia static\\index.html.antes_20261130_conectar_cabecera.",
+      "estado": "pendiente",
+      "historial": []
+    },
+    {
+      "id": "manual_tc08_corte_durante_ensayo",
+      "tipo": "manual",
+      "titulo": "Reconexión automática del TC-08 y guarda sin dato (30-nov). Probado: reconexión 29/29 sin equipos, módulo con TC-08 real y registro (hueco 34,3 s), panel real entero sin registro (corte 15:01:11, recuperado en 39,8 s, aviso confirmado por Kevin); guarda sin dato 8/8 sin equipos. Falta un corte con ensayo grabando y con un plan con guarda de temperatura en el panel real",
+      "desde": "2026-11-30",
+      "necesita": [
+        "tc08"
+      ],
+      "aprovecha": [],
+      "enciende_salida": false,
+      "instrucciones": "Dos pasos, los inicia Kevin, con la salida de la fuente apagada o la fuente simulada. (1) Registro o ensayo corto grabando temperaturas: desenchufar el USB del TC-08 unos 15 s y volver a enchufarlo. Debe salir el aviso rojo «TC-08 sin respuesta desde las…», recuperarse solo, y temperaturas.csv seguir en el mismo fichero con un único hueco. (2) Plan corto con una guarda de temperatura (p. ej. tc.<canal> >= 80): desenchufar el TC-08; a los 5 s debe saltar «GUARDA: tc.<canal> SIN DATO…», apagar todo y parar el plan; al enchufar, el TC-08 vuelve solo y el plan sigue parado. Volver atrás: copias *.antes_20261130_reconexion_tc08 y plan.py.antes_20261130_guarda_sin_dato.",
+      "estado": "pendiente",
+      "historial": []
+    },
+    {
+      "id": "manual_plan_texto_en_etapa_y_un_bloque",
+      "tipo": "manual",
+      "titulo": "Plan con texto dentro de esperar/mantener y barrido en un solo bloque (10-dic-2026)",
+      "desde": "2026-12-10",
+      "necesita": [
+        "fuente"
+      ],
+      "aprovecha": [],
+      "enciende_salida": true,
+      "instrucciones": "Pasado al panel real el 10-dic-2026 desde el banco (commit 89b2388 + pagina): agrupado nuevo de bloques (incluye la ultima vuelta a medias, vueltas no_ultima), vista de lectura por tarjetas, texto propio en esperar y mantener, y la espera dice «o Siguiente». Probado solo con equipos simulados. Con la fuente EA real: (1) abrir en Ensayo > Programado un barrido de HDPOWER y ver que sale UN bloque de 11 vueltas; (2) correr un plan corto con un mantener y un esperar con texto: el texto debe salir en el mensaje en marcha y en los eventos de fuente.csv, y Siguiente debe saltar la espera. Volver atras: copias *.antes_20261210_bloques (plan.py, plan_bloques.py, servidor.py, static\\\\index.html, pruebas\\\\prueba_plan_bloques.py).",
       "estado": "pendiente",
       "historial": []
     }

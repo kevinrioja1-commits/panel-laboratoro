@@ -29,6 +29,16 @@ PLANTILLA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "plantilla_
 TIPOS = "BEJKNRST"
 INTERVALO_MIN_MS = 200            # el TC-08 no convierte mas deprisa (medido)
 HISTORIA_S = 2 * 3600
+# 30-nov-2026 (pedido de Kevin): si el TC-08 deja de responder, el panel lo vuelve a abrir solo cada REINTENTO_S.
+# Antes pasaba a «error», el hilo terminaba y el manejador viejo quedaba abierto: «Usar el TC-08» fallaba con «No se
+# encuentra el TC-08» hasta soltarlo a mano (visto dos veces el 30-nov, 08:58 y 11:23).
+REINTENTO_S = 5.0
+FALLOS_PARA_PERDERLO = 20         # lecturas fallidas seguidas (cada 20 ms por canal) antes de darlo por perdido
+# usb_tc08_get_last_error (guía del programador usbtc08pg r7, apartado 3.1.11)
+ERRORES_TC08 = {0: "OK", 1: "OS_NOT_SUPPORTED", 2: "NO_CHANNELS_SET", 3: "INVALID_PARAMETER", 4: "VARIANT_NOT_SUPPORTED",
+                5: "INCORRECT_MODE", 6: "ENUMERATION_INCOMPLETE", 7: "NOT_RESPONDING", 8: "FW_FAIL", 9: "CONFIG_FAIL",
+                10: "NOT_FOUND", 11: "THREAD_FAIL", 12: "PIPE_INFO_FAIL", 13: "NOT_CALIBRATED", 14: "PICOPP_TOO_OLD",
+                15: "COMMUNICATION"}
 # sin rojo (el rojo es de las alarmas); los mismos que En vivo y osc.m (2026-11-04)
 COLORES = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#2a78d6"]
 
@@ -54,7 +64,7 @@ class TC08:
         self.cfg = cfg                       # config.json -> "temperaturas" (se guarda con guardar_cfg)
         self._guardar = guardar_cfg
         self.lock = threading.RLock()
-        self.estado = "libre"                # libre | midiendo | error
+        self.estado = "libre"                # libre | midiendo | reconectando (sin respuesta: se reintenta solo)
         self.mensaje = ""
         self.serie = ""
         self.intervalo_ms = None             # el real que acepta el TC-08
@@ -68,6 +78,9 @@ class TC08:
         self._t0 = 0.0
         self._parar = threading.Event()
         self._hilo = None
+        self._perdido = None                 # hora (Unix) desde la que no responde; None = responde
+        self._error_perdida = None           # usb_tc08_get_last_error al perderlo
+        self.huecos = []                     # [{desde, hasta, s, error}] cortes de esta sesión, ya recuperados
         if self.cfg.get("en_uso"):           # lo tenia el panel al cerrarse: se vuelve a tomar
             threading.Thread(target=self._tomar_al_arrancar, daemon=True).start()
 
@@ -82,11 +95,16 @@ class TC08:
         with self.lock:
             if self.estado == "midiendo":
                 return self.resumen()
+            if self.estado == "reconectando":        # «Usar el TC-08» mientras se reintenta: se prueba ahora mismo
+                if not self._reabrir(autor):
+                    raise RuntimeError(self.mensaje)
+                return self.resumen()
             if _picolog_abierto():
                 raise RuntimeError("PicoLog está abierto: el TC-08 solo lo puede usar un programa a la vez. "
                                    "Cierra PicoLog y vuelve a pulsar")
             if self._dll is None:
                 self._dll = ctypes.WinDLL(DLL)
+            self._cerrar_manejador()                 # un manejador viejo abierto hace que open_unit no lo encuentre
             h = self._dll.usb_tc08_open_unit()
             if h <= 0:
                 raise RuntimeError("No se encuentra el TC-08 (¿conectado por USB?)" if h == 0
@@ -111,6 +129,7 @@ class TC08:
             if self._h > 0:
                 self._dll.usb_tc08_close_unit(self._h)
             self._h = 0
+            self._perdido = None
             self.estado, self.mensaje = "libre", "TC-08 libre (lo puede usar PicoLog)"
             self.cfg["en_uso"] = False
             self._guardar()
@@ -164,6 +183,9 @@ class TC08:
             if cambia_medida and self.grab:
                 raise RuntimeError("No se pueden cambiar canales ni intervalo durante el registro (ensayo en marcha); "
                                    "los límites de alarma sí")
+            if cambia_medida and self.estado == "reconectando":
+                raise RuntimeError("El TC-08 no responde: espera a que vuelva (o pulsa «Soltar») antes de cambiar "
+                                   "canales o intervalo; los límites de alarma sí se pueden cambiar")
             self.cfg.clear()
             self.cfg.update(c)
             self._guardar()
@@ -225,6 +247,16 @@ class TC08:
         temp, tms, ovf = (ctypes.c_float * N)(), (ctypes.c_int32 * N)(), ctypes.c_short()
         fallos = 0
         while not self._parar.is_set():
+            if self.estado == "reconectando":       # sin respuesta: se reintenta abrirlo cada REINTENTO_S
+                fin = time.time() + REINTENTO_S      # en tramos cortos: si «Usar el TC-08» lo recupera, se sigue ya
+                while time.time() < fin and self.estado == "reconectando":
+                    if self._parar.wait(0.1):
+                        return
+                with self.lock:
+                    if self.estado == "reconectando":
+                        self._reabrir("panel (automático)")
+                fallos = 0
+                continue
             self._parar.wait(0.02)          # lo mas rapido posible: el dato sale en cuanto el TC-08 lo convierte
             nuevas = {}
             with self.lock:
@@ -238,12 +270,98 @@ class TC08:
                     fallos = 0
                     if n:
                         nuevas[c["id"]] = [(round(self._t0 + tms[i] / 1000, 3), float(temp[i])) for i in range(n)]
-                if fallos >= 20:
-                    self.estado, self.mensaje = "error", "Sin respuesta del TC-08 (¿desconectado?)"
-                    self.reg.anotar("panel (automático)", "temperaturas", "TC-08 sin respuesta")
-                    return
+                if fallos >= FALLOS_PARA_PERDERLO:
+                    self._perder()
+                    continue
                 if nuevas:
                     self._guardar_muestras(nuevas)
+
+    # -------------------------------------------------- pérdida y reconexión (30-nov-2026)
+    def _cerrar_manejador(self):
+        """Para y cierra el manejador abierto, sin dar error si el TC-08 ya no responde (desenchufado)."""
+        h, self._h = self._h, 0
+        if h > 0 and self._dll is not None:
+            for f in ("usb_tc08_stop", "usb_tc08_close_unit"):
+                try:
+                    getattr(self._dll, f)(h)
+                except Exception:
+                    pass
+
+    def _ultimo_error(self, h):
+        """Código de usb_tc08_get_last_error (h = 0: el del último intento de abrir). None si no se puede leer."""
+        try:
+            n = int(ctypes.c_int16(self._dll.usb_tc08_get_last_error(h)).value)
+        except Exception:
+            return None
+        return {"codigo": n, "nombre": "manejador no válido" if n < 0 else ERRORES_TC08.get(n, "desconocido")}
+
+    def _mensaje_perdido(self, extra=""):
+        hora = time.strftime("%H:%M:%S", time.localtime(self._perdido or time.time()))
+        return (f"TC-08 sin respuesta desde las {hora}: revisa el cable USB. "
+                f"Reintentando cada {REINTENTO_S:g} s…" + (" " + extra if extra else ""))
+
+    def _perder(self):
+        """El TC-08 ha dejado de contestar (con el lock): se cierra su manejador y se pasa a reintentar."""
+        error = self._ultimo_error(self._h)
+        self._cerrar_manejador()
+        self._perdido = time.time()
+        self._error_perdida = error
+        self.estado, self.mensaje = "reconectando", self._mensaje_perdido()
+        self.reg.anotar("panel (automático)", "temperaturas", "TC-08 sin respuesta",
+                        {"error": error, "reintento_s": REINTENTO_S, "registrando": bool(self.grab)})
+
+    def _reabrir(self, autor):
+        """Un intento de volver a abrir el TC-08 con la configuración que tenía (con el lock). True si vuelve a medir.
+        La historia en memoria y el registro en curso (temperaturas.csv) siguen: solo queda el hueco sin datos."""
+        if _picolog_abierto():
+            self.mensaje = self._mensaje_perdido("PicoLog está abierto y se lo queda él: ciérralo.")
+            return False
+        try:
+            h = self._dll.usb_tc08_open_unit()       # 0 = no hay ninguno; -1 = no se pudo abrir (guía, 3.1.1)
+        except Exception:
+            h = -1
+        if h <= 0:
+            self.mensaje = self._mensaje_perdido()
+            return False
+        self._h = h
+        buf = ctypes.create_string_buffer(256)
+        self._dll.usb_tc08_get_unit_info2(h, buf, 256, 4)
+        serie = buf.value.decode(errors="replace")
+        if self.serie and serie and serie != self.serie:
+            self._cerrar_manejador()
+            self.mensaje = self._mensaje_perdido(f"Se ha enchufado otro TC-08 ({serie}, se esperaba {self.serie}): "
+                                                 "pulsa «Soltar» y «Usar el TC-08» para medir con él.")
+            return False
+        try:
+            d = self._dll
+            d.usb_tc08_set_mains(h, 1 if self.cfg["red_hz"] == 60 else 0)
+            d.usb_tc08_set_channel(h, 0, ord(" "))
+            activos = {c["n"] for c in self.canales}
+            for k in range(1, 9):
+                d.usb_tc08_set_channel(h, k, ord(self.cfg["canales"][str(k)]["tipo"]) if k in activos else ord(" "))
+            real = d.usb_tc08_run(h, int(self.cfg["intervalo_ms"]))
+            if real <= 0:
+                raise RuntimeError(f"no arranca la medida ({self._ultimo_error(h)})")
+        except Exception as e:
+            self._cerrar_manejador()
+            self.mensaje = self._mensaje_perdido(f"Lo veo pero no arranca: {e}")
+            return False
+        ahora = time.time()
+        self._t0 = ahora                              # la base de tiempos del TC-08 empieza de nuevo
+        self.intervalo_ms = real
+        for c in self.canales:
+            c["intervalo_s"] = real / 1000
+        hueco = {"desde": round(self._perdido, 3), "hasta": round(ahora, 3), "s": round(ahora - self._perdido, 1),
+                 "error": self._error_perdida}
+        self.huecos = (self.huecos + [hueco])[-50:]
+        self._perdido = None
+        self.estado = "midiendo"
+        self.mensaje = "" if real == self.cfg["intervalo_ms"] else \
+            f"El TC-08 mide cada {real} ms (pedido {self.cfg['intervalo_ms']} ms)"
+        self.reg.anotar(autor, "temperaturas", "TC-08 recuperado",
+                        {"sin_datos_s": hueco["s"], "desde": time.strftime("%H:%M:%S", time.localtime(hueco["desde"])),
+                         "error": hueco["error"], "registrando": bool(self.grab)})
+        return True
 
     def _guardar_muestras(self, nuevas):
         for c in self.canales:
@@ -266,6 +384,7 @@ class TC08:
         alarmas = [c["nombre"] for c in self.canales if c.get("limite_C") is not None and c.get("ultimo") is not None
                    and c["ultimo"] >= c["limite_C"]]
         return {"estado": self.estado, "mensaje": self.mensaje, "serie": self.serie, "intervalo_ms": self.intervalo_ms,
+                "sin_respuesta_desde": self._perdido, "huecos": self.huecos[-20:],
                 "config": self.cfg, "captura": self.captura, "equipos": self.equipos, "alarmas": alarmas,
                 "canales": [{k: v for k, v in c.items() if k != "n"} for c in self.canales],
                 "registro": None if not g else {"fichero": g["fichero"], "desde": g["t0"], "filas": g["filas"]}}

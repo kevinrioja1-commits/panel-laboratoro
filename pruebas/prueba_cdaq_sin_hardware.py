@@ -14,7 +14,7 @@ import threading
 import time
 import traceback
 
-PANEL = r"C:\Proyectos\_HERRAMIENTAS\Panel_laboratorio"
+PANEL = r"C:\Proyectos Local\_HERRAMIENTAS\Panel_laboratorio"
 sys.path.insert(0, PANEL)
 sys.path.insert(0, os.path.join(PANEL, "herramientas"))
 TMP = tempfile.mkdtemp(prefix="cdaq_")

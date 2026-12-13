@@ -1,6 +1,6 @@
 {
   "puerto_panel": 8765,
-  "carpeta_contexto": "C:\\Proyectos\\Osciloscopio\\Contexto Claude",
+  "carpeta_contexto": "C:\\Proyectos Local\\Osciloscopio\\Contexto Claude",
   "abrir_navegador": true,
   "osciloscopio": {
     "host": "mxo34-102098.local",
@@ -12,7 +12,7 @@
   },
   "fuente": {
     "periodo_s": 0.1,
-    "apagar_si_corte": false,
+    "apagar_si_corte": true,
     "vigilante_s": 5,
     "bits_alarma": {
       "OV": 0,
@@ -21,9 +21,9 @@
     },
     "bits_alarma_nota": "POR CONFIRMAR: bit de STAT:QUES:COND? para cada proteccion (Programming Guide EA)",
     "limites": {
-      "imax_A": 10.0,
-      "vmax_V": 10.0,
-      "pmax_W": 100.0
+      "imax_A": 20.0,
+      "vmax_V": 500.0,
+      "pmax_W": 3000.0
     }
   },
   "temperaturas": {
@@ -33,13 +33,13 @@
     "canales": {
       "1": {
         "activo": true,
-        "nombre": "TC1",
+        "nombre": "Salida_Caudal",
         "tipo": "K",
         "limite_C": null
       },
       "2": {
-        "activo": false,
-        "nombre": "TC2",
+        "activo": true,
+        "nombre": "Entrada_Caudal",
         "tipo": "K",
         "limite_C": null
       },
@@ -96,14 +96,14 @@
     ],
     "termopares": {
       "modulo": "",
-      "modo_adc": "alta_resolucion",
+      "modo_adc": "alta_velocidad",
       "autozero": "cada_muestra",
       "cjc": "interna",
       "cjc_valor_C": 25.0,
       "canales": {
         "0": {
           "activo": true,
-          "nombre": "T0",
+          "nombre": "TIrradiada",
           "tipo": "K",
           "min_C": -20.0,
           "max_C": 400.0,
@@ -112,7 +112,7 @@
         },
         "1": {
           "activo": true,
-          "nombre": "T1",
+          "nombre": "TSolderPoint",
           "tipo": "K",
           "min_C": -20.0,
           "max_C": 400.0,
@@ -120,8 +120,8 @@
           "desfase_cables_V": 0.0
         },
         "2": {
-          "activo": false,
-          "nombre": "T2",
+          "activo": true,
+          "nombre": "TCapsula",
           "tipo": "K",
           "min_C": -20.0,
           "max_C": 400.0,
@@ -249,7 +249,7 @@
       "escala": "polinomio",
       "unidades": "C",
       "muestreo": "continuo",
-      "tasa_S_s": null,
+      "tasa_S_s": 100.0,
       "muestras": 1000,
       "reloj": "interno",
       "disparo": "ninguno",
@@ -257,15 +257,15 @@
       "disparo_flanco": "subida",
       "pre_muestras": 100,
       "pausa_cuando": "alto",
-      "bufer_muestras": null
+      "bufer_muestras": 6000
     },
     "tensiones": {
       "modulo": "",
       "canales": {
         "0": {
           "activo": true,
-          "nombre": "V0",
-          "mide": "TODO_CONFIRMAR",
+          "nombre": "Vf_LED",
+          "mide": "Vf del LED (AI0 +  borne 9 COM)",
           "unidad": "V",
           "min_V": -10.0,
           "max_V": 10.0,
@@ -354,7 +354,7 @@
       "conversion_Hz": null,
       "tdms": "auto",
       "muestreo": "continuo",
-      "tasa_S_s": null,
+      "tasa_S_s": 200000.0,
       "muestras": 1000,
       "reloj": "interno",
       "disparo": "ninguno",
@@ -362,14 +362,14 @@
       "disparo_flanco": "subida",
       "pre_muestras": 100,
       "pausa_cuando": "alto",
-      "bufer_muestras": null
+      "bufer_muestras": 6000000
     }
   },
   "siglent": {
     "habilitado": true,
     "simulado": false,
     "recurso": "",
-    "periodo_s": 0.5,
+    "periodo_s": 0.4,
     "topes": {
       "V": 32.0,
       "I": 3.2

@@ -49,7 +49,7 @@ Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8765/api/cdaq/tomar -Header
 
 - **Últimos valores:** `GET /api/estado` → `cdaq.canales[*].ultimo`. También en el navegador: `http://127.0.0.1:8765/api/estado`.
 - **Serie temporal (últimas 2 h en memoria):** `GET /api/cdaq/historia?desde=0`. En el navegador: `http://127.0.0.1:8765/api/cdaq/historia?desde=0`.
-- **Fichero:** con `/api/cdaq/registro/iniciar` y `/api/cdaq/registro/parar`. Queda en `C:\Proyectos\Osciloscopio\<proyecto>\registros\<carpeta>\AAAAMMDD_HHMM_<nombre>\`, con `cdaq_SIMULADO.csv` (o `cdaq.csv` si es real) y `registro.json`. Se abre en Excel o en MATLAB como un CSV con cabecera `#`.
+- **Fichero:** con `/api/cdaq/registro/iniciar` y `/api/cdaq/registro/parar`. Queda en `C:\Proyectos Local\Osciloscopio\<proyecto>\registros\<carpeta>\AAAAMMDD_HHMM_<nombre>\`, con `cdaq_SIMULADO.csv` (o `cdaq.csv` si es real) y `registro.json`. Se abre en Excel o en MATLAB como un CSV con cabecera `#`.
 
 **Qué datos genera:**
 - **Termopares:** unos 25 °C + 2 °C × número de canal, con una oscilación lenta de ±3 °C y un poco de ruido.

@@ -34,7 +34,7 @@ import urllib.request
 import h5py
 
 PANEL = "http://127.0.0.1:8765"
-BASE = r"C:\Proyectos\Osciloscopio"
+BASE = r"C:\Proyectos Local\Osciloscopio"
 CARPETA = "_validacion_laboratorio"
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RES = []

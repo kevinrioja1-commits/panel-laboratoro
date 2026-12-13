@@ -33,8 +33,8 @@ opciones.
   esperar una condición) dirigidas a la EA o a un canal de la Siglent, con máximos por fuente y **guardas** (si una
   condición se cumple, se apaga todo y se para). Las condiciones usan cualquier medida (`ea.I`, `spd.CH1.V`,
   `cdaq.T0`, `tc.TC1`…). Planes guardados en `<proyecto>\ensayos\_planes\`.
-- Los ficheros se guardan en `C:\Proyectos\Osciloscopio\<proyecto>\` y se abren con el visor MATLAB
-  `C:\Proyectos\Osciloscopio\Visor_osciloscopio\osc.m`.
+- Los ficheros se guardan en `C:\Proyectos Local\Osciloscopio\<proyecto>\` y se abren con el visor MATLAB
+  `C:\Proyectos Local\Osciloscopio\Visor_osciloscopio\osc.m`.
 
 ## Pruebas
 Registro en `pruebas\pendientes.json` (qué equipos necesita cada prueba, si enciende salidas, estado e historial).
@@ -43,9 +43,9 @@ se lanzaría; `--con-salida` para las que encienden una fuente, solo con permiso
 `pruebas\validar_*.py`; regresiones sin equipos: `pruebas\prueba_*.py`.
 
 ## Documentación
-- `C:\Proyectos\Osciloscopio\Contexto Claude\CONTEXTO_LABORATORIO.md`: resumen de todo y normas (empezar por aquí).
-- `C:\Proyectos\Osciloscopio\Contexto Claude\http\README.md`: uso y funcionamiento del panel.
-- `C:\Proyectos\Osciloscopio\Contexto Claude\http\CONTEXTO_CLAUDE.md`: API y normas para Claude.
-- `C:\Proyectos\Osciloscopio\Contexto Claude\http\REVISION_EXTERNA_*.md` y `AUDITORIA_PENDIENTE_*.md`: revisiones
+- `C:\Proyectos Local\Osciloscopio\Contexto Claude\CONTEXTO_LABORATORIO.md`: resumen de todo y normas (empezar por aquí).
+- `C:\Proyectos Local\Osciloscopio\Contexto Claude\http\README.md`: uso y funcionamiento del panel.
+- `C:\Proyectos Local\Osciloscopio\Contexto Claude\http\CONTEXTO_CLAUDE.md`: API y normas para Claude.
+- `C:\Proyectos Local\Osciloscopio\Contexto Claude\http\REVISION_EXTERNA_*.md` y `AUDITORIA_PENDIENTE_*.md`: revisiones
   independientes.
 - `docs\`: estudio y guía del cDAQ, plan de pruebas de laboratorio y resultados de las validaciones de los modelos.

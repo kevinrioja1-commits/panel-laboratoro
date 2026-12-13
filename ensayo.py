@@ -31,8 +31,9 @@ class Ensayos:
         self.tc = None                         # el TC-08 (tc08.py), para aplicar la configuracion de una plantilla
         self.daq = None                        # el cDAQ (cdaq.py): equipo aparte, su cdaq.csv (9-nov); lo pone el servidor
         self.spd = None                        # la Siglent SPD3303X (siglent.py): segunda fuente, su siglent.csv (9-nov)
+        self.compactador = None                # compactador.py: compacta cada ensayo al terminar; lo pone el servidor
         self.actual = None
-        self.preparado = None                  # {proyecto, plan, hora}: plan dejado listo para revisar (/api/ensayo/preparar)
+        self.preparado = None                 # {proyecto, plan, hora}: plan dejado listo para revisar (/api/ensayo/preparar)
         self.lock = threading.Lock()
         self._fin = threading.Event()          # para no esperar la cola si se cierra el panel
 
@@ -411,6 +412,7 @@ class Ensayos:
             self.pl.parar_registro(autor, f"fin del ensayo ({motivo})")
         if self.daq and self.daq.grab and self.daq.grab["fichero"] == a.get("dcsv"):
             self.daq.parar_registro(autor, f"fin del ensayo ({motivo})")
+            a["cdaq_conteo"] = getattr(self.daq, "ultimo_conteo", None)   # 11-nov: vigilancia por conteo entre módulos
         if self.fte.grab and self.fte.grab["fichero"] == a["csv"]:
             self.fte.parar_registro(autor, f"fin del ensayo ({motivo})", inmediato=True)
         if self.spd and self.spd.grab and self.spd.grab["fichero"] == a.get("scsv"):
@@ -421,6 +423,8 @@ class Ensayos:
             if a.get("plan"):
                 ej = a["plan"]
                 ficha.update(plan_estado_final=ej.estado, plan_mensaje=ej.mensaje, plan_historial=ej.historial)
+            if a.get("cdaq_conteo"):
+                ficha["cdaq_conteo"] = a["cdaq_conteo"]
             ficha.update(fin=time.strftime("%Y-%m-%dT%H:%M:%S"), motivo_fin=motivo,
                          duracion_s=round(time.time() - a["inicio"], 1),
                          osciloscopio_codigo_salida=dl_fin,
@@ -432,6 +436,11 @@ class Ensayos:
         self.reg.anotar(autor, "ensayo", "ensayo terminado", {"ruta": a["rel"], "motivo": motivo})
         self.actual = None
         a["cerrando"].set()
+        if self.compactador:                   # 11-nov: se compacta sin pérdida cuando el banco quede libre
+            try:
+                self.compactador.encolar(a["ruta"])
+            except Exception as e:
+                self.reg.anotar("panel (automático)", "ensayo", "no se pudo poner en cola para compactar", str(e))
 
     def cerrar_panel(self):
         """Al cerrar el panel con un ensayo en marcha: se cierra ordenadamente (sin esperar la cola)."""

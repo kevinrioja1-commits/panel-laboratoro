@@ -2,7 +2,7 @@ r"""Modelo de la fuente Siglent SPD3303X y su traducción a SCPI (9-nov-2026).
 
 Norma del usuario para equipos con driver: el panel es una traducción 1:1 de lo que admite el equipo, probado en el
 hardware (herramientas/siglent_descubrir.py, siglent_capacidades.py, siglent_validar_modelo.py) y contrastado con la
-documentación de Siglent (C:\Proyectos\_HERRAMIENTAS\Documentos Sigilent: Quick Start E02A, Datasheet E03A).
+documentación de Siglent (C:\Proyectos Local\_HERRAMIENTAS\Documentos Sigilent: Quick Start E02A, Datasheet E03A).
 
 Transporte: NI-VISA (USBTMC). El «driver» solo transporta SCPI; lo que el equipo admite lo deciden sus órdenes.
   - Escribir y leer POR SEPARADO con pausa (write + read_raw): con query() se colgó dentro del driver USB (9-nov).
@@ -14,6 +14,11 @@ cerrarse o al perder la comunicación. El temporizador interno no se usa (mientr
 
 IDN_MODELO = "SPD3303X"
 PAUSA_S = 0.1
+# 11-nov-2026 (pedido del usuario: lecturas cada 0,4 s). Pausa entre escribir y leer en las CONSULTAS, medida con la
+# fuente (herramientas/siglent_limite_consulta.py): 100, 50, 30 y 20 ms sin fallos (ida y vuelta 140, 80, 60 y 60 ms:
+# no baja de 60); con 10 ms el driver USB se COLGÓ a la primera consulta. Se usa 30 ms: una fila de 5 consultas = 0,30 s.
+# Las ÓRDENES (consignas, salidas) siguen con PAUSA_S = 0,1 s. Además la fuente solo refresca su medida cada ~317 ms.
+PAUSA_CONSULTA_S = 0.03
 CANALES = ("CH1", "CH2")                  # ajustables
 CH3 = "CH3"                               # 2,5 / 3,3 / 5 V por conmutador del frontal, 3,2 A; solo ON/OFF por SCPI
 V_MAX, I_MAX = 32.0, 3.2                  # por canal (Quick Start: 0~32 V / 0~3,2 A)
@@ -135,7 +140,7 @@ class Enlace:
         import time
         with self.lock:
             self.f.write(orden)
-            time.sleep(self.pausa)
+            time.sleep(max(0.02, min(self.pausa, PAUSA_CONSULTA_S)))     # nunca por debajo de 20 ms (ver arriba)
             return self.f.read_raw().decode("ascii", "replace").strip()
 
     def numero(self, orden, intentos=3):

@@ -1,4 +1,4 @@
-"""Donde se guardan capturas, registros (datalogger) y ensayos: C:\\Proyectos\\Osciloscopio\\<proyecto>\\<tipo>\\...
+"""Donde se guardan capturas, registros (datalogger) y ensayos: C:\\Proyectos Local\\Osciloscopio\\<proyecto>\\<tipo>\\...
 
 Organizacion acordada con el usuario (propuesta v3, 2026-10-29):
     <proyecto>\\capturas\\[subcarpetas]\\AAAAMMDD_HHMM_nombre.h5 · .png · .json · .set
@@ -10,7 +10,7 @@ import os
 import re
 import time
 
-BASE = r"C:\Proyectos\Osciloscopio"
+BASE = r"C:\Proyectos Local\Osciloscopio"
 BASE_OSC = "/home/storage/userData/NetworkStorage"
 TIPOS = ("capturas", "registros", "ensayos", "tramos")     # tramos: ✂ Tramo de En vivo (2026-11-04)
 NO_PROYECTOS = {"Contexto Claude", "_pruebas_panel"}

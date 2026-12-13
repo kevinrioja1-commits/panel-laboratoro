@@ -6,7 +6,7 @@ import sys
 import tempfile
 import time
 
-PANEL = r"C:\Proyectos\_HERRAMIENTAS\Panel_laboratorio"
+PANEL = r"C:\Proyectos Local\_HERRAMIENTAS\Panel_laboratorio"
 H5 = sys.argv[1]
 sys.path.insert(0, PANEL)
 os.chdir(PANEL)

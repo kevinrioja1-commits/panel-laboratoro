@@ -112,7 +112,7 @@ def main():
                                                     "pre_s": 0}, error=True)
         time.sleep(3)
         api("/api/siglent/registro/parar", {}, error=True)
-        ruta = os.path.join(r"C:\Proyectos\Osciloscopio", r["ruta"], "siglent.csv") if c == 200 else ""
+        ruta = os.path.join(r"C:\Proyectos Local\Osciloscopio", r["ruta"], "siglent.csv") if c == 200 else ""
         n = len([l for l in open(ruta, encoding="utf-8") if not l.startswith("#")]) - 1 if ruta and os.path.exists(ruta) else 0
         chk(g, "registro: siglent.csv con filas", n >= 3, f"{n} filas")
         t1 = time.time() - 0.5

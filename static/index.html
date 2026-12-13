@@ -315,6 +315,32 @@ details.avanzado > summary { cursor: pointer; color: var(--suave); font-size: 12
 .planFila .acc button { padding: 1px 7px; }
 #planLista { margin: 6px 0 0 0; padding-left: 22px; font-size: 13px; }
 #planLista li.hecha { color: var(--suave); }
+/* planes por bloques (17-nov-2026) */
+.planBloque { border: 1px solid var(--borde); border-left: 4px solid var(--acento); border-radius: 10px; padding: 6px 8px; margin: 8px 0; background: var(--panel2); }
+.planBloque > .bCab { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; }
+.planBloque > .bCab .bNum { font-weight: 700; }
+.planBloque > .bCab input.bNombre { width: 150px; font-weight: 600; }
+.planBloque > .bCab input.corto { width: 62px; padding: 3px 6px; }
+.planBloque > .bCab .acc { margin-left: auto; display: flex; gap: 3px; }
+.planBloque > .bCab .acc button { padding: 1px 7px; }
+.planBloque > .bNota { font-size: 12px; color: var(--suave); margin: 3px 0 0; }
+.planBloque .planFila { background: var(--panel); }
+.planBloque.plegado > :not(.bCab) { display: none; }
+.planFila input.numtxt { width: 70px; padding: 3px 6px; }
+/* 27-nov-2026: vista de lectura del plan por bloques (la maqueta del 11-nov): cada bloque una tarjeta y cada paso una pastilla */
+.planBloque.tarjeta { padding: 8px 10px; }
+.planBloque.tarjeta.repite { border-left-color: var(--fuente); background: color-mix(in srgb, var(--fuente) 11%, var(--panel2)); }
+.planBloque.tarjeta .bNombreTxt { font-weight: 600; }
+.planBloque.tarjeta .veces { color: var(--fuente-cons); font-size: 12.5px; font-weight: 500; }
+.planBloque .bPasos { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; font-size: 12.5px; }
+.pastilla { background: var(--panel); border: 1px solid var(--borde); border-radius: 5px; padding: 2px 8px; max-width: 100%; box-sizing: border-box; }   /* 10-dic: una pastilla larga parte línea en vez de salirse */
+.pastilla.l { border-color: var(--aviso); color: var(--aviso); }
+.pastilla.m { color: var(--suave); border-style: dashed; }
+.pastilla small { color: var(--suave); }
+#planLista ol.pasos { margin: 3px 0 4px; padding-left: 20px; font-size: 12.5px; font-weight: 400; }
+#planLista progress { width: 120px; height: 8px; vertical-align: middle; margin-left: 6px; }
+.modulo.mod-vacio > .mod-barra, .modulo.mod-vacio > .mod-tirador { display: none !important; }
+body.organizando .modulo.mod-vacio { outline: 0; }
 #planLista li.actual { font-weight: 700; }
 
 /* ---------- disparo ---------- */
@@ -624,7 +650,11 @@ header .suave, #barraAdq .suave, #barraAdq .etq, #bHist .suave { color: var(--ma
   <section class="tarjeta" id="cajaFuentes">
   <div class="fuentes-tit"><b>Fuentes</b><span class="suave" id="fuentesTxt"></span></div>
   <section class="fuente-ext" id="cajaFte" data-fuente="ea">
-    <div class="cab"><b>EA PS 9000</b><span id="fteResumen" class="suave"></span><span id="fCons" class="suave"></span><span class="espacio"></span>
+    <div class="cab"><b>EA PS 9000</b><span id="fteResumen" class="suave"></span>
+      <!-- 30-nov (pedido de Kevin): «Conectar» a la vista junto al nombre, solo con la fuente desconectada; busca el puerto y dice cuál recomienda -->
+      <button id="bFConCab" class="primario" hidden title="Busca la fuente EA entre los puertos USB y se conecta a ella. Solo abre el puerto y lee: no toma el remoto ni toca la salida. Para elegir el puerto a mano: «Conexión, protecciones…», más abajo">Conectar</button>
+      <span id="fRecom" class="suave" hidden></span>
+      <span id="fCons" class="suave"></span><span class="espacio"></span>
       <span class="mini" id="fProtMini"><span data-p="OV">OV</span><span data-p="OC">OC</span><span data-p="OP">OP</span></span></div>
     <div class="digitos">
       <div class="medida"><span>V</span><span><span class="v" id="mV">—</span> <span class="u">V</span></span></div>
@@ -952,7 +982,7 @@ header .suave, #barraAdq .suave, #barraAdq .etq, #bHist .suave { color: var(--ma
         temperaturas.picolog (se abre con PicoLog), con la misma hora que la fuente; si no está, el ensayo sigue sin él</span></label>
       <div id="ensTempSec" style="margin-left:24px">
         <div class="suave" id="ensTempTxt">—</div>
-        <button id="bEnsTempCfg" style="padding:2px 9px;font-size:12px;margin-top:3px"
+        <button id="bEnsTempCfg" style="margin-top:4px"
           title="Activar canales, nombres (TC1…), tipo de termopar, intervalo y límites de alarma">Configurar termopares…</button>
       </div>
       <div class="etq" style="margin-top:10px">Cuánto dura</div>
@@ -994,13 +1024,20 @@ header .suave, #barraAdq .suave, #barraAdq .etq, #bHist .suave { color: var(--ma
           <label>corriente máx. <input id="planMaxSI" type="number" min="0" max="3.2" step="any" style="width:70px"><b>A</b></label>
           <span class="suave">(por canal, si el plan la mueve)</span></div>
         <div class="etq" style="margin-top:8px">Guardas <span class="suave" style="text-transform:none">si una se cumple en cualquier
-          momento, se APAGA TODO y se para el plan. Una por línea, p. ej. <code>cdaq.T0 &gt;= 80</code></span></div>
-        <textarea id="planGuardas" rows="2" style="width:100%;font-family:inherit" placeholder="cdaq.T0 >= 80"></textarea>
+          momento, se APAGA TODO y se para el plan</span></div>
+        <textarea id="planGuardas" hidden rows="2" style="width:100%;font-family:inherit" placeholder="cdaq.T0 >= 80"></textarea>
+        <div id="planGuardasFilas"></div>
+        <div class="fila" style="margin:2px 0 4px"><button id="bGuardaMas" title="Añade una guarda: una medida, una condición y un valor. Si se cumple, se apaga todo y se para el plan">+ Añadir guarda</button></div>
         <div class="suave" id="planMedidas" style="font-size:12px"></div>
         <datalist id="planMedidasLista"></datalist>
-        <div class="etq" style="margin-top:8px">Etapas <span class="suave" style="text-transform:none">en orden, de arriba abajo. El desplegable de cada una es su tipo; debajo, sus valores y cuándo pasa a la siguiente</span></div>
+        <div class="etq" style="margin-top:8px" title="En orden, de arriba abajo. Al editar, el desplegable de cada etapa es su tipo y debajo van sus valores; al pasar el ratón por el tipo sale cuándo pasa a la siguiente">Etapas</div>
+        <div class="fila" id="planForma" style="margin:4px 0 6px;align-items:center;gap:8px">
+          <span class="suave">Forma del plan</span>
+          <span class="segmentado"><button id="bPlanAEtapas" title="El plan como la lista de todas sus etapas, una a una">Lista de etapas</button><button id="bPlanABloques" title="El plan agrupado en bloques con nombre. Un bloque se puede repetir para una lista de valores (p. ej. I de 0,05 a 1,5 A): en vez de 184 etapas, 3 bloques. Por dentro se ejecutan las mismas etapas">Por bloques</button></span>
+          <span class="suave" id="planFormaNota"></span></div>
         <div id="planEtapas"></div>
-        <div class="fila" style="margin-top:4px"><select id="planNuevaTipo"></select><button id="bPlanAnadir">+ Añadir etapa</button></div>
+        <div class="fila" style="margin-top:4px"><span id="planAnadirEtapa"><select id="planNuevaTipo"></select> <button id="bPlanAnadir">+ Añadir etapa</button></span>
+          <button id="bPlanBloque" hidden title="Añade un bloque al final: un grupo de pasos con nombre, que se puede repetir para una lista de valores">+ Añadir bloque</button></div>
         <div id="planComprobacion" class="aviso-caja"></div>
       </div>
       <div class="etq" style="margin-top:10px">Encender y apagar</div>
@@ -1927,7 +1964,22 @@ function selectorDestino(el, tipo) {
     } catch (e) { caja.textContent = ""; }
   }
   setInterval(pintarRuta, 30000);   // la hora del nombre avanza
-  return { cargar, recientes, valido, pintarRuta,
+  // 10-nov: el plan puede traer la carpeta del ensayo; si no existe se crea (como «+ Nueva carpeta… → Crear»)
+  async function ponerCarpeta(c) {
+    c = String(c || "").trim().replace(/^[\\/]+|[\\/]+$/g, "");
+    if (!c || pC.value === c) return;
+    // la lista del servidor (la del desplegable puede ser aún la del proyecto anterior)
+    const hay = await api(`/api/almacen/carpetas?proyecto=${encodeURIComponent(pP.value)}&tipo=${tipo}`);
+    if (!hay.includes(c)) {
+      const r = await api("/api/almacen/carpeta", { proyecto: pP.value, tipo, sub: c });
+      toast(`Carpeta creada: ${r.carpeta}`);
+      c = r.carpeta;
+    }
+    await cargarCarpetas(c);
+    // si la recarga del cambio de proyecto llega después, la vuelve a dejar en blanco: se repone
+    setTimeout(() => { if (pC.value !== c && [...pC.options].some(o => o.value === c)) { pC.value = c; pintarRuta(); } }, 1000);
+  }
+  return { cargar, recientes, valido, pintarRuta, ponerCarpeta,
     valores: () => ({ proyecto: pP.value, carpeta: pC.value === NUEVO ? "" : pC.value, nombre: nom.value.trim(),
       notas: q(".dNotas").value.trim() }),
     guardarUltimo: () => { try { localStorage.setItem(clave, JSON.stringify({ proyecto: pP.value, carpeta: pC.value === NUEVO ? "" : pC.value })); } catch (e) { } } };
@@ -2021,7 +2073,7 @@ $("#bEnsIni").onclick = async () => {
 
 ${r.texto}
 
-${r.etapas.map((t, k) => `${k + 1}. ${t}`).join("\n")}
+${(r.bloques ? r.bloques.map(b => "■ " + b.texto + "\n" + b.pasos.map(t => "      " + t).join("\n")) : r.etapas.map((t, k) => `${k + 1}. ${t}`)).join("\n")}
 
 PARAR (aquí y en En vivo) apaga la salida y termina el ensayo.
 ¿Empezar?`)) return;
@@ -2095,13 +2147,19 @@ async function cargarPlanes(elegir) {
   s.add(new Option("— plan nuevo (aún sin guardar) —", ""));
   for (const n of lista) s.add(new Option(n, n));
   s.value = lista.includes(antes) ? antes : "";
-  if (s.value && s.value !== planEd.nombre) await leerPlan(s.value); else if (!s.value && !planEd.etapas.length) pintarPlan();
+  if (s.value && s.value !== planEd.nombre) await leerPlan(s.value); else if (!s.value && planVacio()) pintarPlan();
 }
 async function leerPlan(nombre) {
   try {
     const p = await api(`/api/plan?proyecto=${encodeURIComponent(destinos.ens.valores().proyecto)}&nombre=${encodeURIComponent(nombre)}`);
     planEd = { nombre, descripcion: p.descripcion || "", maximos: p.maximos || {}, maximos_spd: p.maximos_spd || {},
-      guardas: p.guardas || [], etapas: p.etapas || [] };
+      guardas: p.guardas || [], etapas: p.etapas || [], ...(Array.isArray(p.bloques) ? { bloques: p.bloques } : {}) };
+    // 27-nov-2026: un plan guardado como lista se abre ya por bloques si tiene algo que se repite (son las mismas etapas;
+    // «Lista de etapas» lo devuelve a la lista). Si no hay repetición o falla, se queda como lista.
+    if (!planEd.bloques && planEd.etapas.length) try {
+      const b = (await api("/api/plan/agrupar", { etapas: planEd.etapas.map(etapaLimpia) })).bloques;
+      if (b) { planEd.bloques = b; planEd.etapas = []; }
+    } catch (e) { }
     if (p.ensayo) { ponerOpcionesEnsayo(p.ensayo); toast(`Plan «${nombre}»: también se han puesto sus opciones del ensayo (revísalas)`); }
   } catch (e) { toast(e.message, true); }
   pintarPlan();
@@ -2137,7 +2195,14 @@ function opcionesEnsayo() {
 }
 function ponerOpcionesEnsayo(o) {
   const q = s => $("#ensDestino " + s);
-  if (o.nombre_sugerido && !q(".dNombre").value.trim()) { q(".dNombre").value = o.nombre_sugerido; q(".dNombre").dispatchEvent(new Event("input")); }
+  // 11-nov: el nombre sugerido del plan sustituye también al sugerido por el plan ANTERIOR (un ensayo de 400 mA se
+  // guardó como «…300mA» porque el campo seguía con el nombre del plan de antes). Un nombre escrito a mano se respeta
+  if (o.nombre_sugerido) {
+    const dn = q(".dNombre"); let ant = "";
+    try { ant = localStorage.getItem("ens_nombre_sugerido") || ""; } catch (e) { }
+    if (!dn.value.trim() || dn.value.trim() === ant) { dn.value = o.nombre_sugerido; dn.dispatchEvent(new Event("input")); }
+    try { localStorage.setItem("ens_nombre_sugerido", o.nombre_sugerido); } catch (e) { }
+  }
   if (o.notas != null) q(".dNotas").value = o.notas;
   if (o.condiciones != null) $("#ensCond").value = o.condiciones;
   if (o.osc !== undefined) {
@@ -2151,6 +2216,7 @@ function ponerOpcionesEnsayo(o) {
   if (o.pre_s != null) $("#ensPre").value = o.pre_s;
   if (o.apagar_al_terminar != null) $("#ensApagar").checked = !!o.apagar_al_terminar;
   if (o.cola_s != null) $("#ensCola").value = o.cola_s;
+  if (o.carpeta) destinos.ens.ponerCarpeta(o.carpeta).catch(e => toast(e.message, true));
   $("#ensCola").disabled = !$("#ensApagar").checked;
   tamEns(); destinos.ens.pintarRuta(); comprobarPronto();
 }
@@ -2180,20 +2246,118 @@ for (const m of ["V", "I"]) $(`#planMaxS${m}`).addEventListener("input", () => {
 $("#planGuardas").addEventListener("input", () => {
   planEd.guardas = $("#planGuardas").value.split(/\n|;/).map(x => x.trim()).filter(Boolean); comprobarPronto();
 });
+// ---- 27-nov-2026: guardas con desplegables (medida disponible · condición · valor) y nombres legibles de las medidas.
+// Por dentro siguen siendo el texto de siempre («cdaq.TSolderPoint >= 100»): el servidor y los planes guardados no cambian.
+let medidasPlan = {};
+const MAGNITUD = { V: "tensión", I: "corriente", P: "potencia" };
+function nombreMedida(k) {
+  let m;
+  if ((m = /^cdaq\.(.+)$/.exec(k))) return `${m[1]} (cDAQ)`;
+  if ((m = /^tc\.(.+)$/.exec(k))) return `${m[1]} (termopar de PicoLog)`;
+  if ((m = /^spd\.(CH\d)\.([VIP])$/.exec(k))) return `Siglent ${m[1]} · ${MAGNITUD[m[2]]}`;
+  if ((m = /^ea\.([VIP])$/.exec(k))) return `Fuente EA · ${MAGNITUD[m[1]]}`;
+  return k;
+}
+const unidadMedida = k => { const m = /^(?:spd\.CH\d|ea)\.([VIP])$/.exec(k); return m ? { V: "V", I: "A", P: "W" }[m[1]] : ""; };
+const valorMedida = k => medidasPlan[k] == null ? "—" : `${numEs(+(+medidasPlan[k]).toPrecision(4))}${unidadMedida(k) ? " " + unidadMedida(k) : ""}`;
+const OPS_GUARDA = [[">=", "llega a"], [">", "pasa de"], ["<=", "baja hasta"], ["<", "baja de"]];
+function pintarGuardas() {
+  const cont = $("#planGuardasFilas");
+  if (!cont || cont.contains(document.activeElement)) return;              // no se repinta mientras se está eligiendo o escribiendo
+  cont.innerHTML = "";
+  const G = planEd.guardas = planEd.guardas || [], disp = Object.keys(medidasPlan).sort();
+  const guardar = () => { $("#planGuardas").value = G.join("\n"); comprobarPronto(); };
+  G.forEach((g, i) => {
+    const fila = document.createElement("div"); fila.className = "planFila fila"; fila.style.cssText = "align-items:center;gap:5px;flex-wrap:nowrap";
+    const x = document.createElement("button"); x.textContent = "✕"; x.title = "Quitar esta guarda"; x.style.padding = "1px 7px";
+    x.onclick = () => { G.splice(i, 1); guardar(); document.activeElement.blur(); pintarGuardas(); };
+    fila.append("Si", ...controlesCondicion(g, t => { G[i] = t; guardar(); }), x); cont.append(fila);
+  });
+  if (!G.length) cont.innerHTML = `<div class="suave">Sin guardas: nada apaga el plan por una medida.</div>`;
+}
+// los tres controles de una condición (medida disponible · llega a / baja de… · valor); avisan con el texto «medida op número».
+// Los usan las guardas y el paso «Esperar una condición» (27-nov-2026)
+function controlesCondicion(texto, alCambiar) {
+  const disp = Object.keys(medidasPlan).sort();
+  const m = /^\s*(\S*?)\s*(>=|<=|>|<)\s*(-?[\d.,]*)\s*$/.exec(texto || "") || [null, (texto || "").trim(), ">=", ""];
+  const sm = document.createElement("select"); sm.style.cssText = "flex:1 1 90px;min-width:0;max-width:230px";
+  if (!m[1]) sm.add(new Option("— elige la medida —", ""));
+  for (const k of disp) sm.add(new Option(nombreMedida(k), k));
+  if (m[1] && !disp.includes(m[1])) sm.add(new Option(`${nombreMedida(m[1])} — NO disponible ahora`, m[1]));
+  sm.value = m[1]; sm.title = "Salen las medidas que hay ahora mismo: los canales configurados del cDAQ y de PicoLog y las fuentes conectadas";
+  const so = document.createElement("select"); for (const [v, t] of OPS_GUARDA) so.add(new Option(t, v)); so.value = m[2];
+  const val = document.createElement("input"); val.type = "number"; val.step = "any"; val.style.width = "62px"; val.value = (m[3] || "").replace(",", ".");
+  const uni = document.createElement("b"); uni.textContent = unidadMedida(m[1]);
+  const cambiar = () => { uni.textContent = unidadMedida(sm.value); alCambiar(`${sm.value} ${so.value} ${val.value}`.trim()); };
+  sm.onchange = so.onchange = cambiar; val.oninput = cambiar;
+  return [sm, so, val, uni];
+}
+// una condición con palabras: «cdaq.T0 >= 60» -> «T0 (cDAQ) llega a 60»
+function condicionClara(t) {
+  const m = /^\s*(\S+)\s*(>=|<=|>|<)\s*(-?[\d.,]+)\s*$/.exec(t || "");
+  return m ? `${nombreMedida(m[1])} ${{ ">=": "llegue a", ">": "pase de", "<=": "baje hasta", "<": "baje de" }[m[2]]} ${numEs(+m[3].replace(",", "."))}${unidadMedida(m[1]) ? " " + unidadMedida(m[1]) : ""}` : (t || "…");
+}
+$("#bGuardaMas").onclick = () => { (planEd.guardas = planEd.guardas || []).push(`${Object.keys(medidasPlan).sort()[0] || ""} >= `);
+  $("#planGuardas").value = planEd.guardas.join("\n"); document.activeElement.blur(); pintarGuardas(); comprobarPronto(); };
+// el aviso de la comprobación, sin nombres internos: «cdaq.TSolderPoint» -> «TSolderPoint (cDAQ)»
+function mensajeClaro(t) {
+  return t.split("\n").map(l => {
+    const m = /^(-\s*)?(.+?): la medida «([^»]+)» no existe ahora \((.*)\)$/.exec(l);
+    if (m) {
+      const donde = /^Guarda (\d+)$/.exec(m[2]);
+      // menos es más: las medidas que sí hay ya salen en el desplegable de la guarda, aquí no se repiten
+      return `${m[1] || ""}${donde ? "La guarda " + donde[1] : m[2]} vigila «${nombreMedida(m[3])}», que ahora no se mide. ` +
+        (m[4] === "ninguna" ? "Conecta el equipo." : "Conecta el equipo o elige otra medida en su desplegable.");
+    }
+    return l.replace(/\b(?:cdaq|tc)\.[\wÀ-ÿ]+|\b(?:spd\.CH\d|ea)\.[VIP]\b/g, nombreMedida);
+  }).join("\n");
+}
 // medidas que se pueden usar en «esperar» y en las guardas, con su valor ahora (cada 3 s mientras se ve el editor)
 async function pintarMedidasPlan() {
   if ($("#ensPlanSec").classList.contains("oculto") || $("#latEnsayo").classList.contains("oculto")) return;
   try {
     const m = (await api("/api/plan/medidas")).medidas || {};
     const ks = Object.keys(m).sort();
-    $("#planMedidas").textContent = ks.length ? "Medidas: " + ks.map(k => `${k} = ${m[k] == null ? "—" : +(+m[k]).toPrecision(4)}`).join(" · ")
-      : "Sin medidas (conecta la EA, la Siglent, el cDAQ o PicoLog)";
+    const cambia = Object.keys(medidasPlan).sort().join() !== ks.join();
+    medidasPlan = m;
+    if (cambia) pintarGuardas();
+    // los valores ya están en la gráfica: aquí solo se avisa si no hay nada que vigilar
+    $("#planMedidas").textContent = ks.length ? "" : "Sin medidas (conecta la EA, la Siglent, el cDAQ o PicoLog)";
     const dl = $("#planMedidasLista");
     if (dl.dataset.k !== ks.join()) { dl.innerHTML = ks.map(k => `<option value="${k} >= ">`).join(""); dl.dataset.k = ks.join(); }
   } catch (e) { }
 }
 setInterval(pintarMedidasPlan, 3000);
 $("#bPlanAnadir").onclick = () => { planEd.etapas.push({ ...ETAPA_NUEVA[$("#planNuevaTipo").value] }); pintarPlan(); };
+$("#bPlanBloque").onclick = () => { planEd.bloques.push({ nombre: "Bloque " + (planEd.bloques.length + 1), pasos: [], _editando: true }); pintarPlan(); };
+$("#bPlanABloques").onclick = async () => {
+  if (planEd.bloques) return;
+  let solo = null;                                   // el servidor busca lo que se repite y lo deja como un bloque repetido
+  if (planEd.etapas.length) try { solo = (await api("/api/plan/agrupar", { etapas: planEd.etapas.map(etapaLimpia) })).bloques; } catch (e) { }
+  const n = planEd.etapas.length;
+  // 27-nov: si nada se repite, las fases de siempre en vez de un único bloque con todo: preparar (hasta encender),
+  // el ensayo y terminar (el apagado final con su marca)
+  const fases = () => {
+    const E = planEd.etapas, on = E.slice(0, 6).findIndex(e => e.tipo === "consignas" && e.salida === "on");
+    let fin = E.length; while (fin > on + 1 && ["apagar", "marca"].includes(E[fin - 1].tipo)) fin--;
+    if (!E.slice(fin).some(e => e.tipo === "apagar")) fin = E.length;
+    return [["Preparar", E.slice(0, on + 1)], ["Ensayo", E.slice(on + 1, fin)], ["Terminar", E.slice(fin)]]
+      .filter(([, p]) => p.length).map(([nombre, pasos]) => ({ nombre, pasos }));
+  };
+  planEd.bloques = solo || (n ? fases() : [{ nombre: "Preparar", pasos: [] }]);
+  planEd.etapas = []; pintarPlan();
+  const rep = (solo || []).find(b => b.repetir);
+  toast(solo ? `Agrupado solo: las ${n} etapas quedan en ${solo.length} bloques («${rep.nombre}» se repite). Son las mismas etapas`
+    : "Nada se repite en este plan: queda repartido en preparar, ensayo y terminar. Son las mismas etapas");
+};
+$("#bPlanAEtapas").onclick = async () => {
+  if (!planEd.bloques) return;
+  // 27-nov: solo se despliega (sin comprobar equipos ni máximos), así que también vale con un plan que ahora da avisos
+  let etapas;
+  try { etapas = (await api("/api/plan/desplegar", { bloques: planParaEnviar().bloques })).etapas; }
+  catch (e) { return toast("No se puede pasar a lista: " + e.message, true); }
+  planEd.etapas = etapas; delete planEd.bloques; pintarPlan();
+};
 // ejemplo para ver cómo se rellena: pausa, encender a 0,1 A, rampa hasta 1 A, mantener y apagar
 $("#bPlanEjemplo").onclick = () => {
   if (planEd.etapas.length && !confirm("¿Cambiar las etapas actuales por el ejemplo?")) return;
@@ -2211,23 +2375,217 @@ function planParaEnviar() {
   const msp = Object.fromEntries(Object.entries(planEd.maximos_spd || {}).filter(([, v]) => v !== null && v !== ""));
   return { nombre: planEd.nombre, descripcion: planEd.descripcion || "", maximos: planEd.maximos,
     ...(Object.keys(msp).length ? { maximos_spd: msp } : {}), guardas: planEd.guardas || [],
-    etapas: planEd.etapas.map(e => Object.fromEntries(Object.entries(e).filter(([k, v]) => v !== "" && v !== null && v !== undefined
-      && !(e.tipo === "rampa" && k === "desde")))) };
+    ...(planEd.bloques ? { bloques: planEd.bloques.map(b => ({ nombre: b.nombre || "", ...(b.repetir ? { repetir: b.repetir } : {}),
+      pasos: (b.pasos || []).map(etapaLimpia) })) } : { etapas: planEd.etapas.map(etapaLimpia) }) };
 }
+const etapaLimpia = e => Object.fromEntries(Object.entries(e).filter(([k, v]) => v !== "" && v !== null && v !== undefined
+  && !(e.tipo === "rampa" && k === "desde")));
+const planVacio = () => planEd.bloques ? !planEd.bloques.length : !planEd.etapas.length;
 // una fila por etapa: tipo + sus campos + subir/bajar/quitar
 function pintarPlan() {
   for (const m of ["V", "I", "P"]) $(`#planMax${m}`).value = planEd.maximos[m] ?? "";
   for (const m of ["V", "I"]) $(`#planMaxS${m}`).value = (planEd.maximos_spd || {})[m] ?? "";
   if (document.activeElement !== $("#planGuardas")) $("#planGuardas").value = (planEd.guardas || []).join("\n");
+  pintarGuardas();
   pintarMedidasPlan();
   const cont = $("#planEtapas"); cont.innerHTML = "";
-  planEd.etapas.forEach((e, i) => {
+  const enBloques = !!planEd.bloques;
+  $("#planAnadirEtapa").hidden = enBloques; $("#bPlanBloque").hidden = !enBloques;
+  $("#bPlanABloques").classList.toggle("activo", enBloques); $("#bPlanAEtapas").classList.toggle("activo", !enBloques);
+  $("#planFormaNota").textContent = enBloques
+    ? `${planEd.bloques.length} bloque${planEd.bloques.length === 1 ? "" : "s"} · ${planEd.bloques.reduce((s, b) => s + etapasDeBloque({ ...b, pasos: b.pasos || [] }), 0)} etapas al desplegar`
+    : (planEd.etapas.length ? `${planEd.etapas.length} etapas, una a una` : "");
+  if (enBloques) pintarBloques(cont);
+  else planEd.etapas.forEach((e, i) => cont.append(filaEtapa(e, i, planEd.etapas, null)));
+  if (!enBloques && !planEd.etapas.length) cont.innerHTML = `<div class="suave">Sin etapas: elige un tipo abajo y pulsa «+ Añadir etapa».</div>`;
+  comprobarPronto();
+}
+// ---- planes por bloques (17-nov-2026): cada bloque es un grupo de pasos con nombre; puede repetirse para una lista de
+// valores de una variable ($I en un campo = el valor de la vuelta; {I} o {I×1000} en un texto). El servidor lo despliega
+// a las etapas de siempre (plan_bloques.py): la ejecución, las guardas y el registro no cambian.
+const vueltasDe = r => {
+  if (!r) return null;
+  if (Array.isArray(r.valores)) return r.valores.length;
+  const n = Math.floor((r.hasta - r.desde) / r.paso + 1e-9) + 1;
+  return Number.isFinite(n) && n > 0 ? n : 0;
+};
+// ---- vista de lectura (27-nov-2026): lo que se diseñó en la maqueta «Editor de ensayos por bloques». Cada bloque es una
+// tarjeta con sus pasos en pastillas de una línea; «Editar» abre los formularios de ese bloque y «Listo» los cierra.
+const numEs = x => (+(+x).toPrecision(6)).toLocaleString("es-ES", { maximumFractionDigits: 4 });
+const txtDur = s => s == null || s === "" ? "hasta «Siguiente»" : typeof s === "string" ? "el tiempo de la vuelta"
+  : s < 120 ? `${numEs(s)} s` : s < 7200 ? `${numEs(+(s / 60).toFixed(2))} min` : `${numEs(+(s / 3600).toFixed(2))} h`;
+const txtMag = (x, u) => typeof x === "string" ? `${u === "A" ? "I" : u === "V" ? "V" : "P"} de la vuelta`
+  : u === "A" && Math.abs(x) < 1 ? `${numEs(x * 1000)} mA` : `${numEs(x)} ${u}`;
+const hay = x => x !== undefined && x !== null && x !== "";
+function resumenPaso(p) {
+  const fu = !p.fuente ? "" : p.fuente === "todo" ? "todo" : p.fuente.replace(/^spd\./, "");
+  if (p.tipo === "consignas") {
+    if (hay(p.I) && !hay(p.V) && !hay(p.P) && !p.salida) return "fijar " + (typeof p.I === "string" ? "I" : txtMag(p.I, "A"));
+    const c = [];
+    if (hay(p.V)) c.push(txtMag(p.V, "V"));
+    if (hay(p.I)) c.push(txtMag(p.I, "A"));
+    if (hay(p.P)) c.push(txtMag(p.P, "W"));
+    if (p.salida === "on") c.push("encender"); else if (p.salida === "off") c.push("salida apagada");
+    return (fu ? fu + ": " : "") + (c.join(" · ") || "sin cambios");
+  }
+  if (p.tipo === "mantener") return "mantener " + txtDur(p.duracion_s);
+  if (p.tipo === "marca") return "marca";
+  if (p.tipo === "apagar") return !fu || fu === "todo" ? "apagar todo" : "apagar " + fu;
+  if (p.tipo === "pausa") return "esperar a «Continuar»";
+  if (p.tipo === "esperar") return "esperar a que " + condicionClara(p.condicion) + " o «Siguiente»";   // 10-dic: las dos salidas de la espera
+  if (p.tipo === "captura") return "captura" + (p.nombre ? " " + p.nombre : "");
+  if (p.tipo === "rampa") { const m = p.magnitud || "I";
+    return `rampa de ${m} hasta ${hay(p.hasta) ? txtMag(p.hasta, { V: "V", I: "A", P: "W" }[m]) : "…"} en ${txtDur(p.duracion_s)}`; }
+  return TIPOS_ETAPA[p.tipo] || p.tipo || "?";
+}
+function txtRepetir(b) {
+  const r = b.repetir, n = vueltasDe(r), v = r.variable || "I", ref = "$" + v, veces = `${n} ${n === 1 ? "vez" : "veces"}`;
+  const enI = b.pasos.some(p => p.I === ref), enV = b.pasos.some(p => p.V === ref);
+  if (!b.pasos.some(p => Object.values(p).includes(ref))) return `repetir ${veces}`;      // solo cuenta vueltas (pulso 1 de 3…)
+  if (b.pasos.some(p => p.duracion_s === ref)) {                                           // lo que cambia es un tiempo
+    const vs = Array.isArray(r.valores) ? r.valores : Array.from({ length: n }, (_, i) => r.desde + i * r.paso);
+    return `repetir con tiempo = ${vs.slice(0, 4).map(txtDur).join("; ")}${vs.length > 4 ? "; …" : ""} · ${veces}`;
+  }
+  const k = enI && !enV ? 1000 : 1, u = enI && !enV ? " mA" : enV && !enI ? " V" : "", f = x => numEs(x * k);
+  if (Array.isArray(r.valores)) return `repetir para ${v} = ${r.valores.slice(0, 4).map(f).join("; ")}${r.valores.length > 4 ? "; …" : ""}${u} · ${veces}`;
+  const ultimo = r.desde + (n - 1) * r.paso, d = f(Math.abs(r.paso));
+  return `repetir para ${v} = ${f(r.desde)} … ${f(ultimo)}${u}, de ${d} en ${d} · ${veces}`;
+}
+function etapasDeBloque(b) {
+  const n = vueltasDe(b.repetir);
+  if (n === null) return b.pasos.length;
+  return b.pasos.reduce((s, p) => s + (p.vueltas === "primera" ? Math.min(1, n) : p.vueltas === "resto" || p.vueltas === "no_ultima" ? Math.max(0, n - 1) : n), 0);
+}
+function tarjetaBloque(b, k) {
+  const caja = document.createElement("div"); caja.className = "planBloque tarjeta" + (b.repetir ? " repite" : "");
+  const cab = document.createElement("div"); cab.className = "bCab";
+  cab.append(Object.assign(document.createElement("span"), { className: "bNum", textContent: `Bloque ${k + 1}` }),
+    Object.assign(document.createElement("span"), { className: "bNombreTxt", textContent: b.nombre || "sin nombre" }));
+  if (b.repetir) cab.append(Object.assign(document.createElement("span"), { className: "veces", textContent: txtRepetir(b) }));
+  const acc = document.createElement("span"); acc.className = "acc";
+  const ed = document.createElement("button"); ed.textContent = "Editar"; ed.title = "Abre los campos de este bloque para cambiar sus pasos y sus valores";
+  ed.onclick = () => { b._editando = true; pintarPlan(); };
+  acc.append(ed); cab.append(acc); caja.append(cab);
+  const ref = b.repetir ? "$" + (b.repetir.variable || "I") : null;
+  // «lectura»: en un bloque que barre la corriente, desde que se vuelve a una corriente fija hasta el final de la vuelta
+  let lect = -1;
+  if (ref) { const j0 = b.pasos.findIndex(p => p.I === ref);
+    if (j0 >= 0) lect = b.pasos.findIndex((p, j) => j > j0 && p.tipo === "consignas" && typeof p.I === "number"); }
+  const pasos = document.createElement("div"); pasos.className = "bPasos";
+  // textos con el valor de la 1.ª vuelta puesto, para leerlos sin llaves («50 mA: 30 s», no «{I×1000} mA: 30 s»)
+  const v0 = b.repetir ? (Array.isArray(b.repetir.valores) ? b.repetir.valores[0] : b.repetir.desde) : null;
+  const con = (b.repetir && b.repetir.con) || {};
+  const legible = t => !b.repetir || typeof t !== "string" ? t
+    : t.replace(/\{([A-Za-z_]\w*)(×1000)?\}/g, (m, n, mil) => n === (b.repetir.variable || "I") ? numEs(v0 * (mil ? 1000 : 1))
+      : Array.isArray(con[n]) ? con[n][0] : m);
+  const marcas = [], TOPE = 12;
+  let puestas = 0, sobran = 0;
+  b.pasos.forEach((p, j) => {
+    if (p.tipo !== "marca" && puestas >= TOPE) { sobran++; return; }               // un bloque larguísimo sin repetición no llena la pantalla
+    if (p.tipo === "marca") { marcas.push(legible(p.texto || "")); return; }       // las marcas no son pasos de lo que pasa: van aparte
+    // la pareja «solo 1.ª vuelta» + «desde la 2.ª» del mismo ajuste es un solo paso; lo que la 1.ª hace de más, al pasar el ratón
+    const ant = b.pasos[j - 1], sig = b.pasos[j + 1];
+    if (p.vueltas === "primera" && sig && sig.vueltas === "resto" && sig.tipo === p.tipo) return;
+    const pareja = p.vueltas === "resto" && ant && ant.vueltas === "primera" && ant.tipo === p.tipo ? ant : null;
+    const s = document.createElement("span");
+    s.className = "pastilla" + (lect >= 0 && j >= lect ? " l" : "");
+    s.textContent = resumenPaso(p);
+    if (p.vueltas && !pareja) s.append(Object.assign(document.createElement("small"), { textContent: p.vueltas === "primera" ? " · solo 1.ª vuelta" : p.vueltas === "no_ultima" ? " · salvo tras la última" : " · desde la 2.ª" }));
+    s.title = [pareja ? "En la 1.ª vuelta: " + resumenPaso(pareja) : "", legible(p.mensaje), p.texto ? "Texto en el registro: «" + legible(p.texto) + "»" : "", lect >= 0 && j >= lect ? "Paso de lectura" : ""].filter(Boolean).join(" · ");
+    pasos.append(s); puestas++;
+  });
+  if (sobran) pasos.append(Object.assign(document.createElement("span"), { className: "pastilla m", textContent: `… y ${sobran} pasos más`, title: "Pulsa «Editar» para verlos todos" }));
+  if (marcas.length) {
+    const m = Object.assign(document.createElement("span"), { className: "suave", textContent: `+ ${marcas.length} marca${marcas.length === 1 ? "" : "s"} en el registro` });
+    m.style.alignSelf = "center";
+    m.title = (b.repetir ? "Texto que queda en el registro, con los valores de la 1.ª vuelta:\n" : "Texto que queda en el registro:\n") + marcas.map(t => "«" + t + "»").join("\n");
+    pasos.append(m);
+  }
+  caja.append(pasos);
+  return caja;
+}
+function pintarBloques(cont) {
+  const B = planEd.bloques;
+  B.forEach((b, k) => {
+    b.pasos = b.pasos || [];
+    if (!b._editando && b.pasos.length) { cont.append(tarjetaBloque(b, k)); return; }
+    const caja = document.createElement("div"); caja.className = "planBloque" + (b._plegado ? " plegado" : "");
+    const cab = document.createElement("div"); cab.className = "bCab";
+    const pl = document.createElement("button"); pl.textContent = b._plegado ? "▸" : "▾"; pl.title = "Plegar o desplegar los pasos de este bloque";
+    pl.style.padding = "1px 7px"; pl.onclick = () => { b._plegado = !b._plegado; pintarPlan(); };
+    const nom = document.createElement("input"); nom.className = "bNombre"; nom.value = b.nombre || ""; nom.placeholder = "nombre del bloque";
+    nom.oninput = () => { b.nombre = nom.value; comprobarPronto(); };
+    const modo = document.createElement("select");
+    for (const [v, t] of [["", "una vez"], ["rango", "repetir: desde – hasta – de"], ["lista", "repetir: lista de valores"]]) modo.add(new Option(t, v));
+    modo.value = !b.repetir ? "" : Array.isArray(b.repetir.valores) ? "lista" : "rango";
+    modo.title = "Una vez, o una vuelta por cada valor de una variable";
+    modo.onchange = () => {
+      const v = (b.repetir && b.repetir.variable) || "I";
+      if (!modo.value) { delete b.repetir; b.pasos.forEach(p => delete p.vueltas); }
+      else b.repetir = modo.value === "lista" ? { variable: v, valores: [0.1, 0.2] } : { variable: v, desde: 0.05, hasta: 1.5, paso: 0.05 };
+      pintarPlan();
+    };
+    cab.append(pl, Object.assign(document.createElement("span"), { className: "bNum", textContent: `Bloque ${k + 1}` }), nom, modo);
+    if (b.repetir) {
+      const r = b.repetir, cuenta = document.createElement("span"); cuenta.className = "suave";
+      const pinta = () => { const n = vueltasDe(r); cuenta.textContent = `→ ${n} vuelta${n === 1 ? "" : "s"} × ${b.pasos.length} pasos`; };
+      const campo = (txt, k2, clase, parse) => {
+        const l = document.createElement("label"); l.append(txt + " ");
+        const inp = document.createElement("input"); inp.className = clase;
+        inp.value = Array.isArray(r[k2]) ? r[k2].join("; ") : r[k2] ?? "";
+        inp.oninput = () => { r[k2] = parse(inp.value); pinta(); comprobarPronto(); };
+        l.append(inp); return l;
+      };
+      const numero = v => v.trim() === "" ? null : +v.replace(",", ".");
+      const va = campo("variable", "variable", "corto", v => v.trim());
+      va.title = "Nombre de la variable (una palabra). En los pasos: $" + r.variable + " en un campo; {" + r.variable + "} o {" + r.variable + "×1000} en un texto";
+      va.querySelector("input").onchange = pintarPlan;
+      cab.append(va);
+      if (Array.isArray(r.valores)) cab.append(campo("valores", "valores", "largo",
+        v => v.split(/[;\s]+/).map(x => x.trim()).filter(Boolean).map(x => +x.replace(",", "."))));
+      else cab.append(campo("desde", "desde", "corto", numero), campo("hasta", "hasta", "corto", numero), campo("de", "paso", "corto", numero));
+      pinta(); cab.append(cuenta);
+    }
+    const acc = document.createElement("span"); acc.className = "acc";
+    { const listo = document.createElement("button"); listo.textContent = "✓ Listo"; listo.className = "primario";
+      listo.title = "Cierra los campos y deja el bloque como tarjeta de lectura"; listo.onclick = () => { delete b._editando; pintarPlan(); }; acc.append(listo); }
+    for (const [t, tit, fn] of [["↑", "Subir el bloque", () => k > 0 && B.splice(k - 1, 0, B.splice(k, 1)[0])],
+      ["↓", "Bajar el bloque", () => k < B.length - 1 && B.splice(k + 1, 0, B.splice(k, 1)[0])],
+      ["✕", "Quitar el bloque con sus pasos", () => (!b.pasos.length || confirm(`¿Quitar el bloque «${b.nombre || k + 1}» con sus ${b.pasos.length} pasos?`)) && B.splice(k, 1)]]) {
+      const x = document.createElement("button"); x.textContent = t; x.title = tit; x.onclick = () => { fn(); pintarPlan(); }; acc.append(x);
+    }
+    cab.append(acc); caja.append(cab);
+    if (b.repetir) caja.append(Object.assign(document.createElement("div"), { className: "bNota",
+      textContent: `En los pasos, $${b.repetir.variable} en un campo es el valor de la vuelta; en un texto, {${b.repetir.variable}} o {${b.repetir.variable}×1000}.` +
+        Object.entries(b.repetir.con || {}).map(([n, l]) => ` Además, en los textos {${n}} cambia en cada vuelta: ${l.slice(0, 4).join("; ")}${l.length > 4 ? "; …" : ""}.`).join("") }));
+    b.pasos.forEach((e, i) => caja.append(filaEtapa(e, i, b.pasos, b)));
+    const pie = document.createElement("div"); pie.className = "fila"; pie.style.marginTop = "4px";
+    const tipo = document.createElement("select");
+    for (const [v, t] of Object.entries(TIPOS_ETAPA)) tipo.add(new Option(t, v));
+    const mas = document.createElement("button"); mas.textContent = "+ Añadir paso";
+    mas.onclick = () => { b.pasos.push({ ...ETAPA_NUEVA[tipo.value] }); pintarPlan(); };
+    pie.append(tipo, mas); caja.append(pie);
+    cont.append(caja);
+  });
+  if (!B.length) cont.innerHTML = `<div class="suave">Sin bloques: pulsa «+ Añadir bloque».</div>`;
+}
+// una fila por etapa (o por paso de un bloque): tipo + sus campos + subir/bajar/quitar
+function filaEtapa(e, i, lista, bloque) {
+    const vr = bloque && bloque.repetir ? (bloque.repetir.variable || "I") : "";
     const f = document.createElement("div"); f.className = "planFila";
     const num = (k, nombreCampo, unidad, titulo, escala = 1, ph = "") => {
       const l = document.createElement("label"); l.title = titulo || "";
-      l.innerHTML = `${nombreCampo} <input type="number" min="0" step="any" placeholder="${ph}"><b>${unidad}</b>`;
-      const inp = l.querySelector("input"); inp.value = e[k] === undefined || e[k] === null ? "" : +(e[k] / escala).toFixed(6);
-      inp.oninput = () => { e[k] = inp.value === "" ? null : +inp.value * escala; comprobarPronto(); };
+      // en un bloque que se repite el campo admite también $I (el valor de la vuelta)
+      l.innerHTML = vr ? `${nombreCampo} <input type="text" class="numtxt" placeholder="${ph ? ph + " o " : ""}$${vr}"><b>${unidad}</b>`
+        : `${nombreCampo} <input type="number" min="0" step="any" placeholder="${ph}"><b>${unidad}</b>`;
+      if (vr) l.title = (titulo ? titulo + ". " : "") + `Un número, o $${vr} para poner el valor de cada vuelta`;
+      const inp = l.querySelector("input");
+      inp.value = e[k] === undefined || e[k] === null ? "" : typeof e[k] === "string" ? e[k] : +(e[k] / escala).toFixed(6);
+      inp.oninput = () => {
+        const v = inp.value.trim();
+        e[k] = v === "" ? null : v.startsWith("$") ? v : +v.replace(",", ".") * escala;
+        comprobarPronto();
+      };
       return l;
     };
     const txt = (k, ph) => {
@@ -2243,8 +2601,13 @@ function pintarPlan() {
     cab.className = "planCab"; campos.className = "planCampos";
     cab.append(Object.assign(document.createElement("span"), { className: "num", textContent: i + 1 + "." }));
     const tipo = sel("tipo", Object.entries(TIPOS_ETAPA));
-    tipo.onchange = () => { planEd.etapas[i] = { ...ETAPA_NUEVA[tipo.value] }; pintarPlan(); };
+    tipo.onchange = () => { lista[i] = { ...ETAPA_NUEVA[tipo.value] }; pintarPlan(); };
     cab.append(tipo);
+    if (vr) {
+      const cu = sel("vueltas", [["", "en todas las vueltas"], ["primera", "solo en la 1.ª vuelta"], ["resto", "en todas menos la 1.ª"], ["no_ultima", "en todas menos la última"]]);
+      cu.title = "En qué vueltas del bloque se hace este paso (p. ej. encender la salida solo en la primera)";
+      cab.append(cu);
+    }
     const spd = (e.fuente || "").startsWith("spd."), ch3 = e.fuente === "spd.CH3";
     if (["consignas", "rampa", "apagar"].includes(e.tipo)) {
       const fu = sel("fuente", e.tipo === "apagar" ? [...FUENTES_PLAN, ["todo", "TODAS las fuentes"]]
@@ -2263,10 +2626,9 @@ function pintarPlan() {
       !spd && num("P", "Potencia", "W", "Consigna de potencia (vacío: no se toca)", 1, "igual"),
       sel("salida", [["", "salida: no se toca"], ["on", "salida: ENCENDER"], ["off", "salida: APAGAR"]])].filter(Boolean));
     if (e.tipo === "esperar") {
-      const c = txt("condicion", "p. ej. cdaq.T0 >= 60"); c.setAttribute("list", "planMedidasLista");
-      c.title = "Medida, operador (>= <= > <) y número. Las medidas disponibles están debajo de las guardas";
-      campos.append(c, num("max_s", "como mucho", "min", "Vacío: sin límite", 60, "sin límite"),
-        sel("si_no", [["parar", "si no se cumple: PARAR (apaga)"], ["seguir", "si no se cumple: seguir"]]));
+      campos.append("hasta que", ...controlesCondicion(e.condicion, t => { e.condicion = t; comprobarPronto(); }), num("max_s", "como mucho", "min", "Vacío: sin límite", 60, "sin límite"),
+        sel("si_no", [["parar", "si no se cumple: PARAR (apaga)"], ["seguir", "si no se cumple: seguir"]]),
+        txt("texto", "texto en el registro (opcional)"));
     }
     if (e.tipo === "rampa") {
       const u = () => ({ V: "V", I: "A", P: "W" })[e.magnitud || "I"];
@@ -2276,7 +2638,9 @@ function pintarPlan() {
         num("duracion_s", "durante", "min", "Duración total de la rampa (cada paso dura lo mismo)", 60));
       campos.querySelector("select").addEventListener("change", pintarPlan);
     }
-    if (e.tipo === "mantener") campos.append(num("duracion_s", "durante", "min", "Vacío: hasta pulsar Siguiente", 60, "hasta Siguiente"));
+    if (e.tipo === "mantener") { const enS = typeof e.duracion_s === "number" && e.duracion_s < 120;      // 27-nov: lo corto, en segundos
+      campos.append(num("duracion_s", "durante", enS ? "s" : "min", "Vacío: hasta pulsar Siguiente", enS ? 1 : 60, "hasta Siguiente"),
+        txt("texto", "texto en el registro (opcional)")); }
     if (e.tipo === "pausa") campos.append(txt("mensaje", "mensaje que verás (p. ej. coloca los termopares)"));
     if (e.tipo === "captura") campos.append(txt("nombre", "nombre de la captura"));
     if (e.tipo === "marca") campos.append(txt("texto", "texto de la marca en fuente.csv"));
@@ -2290,30 +2654,32 @@ function pintarPlan() {
       marca: "→ deja este texto en fuente.csv (para encontrarlo luego) y sigue.",
       apagar: e.fuente === "todo" ? "→ apaga TODAS las salidas de todas las fuentes y sigue."
         : "→ apaga la salida y sigue (si es la última, termina el ensayo).",
-      esperar: `→ espera a que se cumpla la condición${e.max_s ? `; si en ${+(e.max_s / 60).toFixed(2)} min no se cumple, ${e.si_no === "seguir" ? "sigue igualmente" : "PARA el plan y apaga"}` : " (sin límite: también puedes pulsar «Siguiente»)"}.` }[e.tipo];
-    campos.append(Object.assign(document.createElement("div"), { className: "cuando", textContent: cuando }));
+      esperar: `→ espera a que se cumpla la condición${e.max_s ? `; si en ${+(e.max_s / 60).toFixed(2)} min no se cumple, ${e.si_no === "seguir" ? "sigue igualmente" : "PARA el plan y apaga"}` : ""}; también sigue si pulsas «Siguiente».` }[e.tipo];
+    // 27-nov: la explicación va en texto emergente (al pasar el ratón por el tipo de etapa), no como párrafo fijo
+    tipo.title = cab.title = (cuando || "").replace(/^→ /, "").replace(/^./, c => c.toUpperCase());
     const acc = document.createElement("span"); acc.className = "acc";
-    for (const [t, tit, fn] of [["↑", "Subir", () => i > 0 && planEd.etapas.splice(i - 1, 0, planEd.etapas.splice(i, 1)[0])],
-      ["↓", "Bajar", () => i < planEd.etapas.length - 1 && planEd.etapas.splice(i + 1, 0, planEd.etapas.splice(i, 1)[0])],
-      ["✕", "Quitar", () => planEd.etapas.splice(i, 1)]]) {
+    for (const [t, tit, fn] of [["↑", "Subir", () => i > 0 && lista.splice(i - 1, 0, lista.splice(i, 1)[0])],
+      ["↓", "Bajar", () => i < lista.length - 1 && lista.splice(i + 1, 0, lista.splice(i, 1)[0])],
+      ["✕", "Quitar", () => lista.splice(i, 1)]]) {
       const b = document.createElement("button"); b.textContent = t; b.title = tit; b.onclick = () => { fn(); pintarPlan(); }; acc.append(b);
     }
-    cab.append(acc); f.append(cab, campos); cont.append(f);
-  });
-  if (!planEd.etapas.length) cont.innerHTML = `<div class="suave">Sin etapas: elige un tipo abajo y pulsa «+ Añadir etapa».</div>`;
-  comprobarPronto();
+    cab.append(acc); f.append(cab, campos); return f;
 }
 function comprobarPronto() { clearTimeout(tPlan); tPlan = setTimeout(comprobarPlan, 400); }
 async function comprobarPlan() {
   const caja = $("#planComprobacion");
-  if (!planEd.etapas.length) { planOk = null; caja.className = "aviso-caja"; caja.textContent = "El plan está vacío."; return; }
+  if (planVacio()) { planOk = null; caja.className = "aviso-caja"; caja.textContent = "El plan está vacío."; return; }
   try {
     const r = await api("/api/plan/comprobar", { plan: planParaEnviar(), osc: $("#ensOsc").checked });
     planOk = r; caja.className = "aviso-caja ok";
-    caja.innerHTML = `<b>Plan correcto.</b> ${esc(r.resumen.texto)}`;
+    const claro = t => mensajeClaro(t).replace(/ >= /g, " llega a ").replace(/ <= /g, " baja hasta ").replace(/ > /g, " pasa de ").replace(/ < /g, " baja de ");
+    caja.innerHTML = `<b>Plan correcto.</b> ${esc(claro(r.resumen.texto))}` +
+      (r.resumen.bloques ? "<br>" + r.resumen.bloques.map(b => "· " + esc(claro(b.texto)
+        .replace(/\(I = ([\d.]+) … ([\d.]+)\)/, (m, a, z) => `(I de ${numEs(a * 1000)} a ${numEs(z * 1000)} mA)`)
+        .replace(/\((?:n|duracion_s) = [^)]*\)/, "").replace(/ ,/, ",").replace(/\b1 etapas/, "1 etapa"))).join("<br>") : "");
   } catch (e) {
     planOk = null; caja.className = "aviso-caja mal";
-    caja.innerHTML = esc(e.message).replace(/\n/g, "<br>");
+    caja.innerHTML = esc(mensajeClaro(e.message)).replace(/\n/g, "<br>");
   }
 }
 $("#ensOsc").addEventListener("change", () => { if (modoEns() === "plan") comprobarPronto(); });
@@ -2340,7 +2706,10 @@ function pintarPlanMarcha(pl) {
     "esperando usuario": "esperando que pulses Continuar", terminado: "terminado", parado: "parado", error: "PARADO POR ERROR" }[pl.estado] || pl.estado;
   $("#planInfo").className = "aviso-caja" + (pl.estado === "error" || pl.estado === "pausado" ? " mal" : "");
   $("#planInfo").innerHTML = `<b>Plan «${esc(pl.nombre || "sin nombre")}»</b> · ${est}` +
-    (pl.etapa ? `<br>Etapa ${pl.etapa}/${pl.etapas}: ${esc(pl.texto)}` : "") +
+    (pl.situacion ? `<br><b>Bloque ${pl.situacion.bloque}/${pl.situacion.bloques} «${esc(pl.situacion.nombre)}»</b>` +
+       (pl.situacion.vuelta ? ` · vuelta <b>${pl.situacion.vuelta} de ${pl.situacion.vueltas}</b> (${esc(pl.situacion.variable)} = ${+(+pl.situacion.valor).toPrecision(6)})` : "") +
+       ` · paso ${pl.situacion.paso}: ${esc(pl.texto)} <span class="suave">(etapa ${pl.etapa}/${pl.etapas})</span>`
+     : pl.etapa ? `<br>Etapa ${pl.etapa}/${pl.etapas}: ${esc(pl.texto)}` : "") +
     (pl.queda_etapa_s != null ? ` · quedan ${duracion(pl.queda_etapa_s)}` : "") +
     (pl.mensaje ? `<br><b>${esc(pl.mensaje)}</b>` : "");
   $("#bPlanPausa").textContent = espera ? "▶ Continuar" : "❚❚ Pausar";
@@ -2348,6 +2717,26 @@ function pintarPlanMarcha(pl) {
   const vivo = ["en marcha", "pausado", "esperando usuario", "esperando registro"].includes(pl.estado);
   for (const id of ["#bPlanPausa", "#bPlanSig", "#bPlanParar"]) $(id).disabled = !vivo;
   const ol = $("#planLista");
+  if (pl.origen && pl.bloques) {          // por bloques: una línea por bloque; el que está en curso, con su vuelta y sus pasos
+    const clave = "b" + pl.etapa + "/" + pl.etapas;
+    if (ol.dataset.k === clave) return;
+    const ahora = pl.etapa - 1, sit = pl.situacion;
+    ol.innerHTML = pl.bloques.map((nombre, k) => {
+      const idx = []; pl.origen.forEach((o, j) => { if (o[0] === k + 1) idx.push(j); });
+      const ultimo = idx[idx.length - 1], vueltas = pl.origen[ultimo][1];
+      const estado = ahora > ultimo ? "hecha" : ahora >= idx[0] ? "actual" : "";
+      let dentro = "", cab = vueltas ? ` · ${vueltas} vueltas` : "";
+      if (estado === "actual" && sit) {
+        if (vueltas) cab = ` · vuelta ${sit.vuelta} de ${vueltas} <progress max="${vueltas}" value="${sit.vuelta - 1}"></progress>`;
+        dentro = `<ol class="pasos">` + idx.filter(j => pl.origen[j][1] === sit.vuelta).map(j =>
+          `<li value="${pl.origen[j][2]}" class="${j < ahora ? "hecha" : j === ahora ? "actual" : ""}">${esc(pl.lista[j])}</li>`).join("") + `</ol>`;
+      }
+      return `<li class="${estado}"><b>${esc(nombre)}</b>${cab} <span class="suave">· ${idx.length} etapas</span>${dentro}</li>`;
+    }).join("");
+    ol.dataset.k = clave;
+    return;
+  }
+  if (ol.dataset.k) { ol.innerHTML = ""; ol.dataset.k = ""; }
   if (ol.childElementCount !== pl.lista.length) ol.innerHTML = pl.lista.map(t => `<li>${esc(t)}</li>`).join("");
   [...ol.children].forEach((li, k) => { li.className = k + 1 < pl.etapa ? "hecha" : k + 1 === pl.etapa ? "actual" : ""; });
 }
@@ -2530,8 +2919,45 @@ async function cargarPuertos() {
     [...s.options].filter(o => o.value.startsWith("COM")).forEach(o => o.remove());
     for (const p of ps) s.add(new Option(`${p.puerto} — ${p.descripcion}${p.ea ? " (EA)" : ""}`, p.puerto));
     s.value = v;
+    puertosVistos = ps; pintarRecomendacion();
   } catch (e) { }
 }
+// 30-nov (pedido de Kevin): «Conectar» junto al nombre de la fuente. Busca la fuente entre los puertos y recomienda:
+// una sola EA (por su identificador USB) -> ese puerto; varias -> hay que elegir; ninguna -> se prueba cada puerto con *IDN?
+let puertosVistos = [];
+function recomendacionFuente() {
+  const ea = puertosVistos.filter(p => p.ea), lista = l => l.map(p => p.puerto).join(", ");
+  if ($("#fOrigen").value === "sim") return "se conectará a la fuente simulada";
+  if (ea.length === 1) return `fuente EA vista en ${ea[0].puerto}`;
+  if (ea.length > 1) return `${ea.length} fuentes EA (${lista(ea)}): elige el puerto más abajo`;
+  if (puertosVistos.length) return `ninguna fuente EA a la vista; hay ${lista(puertosVistos)}`;
+  return "no se ve ningún puerto: ¿USB enchufado y fuente encendida?";
+}
+function pintarRecomendacion() { $("#fRecom").textContent = recomendacionFuente(); }
+$("#fOrigen").addEventListener("change", pintarRecomendacion);
+$("#bFConCab").onclick = async () => {
+  const b = $("#bFConCab"); b.disabled = true;
+  try {
+    let origen = "auto";
+    if ($("#fOrigen").value === "sim") origen = "sim";
+    else {
+      await cargarPuertos();                               // la lista se refresca cada 10 s: al pulsar se mira de nuevo
+      const ea = puertosVistos.filter(p => p.ea);
+      if (ea.length === 1) origen = ea[0].puerto;
+      else if (ea.length > 1) {
+        $("#fteDetalle").open = true; $("#fOrigen").focus();
+        toast(`Hay ${ea.length} fuentes EA (${ea.map(p => p.puerto).join(", ")}): elige el puerto en la lista y pulsa su «Conectar»`, true); return;
+      } else if (!puertosVistos.length) {
+        toast("No se ve ningún puerto serie: comprueba el cable USB y que la fuente esté encendida", true); return;
+      }
+    }
+    toast(origen === "auto" ? "Ninguna fuente EA a la vista: probando cada puerto…"
+      : origen === "sim" ? "Conectando con la fuente simulada…" : `Conectando con la fuente en ${origen}…`);
+    await api("/api/fuente/conectar", { origen });
+    toast(origen === "sim" ? "Fuente simulada conectada" : "Fuente conectada"); cargarConsignas = true;
+  } catch (e) { toast(e.message, true); }
+  finally { b.disabled = false; }
+};
 let cargarConsignas = true, consignasVistas = "";
 $("#bFCon").onclick = async () => {
   toast("Conectando con la fuente…");
@@ -2595,6 +3021,10 @@ function pintarPicoLog(pl, quien = "PicoLog") {
   // 9-nov (pedido del usuario): el nombre del EQUIPO (PicoLog o TC-08), no «Temperaturas»: el cDAQ también mide temperatura
   if (pl.estado === "cerrado") $("#pPl").innerHTML = '<span class="nl">PicoLog</span><span class="nc">PicoLog</span> · cerrado';
   $("#pPl").title = (v ? v + "\n" : "") + "Sin medir = ni el TC-08 en el panel ni una captura de PicoLog. Clic: ventana de temperaturas";
+  if (pl.sin_respuesta_desde) {      // 30-nov: TC-08 sin respuesta; el panel lo reintenta solo
+    $("#pPl").className = "pill mal"; $("#pPl").textContent = "TC-08 · sin respuesta";
+    $("#pPl").title = (pl.mensaje || "") + (v ? "\nÚltimos valores: " + v : "");
+  }
 }
 $("#bFDes").onclick = () => api("/api/fuente/desconectar", {}).catch(e => toast(e.message, true));
 $("#bFLocal").onclick = () => api("/api/fuente/local", {}).then(() => toast("Control devuelto al panel de la fuente")).catch(e => toast(e.message, true));
@@ -2685,6 +3115,7 @@ function pintarFuente(f) {
   $("#fModo").textContent = con && m.salida && m.modo ? m.modo : "";
   papelConsignas(f);
   $("#fteResumen").textContent = f.puerto ? (f.simulada ? "simulada" : f.puerto) + (f.remoto ? " · remoto" : "") : "desconectada";
+  $("#bFConCab").hidden = $("#fRecom").hidden = f.estado !== "desconectada";
   $$("#fProtMini span").forEach(s => s.classList.toggle("activa", a[s.dataset.p] === true));
   $("#fCons").textContent = con ? `· fijado ${fmt(k.V_lim_V, 2)} V · ${fmt(k.I_A, 3)} A · ${fmt(k.P_W, 1)} W` : "";
   const clave = JSON.stringify([k.V_lim_V, k.I_A, k.P_W]);
@@ -2805,8 +3236,50 @@ function pintarRegistro(lista) {
 }
 $("#bHist").onclick = () => $("#historial").classList.toggle("abierto");
 $("#histEquipo").onchange = $("#histAutor").onchange = () => E && pintarRegistro(E.registro);
+// 11-nov-2026 (pedido del usuario): UNA sola pestaña. Si el servidor se reinicia, esta página se entera (cambia
+// «arranque» en /api/estado) y se recarga sola; con un formulario abierto no recarga: avisa y deja el botón.
+// Mientras el servidor no contesta, lo dice en vez de quedarse con datos viejos.
+let ARRANQUE = null, caidoDesde = 0, avisoTipo = "";
+function avisoPanel(tipo, txt, boton) {
+  let d = $("#avisoPanel");
+  if (!tipo) { if (d) d.remove(); avisoTipo = ""; return; }
+  if (tipo === avisoTipo) return;
+  avisoTipo = tipo;
+  if (!d) {
+    d = document.createElement("div"); d.id = "avisoPanel"; d.setAttribute("role", "status");
+    d.style.cssText = "position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;gap:10px;align-items:center;" +
+      "padding:8px 14px;border-radius:8px;border:1px solid var(--borde);background:var(--panel);color:var(--texto);" +
+      "box-shadow:0 4px 14px rgba(0,0,0,.3);font-size:13px;max-width:90vw";
+    document.body.append(d);
+  }
+  d.textContent = txt;
+  if (boton) { const b = document.createElement("button"); b.textContent = boton; b.className = "primario"; b.onclick = recargarPanel; d.append(b); }
+}
+function recargarPanel() { try { sessionStorage.setItem("panel_recargado", String(Date.now())); } catch (e) { } location.reload(); }
+function servidorCaido() {
+  if (!caidoDesde) caidoDesde = Date.now();
+  if (Date.now() - caidoDesde > 2500 && avisoTipo !== "actualizado") avisoPanel("caido", "Reiniciando el panel… esta pestaña se actualiza sola cuando vuelva.");
+}
+function vigilarArranque(a) {
+  caidoDesde = 0;
+  if (avisoTipo === "caido") avisoPanel("");
+  if (a == null) return;
+  if (ARRANQUE === null) { ARRANQUE = a; return; }
+  if (a === ARRANQUE) return;
+  if (!$("#lateral").classList.contains("oculto"))      // formulario abierto (Guardar, Ensayo…): no se pierde lo escrito
+    avisoPanel("actualizado", "El panel se ha reiniciado. Cuando termines con el formulario, recarga la página.", "Recargar ahora");
+  else recargarPanel();
+}
+try {
+  if (Date.now() - (+sessionStorage.getItem("panel_recargado") || 0) < 20000) {
+    sessionStorage.removeItem("panel_recargado");
+    addEventListener("DOMContentLoaded", () => { avisoPanel("recargado", "Panel reiniciado: página actualizada."); setTimeout(() => avisoTipo === "recargado" && avisoPanel(""), 6000); });
+    if (document.readyState !== "loading") { avisoPanel("recargado", "Panel reiniciado: página actualizada."); setTimeout(() => avisoTipo === "recargado" && avisoPanel(""), 6000); }
+  }
+} catch (e) { }
 async function refrescar() {
-  try { E = await api("/api/estado"); } catch (e) { $("#pOsc").className = "pill mal"; $("#pOsc").textContent = "Panel sin servidor"; return; }
+  try { E = await api("/api/estado"); } catch (e) { $("#pOsc").className = "pill mal"; $("#pOsc").textContent = "Panel sin servidor"; servidorCaido(); return; }
+  vigilarArranque(E.arranque);
   const o = E.osciloscopio, f = E.fuente;
   // El panel devuelve el osciloscopio a LOCAL tras cada orden: normalmente se puede tocar siempre.
   // textos cortos (2026-11-04: la cabecera no cabía en una línea); la explicación completa, en el texto emergente
@@ -3102,7 +3575,7 @@ let uso = { ...USO_DEF };
 try { const g = JSON.parse(localStorage.getItem("enUso") || "null"); if (g && typeof g === "object") uso = { ...USO_DEF, ...g }; } catch (e) { }
 let vivoFuera = false, vivoVentana = null, vigiaVentana = null;
 const comboUso = () => ["osc", "fte", "temp"].filter(k => uso[k]).join("+");
-const usaTexto = () => ["osc", "fte", "temp"].filter(k => uso[k]).join(",");
+const usaTexto = () => ["osc", "fte", "temp", "spd", "daq"].filter(k => uso[k]).join(",");   // 10-nov: + Siglent y cDAQ
 function principalElegido() {
   if (!uso.osc) return "grafica";
   let p = null; try { p = localStorage.getItem("principal:" + comboUso()); } catch (e) { }
@@ -3452,6 +3925,13 @@ function pintarTermopares(e) {
   $("#tempTitulo").textContent = ta.quien === "TC-08" ? "TC-08" : "PicoLog";
   $("#tempOrigen").textContent = ta.quien === "TC-08" ? ` · cada ${e.tc08.intervalo_ms} ms` : "";
   $("#tempNada").hidden = grupos.length > 0; $("#tablaTemp").hidden = !grupos.length;
+  // 30-nov: TC-08 sin respuesta -> aviso en rojo; debajo quedan los últimos valores que dio
+  let av = $("#tempAviso");
+  if (!av) { av = document.createElement("div"); av.id = "tempAviso"; av.setAttribute("role", "alert");
+    av.style.cssText = "color:var(--mal-fuerte);font-weight:600;margin:2px 0 6px"; $("#tablaTemp").before(av); }
+  const perdido = ta.quien === "TC-08" && e.tc08.sin_respuesta_desde;
+  av.hidden = !perdido; av.textContent = perdido ? e.tc08.mensaje : "";
+  $("#tablaTemp").style.opacity = perdido ? ".45" : "";
   $("#tablaTemp").innerHTML = grupos.map(g => (grupos.length > 1 ? `<span class="temp-eq">${esc(g.quien)}</span>` : "") + g.cs.map(c => {
     const al = g.al.has(c.nombre) ? " al" : "";
     const u = c.unidad || "°C";

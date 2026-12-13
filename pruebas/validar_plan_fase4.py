@@ -14,7 +14,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from validar_siglent_panel import api, chk, esperar, RES   # noqa: E402
 
-BASE = r"C:\Proyectos\Osciloscopio"
+BASE = r"C:\Proyectos Local\Osciloscopio"
 PROY = "PR00737-ECOCOOK"
 CARPETA = "_validacion_fase4"
 
