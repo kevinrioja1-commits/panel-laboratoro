@@ -1101,3 +1101,7 @@
 {"hora": "2026-11-09T15:59:59.866", "autor": "claude", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 4.0, "I": 0.5}}
 {"hora": "2026-11-09T16:03:11.492", "autor": "usuario", "equipo": "osciloscopio", "accion": "modo manual", "detalle": "el panel (y Claude) no envían nada al osciloscopio hasta «Volver a modo panel»"}
 {"hora": "2026-11-09T16:03:11.602", "autor": "usuario", "equipo": "osciloscopio", "accion": "volver a modo panel", "detalle": null}
+{"hora": "2026-11-09T16:12:22.053", "autor": "panel (automático)", "equipo": "fuente", "accion": "comunicación perdida", "detalle": "WriteFile failed (PermissionError(13, 'El dispositivo no reconoce el comando.', None, 22))"}
+{"hora": "2026-11-09T16:12:22.053", "autor": "panel (automático)", "equipo": "fuente", "accion": "encendido bloqueado", "detalle": "comunicación perdida con la fuente: solo se vuelve a encender a mano (Encender, confirmando)"}
+{"hora": "2026-11-09T16:13:08.493", "autor": "panel (automático)", "equipo": "siglent", "accion": "Siglent sin comunicación", "detalle": "Sin comunicación más de 3 s (ConnectionError). NO se ha podido mandar apagar: revisa la fuente (no tiene vigilante propio)."}
+{"hora": "2026-11-09T16:13:27.741", "autor": "panel", "equipo": "osciloscopio", "accion": "sin respuesta al ping", "detalle": "no se reconecta hasta que su puerto SCPI acepte conexiones"}

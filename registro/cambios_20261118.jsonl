@@ -1,0 +1,887 @@
+{"hora": "2026-11-18T03:03:09.797", "autor": "panel (automático)", "equipo": "cdaq", "accion": "cDAQ no_disponible", "detalle": "NI-DAQmx no ve ningún dispositivo (¿cDAQ-9178 conectado por USB y alimentado?)"}
+{"hora": "2026-11-18T08:47:15.689", "autor": "panel (automático)", "equipo": "cdaq", "accion": "cDAQ midiendo", "detalle": ""}
+{"hora": "2026-11-18T08:47:26.597", "autor": "panel (automático)", "equipo": "siglent", "accion": "Siglent: comunicación recuperada", "detalle": "comunicación recuperada tras el corte: las salidas ya estaban apagadas (CH3 mandado apagar)"}
+{"hora": "2026-11-18T08:59:04.579", "autor": "claude", "equipo": "cdaq", "accion": "configuración del cDAQ", "detalle": {"termopares": {"canales": {"0": {"activo": true, "nombre": "TIrradiada"}, "1": {"activo": true, "nombre": "TSolderPoint"}, "2": {"activo": true, "nombre": "TCapsula"}}}}}
+{"hora": "2026-11-18T09:01:42.499", "autor": "claude", "equipo": "ensayo", "accion": "ensayo preparado para revisar", "detalle": {"proyecto": "PR00769-SMART RADIANT", "plan": "LED Vf en frio 500 y 1000 mA y barrido 50 a 1000 mA", "hora": 1794988902.4993918}}
+{"hora": "2026-11-18T09:01:46.738", "autor": "usuario", "equipo": "panel", "accion": "carpeta creada", "detalle": {"proyecto": "PR00769-SMART RADIANT", "tipo": "ensayos", "carpeta": "Caracterizacion_diodo_frio"}}
+{"hora": "2026-11-18T09:03:01.734", "autor": "usuario", "equipo": "siglent", "accion": "registro de la Siglent iniciado", "detalle": {"fichero": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_0902_LED_Vf_frio_500_1000_y_barrido\\siglent.csv"}}
+{"hora": "2026-11-18T09:03:01.756", "autor": "usuario", "equipo": "cdaq", "accion": "registro del cDAQ iniciado", "detalle": {"fichero": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_0902_LED_Vf_frio_500_1000_y_barrido\\cdaq.csv", "simulado": false, "canales": ["TIrradiada", "TSolderPoint", "TCapsula", "Vf_LED"], "tdms": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_0902_LED_Vf_frio_500_1000_y_barrido\\cdaq_tensiones.tdms"}}
+{"hora": "2026-11-18T09:03:01.756", "autor": "usuario", "equipo": "ensayo", "accion": "ensayo iniciado", "detalle": {"ruta": "PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_0902_LED_Vf_frio_500_1000_y_barrido", "osciloscopio": null, "apagar_al_terminar": true, "seguir_tras_apagar_s": 10.0, "encender_al_iniciar": false, "plan": "160 etapas; duración 17 min 22 s; Siglent llega a 12 V, 1 A (máx. del plan 12 V, 1 A) · ENCIENDE la Siglent; guardas: cdaq.TSolderPoint >= 100 → apagar todo"}}
+{"hora": "2026-11-18T09:03:02.778", "autor": "usuario", "equipo": "ensayo", "accion": "plan «LED Vf en frio 500 y 1000 mA y barrido 50 a 1000 mA» iniciado (160 etapas)", "detalle": null}
+{"hora": "2026-11-18T09:03:02.810", "autor": "plan", "equipo": "ensayo", "accion": "etapa 1/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:03:03.574", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T09:03:04.604", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:03:04.622", "autor": "plan", "equipo": "ensayo", "accion": "etapa 2/160: marca: inicio: 30 s apagado, LED a temperatura ambiente", "detalle": null}
+{"hora": "2026-11-18T09:03:04.622", "autor": "plan", "equipo": "ensayo", "accion": "etapa 3/160: mantener 30 s", "detalle": null}
+{"hora": "2026-11-18T09:03:34.626", "autor": "plan", "equipo": "ensayo", "accion": "etapa 4/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:03:35.336", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T09:03:36.267", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:03:36.267", "autor": "plan", "equipo": "ensayo", "accion": "etapa 5/160: marca: pulso 1 de 3 a 500 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:03:36.302", "autor": "plan", "equipo": "ensayo", "accion": "etapa 6/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:03:38.304", "autor": "plan", "equipo": "ensayo", "accion": "etapa 7/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:03:39.064", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T09:03:40.100", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:03:40.100", "autor": "plan", "equipo": "ensayo", "accion": "etapa 8/160: marca: pulso 1 de 3 a 500 mA: apagado, 60 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:03:40.100", "autor": "plan", "equipo": "ensayo", "accion": "etapa 9/160: mantener 1 min 00 s", "detalle": null}
+{"hora": "2026-11-18T09:03:46.161", "autor": "usuario", "equipo": "ensayo", "accion": "plan parado: PARAR pulsado", "detalle": null}
+{"hora": "2026-11-18T09:03:46.321", "autor": "usuario", "equipo": "ensayo", "accion": "terminar ensayo", "detalle": "se sigue grabando 10 s"}
+{"hora": "2026-11-18T09:03:56.688", "autor": "usuario", "equipo": "cdaq", "accion": "registro del cDAQ terminado", "detalle": {"fichero": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_0902_LED_Vf_frio_500_1000_y_barrido\\cdaq.csv", "filas": 6008, "motivo": "fin del ensayo (Terminar)", "tdms": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_0902_LED_Vf_frio_500_1000_y_barrido\\cdaq_tensiones.tdms", "conteo": {"muestras_termopares": 5462, "muestras_tensiones": 10923071, "tasa_termopares_S_s": 100.0, "tasa_tensiones_S_s": 200000.0, "muestras_de_tension_por_termopar": 2000, "retraso_entrega_al_empezar_ms": 69.31, "retraso_entrega_al_terminar_ms": 69.37, "cambio_ms": 0.06, "cuadra": true}}}
+{"hora": "2026-11-18T09:03:56.690", "autor": "usuario", "equipo": "siglent", "accion": "registro de la Siglent terminado", "detalle": {"fichero": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_0902_LED_Vf_frio_500_1000_y_barrido\\siglent.csv", "filas": 127, "motivo": "fin del ensayo (Terminar)"}}
+{"hora": "2026-11-18T09:03:56.694", "autor": "usuario", "equipo": "ensayo", "accion": "ensayo terminado", "detalle": {"ruta": "PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_0902_LED_Vf_frio_500_1000_y_barrido", "motivo": "Terminar"}}
+{"hora": "2026-11-18T09:04:29.226", "autor": "panel (automático)", "equipo": "ensayo", "accion": "ensayo compactado sin pérdida", "detalle": {"carpeta": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_0902_LED_Vf_frio_500_1000_y_barrido", "fecha": "2026-11-18T09:04:27", "antes_bytes": 43808686, "despues_bytes": 4099025, "segundos": 1.7, "ficheros": {"cdaq_tensiones.tdms": "compactado y verificado (idéntico al original)"}, "estado": "compactado"}}
+{"hora": "2026-11-18T09:04:29.675", "autor": "panel (automático)", "equipo": "ensayo", "accion": "sincronía: el osciloscopio NO se ha podido alinear con el cDAQ", "detalle": {"osciloscopio_cdaq": "faltan osc.h5 o cdaq_tensiones.h5 (¿ensayo sin compactar o sin cDAQ?)", "carpeta": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_0902_LED_Vf_frio_500_1000_y_barrido"}}
+{"hora": "2026-11-18T09:08:28.471", "autor": "claude", "equipo": "ensayo", "accion": "ensayo preparado para revisar", "detalle": {"proyecto": "PR00769-SMART RADIANT", "plan": "LED Vf en frio 500 y 1000 mA y barrido 50 a 1000 mA", "hora": 1794989308.471589}}
+{"hora": "2026-11-18T09:11:54.270", "autor": "usuario", "equipo": "siglent", "accion": "registro de la Siglent iniciado", "detalle": {"fichero": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_0911_LED_Vf_frio_500_1000_y_barrido\\siglent.csv"}}
+{"hora": "2026-11-18T09:11:54.302", "autor": "usuario", "equipo": "cdaq", "accion": "registro del cDAQ iniciado", "detalle": {"fichero": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_0911_LED_Vf_frio_500_1000_y_barrido\\cdaq.csv", "simulado": false, "canales": ["TIrradiada", "TSolderPoint", "TCapsula", "Vf_LED"], "tdms": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_0911_LED_Vf_frio_500_1000_y_barrido\\cdaq_tensiones.tdms"}}
+{"hora": "2026-11-18T09:11:54.302", "autor": "usuario", "equipo": "ensayo", "accion": "ensayo iniciado", "detalle": {"ruta": "PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_0911_LED_Vf_frio_500_1000_y_barrido", "osciloscopio": null, "apagar_al_terminar": true, "seguir_tras_apagar_s": 10.0, "encender_al_iniciar": false, "plan": "160 etapas; duración 17 min 22 s; Siglent llega a 12 V, 1 A (máx. del plan 12 V, 1 A) · ENCIENDE la Siglent; guardas: cdaq.TSolderPoint >= 100 → apagar todo"}}
+{"hora": "2026-11-18T09:11:55.314", "autor": "usuario", "equipo": "ensayo", "accion": "plan «LED Vf en frio 500 y 1000 mA y barrido 50 a 1000 mA» iniciado (160 etapas)", "detalle": null}
+{"hora": "2026-11-18T09:11:55.325", "autor": "plan", "equipo": "ensayo", "accion": "etapa 1/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:11:55.984", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T09:11:57.030", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:11:57.030", "autor": "plan", "equipo": "ensayo", "accion": "etapa 2/160: marca: inicio: 30 s apagado, LED a temperatura ambiente", "detalle": null}
+{"hora": "2026-11-18T09:11:57.033", "autor": "plan", "equipo": "ensayo", "accion": "etapa 3/160: mantener 30 s", "detalle": null}
+{"hora": "2026-11-18T09:12:27.035", "autor": "plan", "equipo": "ensayo", "accion": "etapa 4/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:12:27.669", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T09:12:28.674", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:12:28.681", "autor": "plan", "equipo": "ensayo", "accion": "etapa 5/160: marca: pulso 1 de 3 a 500 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:12:28.681", "autor": "plan", "equipo": "ensayo", "accion": "etapa 6/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:12:30.681", "autor": "plan", "equipo": "ensayo", "accion": "etapa 7/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:12:31.192", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T09:12:32.225", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:12:32.226", "autor": "plan", "equipo": "ensayo", "accion": "etapa 8/160: marca: pulso 1 de 3 a 500 mA: apagado, 60 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:12:32.226", "autor": "plan", "equipo": "ensayo", "accion": "etapa 9/160: mantener 1 min 00 s", "detalle": null}
+{"hora": "2026-11-18T09:13:32.228", "autor": "plan", "equipo": "ensayo", "accion": "etapa 10/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:13:32.809", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T09:13:33.776", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:13:33.776", "autor": "plan", "equipo": "ensayo", "accion": "etapa 11/160: marca: pulso 2 de 3 a 500 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:13:33.816", "autor": "plan", "equipo": "ensayo", "accion": "etapa 12/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:13:35.837", "autor": "plan", "equipo": "ensayo", "accion": "etapa 13/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:13:36.579", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T09:13:37.603", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:13:37.622", "autor": "plan", "equipo": "ensayo", "accion": "etapa 14/160: marca: pulso 2 de 3 a 500 mA: apagado, 60 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:13:37.623", "autor": "plan", "equipo": "ensayo", "accion": "etapa 15/160: mantener 1 min 00 s", "detalle": null}
+{"hora": "2026-11-18T09:14:37.624", "autor": "plan", "equipo": "ensayo", "accion": "etapa 16/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:14:37.974", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T09:14:38.967", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:14:38.980", "autor": "plan", "equipo": "ensayo", "accion": "etapa 17/160: marca: pulso 3 de 3 a 500 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:14:38.983", "autor": "plan", "equipo": "ensayo", "accion": "etapa 18/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:14:40.991", "autor": "plan", "equipo": "ensayo", "accion": "etapa 19/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:14:41.786", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T09:14:42.813", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:14:42.826", "autor": "plan", "equipo": "ensayo", "accion": "etapa 20/160: marca: pulso 3 de 3 a 500 mA: apagado, 60 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:14:42.830", "autor": "plan", "equipo": "ensayo", "accion": "etapa 21/160: mantener 1 min 00 s", "detalle": null}
+{"hora": "2026-11-18T09:15:42.834", "autor": "plan", "equipo": "ensayo", "accion": "etapa 22/160: Siglent CH1: consignas: V 12 V, I 1 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:15:43.539", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 1.0}}
+{"hora": "2026-11-18T09:15:44.531", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:15:44.531", "autor": "plan", "equipo": "ensayo", "accion": "etapa 23/160: marca: pulso 1 de 3 a 1000 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:15:44.535", "autor": "plan", "equipo": "ensayo", "accion": "etapa 24/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:15:46.540", "autor": "plan", "equipo": "ensayo", "accion": "etapa 25/160: Siglent CH1: consignas: V 12 V, I 1 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:15:46.975", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 1.0}}
+{"hora": "2026-11-18T09:15:48.063", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:15:48.063", "autor": "plan", "equipo": "ensayo", "accion": "etapa 26/160: marca: pulso 1 de 3 a 1000 mA: apagado, 60 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:15:48.066", "autor": "plan", "equipo": "ensayo", "accion": "etapa 27/160: mantener 1 min 00 s", "detalle": null}
+{"hora": "2026-11-18T09:16:48.068", "autor": "plan", "equipo": "ensayo", "accion": "etapa 28/160: Siglent CH1: consignas: V 12 V, I 1 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:16:48.785", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 1.0}}
+{"hora": "2026-11-18T09:16:49.708", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:16:49.708", "autor": "plan", "equipo": "ensayo", "accion": "etapa 29/160: marca: pulso 2 de 3 a 1000 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:16:49.708", "autor": "plan", "equipo": "ensayo", "accion": "etapa 30/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:16:51.728", "autor": "plan", "equipo": "ensayo", "accion": "etapa 31/160: Siglent CH1: consignas: V 12 V, I 1 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:16:52.470", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 1.0}}
+{"hora": "2026-11-18T09:16:53.503", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:16:53.517", "autor": "plan", "equipo": "ensayo", "accion": "etapa 32/160: marca: pulso 2 de 3 a 1000 mA: apagado, 60 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:16:53.517", "autor": "plan", "equipo": "ensayo", "accion": "etapa 33/160: mantener 1 min 00 s", "detalle": null}
+{"hora": "2026-11-18T09:17:53.535", "autor": "plan", "equipo": "ensayo", "accion": "etapa 34/160: Siglent CH1: consignas: V 12 V, I 1 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:17:54.289", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 1.0}}
+{"hora": "2026-11-18T09:17:55.265", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:17:55.276", "autor": "plan", "equipo": "ensayo", "accion": "etapa 35/160: marca: pulso 3 de 3 a 1000 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:17:55.276", "autor": "plan", "equipo": "ensayo", "accion": "etapa 36/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:17:57.277", "autor": "plan", "equipo": "ensayo", "accion": "etapa 37/160: Siglent CH1: consignas: V 12 V, I 1 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:17:58.065", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 1.0}}
+{"hora": "2026-11-18T09:17:59.106", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:17:59.113", "autor": "plan", "equipo": "ensayo", "accion": "etapa 38/160: marca: pulso 3 de 3 a 1000 mA: apagado, 60 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:17:59.113", "autor": "plan", "equipo": "ensayo", "accion": "etapa 39/160: mantener 1 min 00 s", "detalle": null}
+{"hora": "2026-11-18T09:18:59.116", "autor": "plan", "equipo": "ensayo", "accion": "etapa 40/160: Siglent CH1: consignas: V 12 V, I 0.05 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:18:59.779", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.05}}
+{"hora": "2026-11-18T09:19:00.797", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:19:00.806", "autor": "plan", "equipo": "ensayo", "accion": "etapa 41/160: marca: barrido: 50 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:19:00.807", "autor": "plan", "equipo": "ensayo", "accion": "etapa 42/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:19:02.808", "autor": "plan", "equipo": "ensayo", "accion": "etapa 43/160: Siglent CH1: consignas: V 12 V, I 0.05 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:19:03.266", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.05}}
+{"hora": "2026-11-18T09:19:04.362", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:19:04.391", "autor": "plan", "equipo": "ensayo", "accion": "etapa 44/160: marca: barrido: 50 mA: apagado, 30 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:19:04.393", "autor": "plan", "equipo": "ensayo", "accion": "etapa 45/160: mantener 30 s", "detalle": null}
+{"hora": "2026-11-18T09:19:34.399", "autor": "plan", "equipo": "ensayo", "accion": "etapa 46/160: Siglent CH1: consignas: V 12 V, I 0.1 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:19:34.983", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.1}}
+{"hora": "2026-11-18T09:19:35.952", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:19:35.978", "autor": "plan", "equipo": "ensayo", "accion": "etapa 47/160: marca: barrido: 100 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:19:35.978", "autor": "plan", "equipo": "ensayo", "accion": "etapa 48/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:19:37.989", "autor": "plan", "equipo": "ensayo", "accion": "etapa 49/160: Siglent CH1: consignas: V 12 V, I 0.1 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:19:38.397", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.1}}
+{"hora": "2026-11-18T09:19:39.456", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:19:39.463", "autor": "plan", "equipo": "ensayo", "accion": "etapa 50/160: marca: barrido: 100 mA: apagado, 30 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:19:39.469", "autor": "plan", "equipo": "ensayo", "accion": "etapa 51/160: mantener 30 s", "detalle": null}
+{"hora": "2026-11-18T09:20:09.472", "autor": "plan", "equipo": "ensayo", "accion": "etapa 52/160: Siglent CH1: consignas: V 12 V, I 0.15 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:20:09.941", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.15}}
+{"hora": "2026-11-18T09:20:10.918", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:20:10.929", "autor": "plan", "equipo": "ensayo", "accion": "etapa 53/160: marca: barrido: 150 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:20:10.937", "autor": "plan", "equipo": "ensayo", "accion": "etapa 54/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:20:12.938", "autor": "plan", "equipo": "ensayo", "accion": "etapa 55/160: Siglent CH1: consignas: V 12 V, I 0.15 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:20:13.671", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.15}}
+{"hora": "2026-11-18T09:20:14.740", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:20:14.740", "autor": "plan", "equipo": "ensayo", "accion": "etapa 56/160: marca: barrido: 150 mA: apagado, 30 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:20:14.740", "autor": "plan", "equipo": "ensayo", "accion": "etapa 57/160: mantener 30 s", "detalle": null}
+{"hora": "2026-11-18T09:20:44.743", "autor": "plan", "equipo": "ensayo", "accion": "etapa 58/160: Siglent CH1: consignas: V 12 V, I 0.2 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:20:45.163", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.2}}
+{"hora": "2026-11-18T09:20:46.142", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:20:46.142", "autor": "plan", "equipo": "ensayo", "accion": "etapa 59/160: marca: barrido: 200 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:20:46.147", "autor": "plan", "equipo": "ensayo", "accion": "etapa 60/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:20:48.152", "autor": "plan", "equipo": "ensayo", "accion": "etapa 61/160: Siglent CH1: consignas: V 12 V, I 0.2 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:20:48.553", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.2}}
+{"hora": "2026-11-18T09:20:49.635", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:20:49.635", "autor": "plan", "equipo": "ensayo", "accion": "etapa 62/160: marca: barrido: 200 mA: apagado, 30 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:20:49.635", "autor": "plan", "equipo": "ensayo", "accion": "etapa 63/160: mantener 30 s", "detalle": null}
+{"hora": "2026-11-18T09:21:19.646", "autor": "plan", "equipo": "ensayo", "accion": "etapa 64/160: Siglent CH1: consignas: V 12 V, I 0.25 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:21:20.490", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.25}}
+{"hora": "2026-11-18T09:21:21.525", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:21:21.525", "autor": "plan", "equipo": "ensayo", "accion": "etapa 65/160: marca: barrido: 250 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:21:21.525", "autor": "plan", "equipo": "ensayo", "accion": "etapa 66/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:21:23.526", "autor": "plan", "equipo": "ensayo", "accion": "etapa 67/160: Siglent CH1: consignas: V 12 V, I 0.25 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:21:23.986", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.25}}
+{"hora": "2026-11-18T09:21:25.024", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:21:25.025", "autor": "plan", "equipo": "ensayo", "accion": "etapa 68/160: marca: barrido: 250 mA: apagado, 30 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:21:25.027", "autor": "plan", "equipo": "ensayo", "accion": "etapa 69/160: mantener 30 s", "detalle": null}
+{"hora": "2026-11-18T09:21:55.044", "autor": "plan", "equipo": "ensayo", "accion": "etapa 70/160: Siglent CH1: consignas: V 12 V, I 0.3 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:21:55.457", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.3}}
+{"hora": "2026-11-18T09:21:56.553", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:21:56.563", "autor": "plan", "equipo": "ensayo", "accion": "etapa 71/160: marca: barrido: 300 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:21:56.567", "autor": "plan", "equipo": "ensayo", "accion": "etapa 72/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:21:58.580", "autor": "plan", "equipo": "ensayo", "accion": "etapa 73/160: Siglent CH1: consignas: V 12 V, I 0.3 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:21:59.023", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.3}}
+{"hora": "2026-11-18T09:22:00.106", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:22:00.122", "autor": "plan", "equipo": "ensayo", "accion": "etapa 74/160: marca: barrido: 300 mA: apagado, 30 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:22:00.130", "autor": "plan", "equipo": "ensayo", "accion": "etapa 75/160: mantener 30 s", "detalle": null}
+{"hora": "2026-11-18T09:22:30.142", "autor": "plan", "equipo": "ensayo", "accion": "etapa 76/160: Siglent CH1: consignas: V 12 V, I 0.35 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:22:30.781", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.35}}
+{"hora": "2026-11-18T09:22:31.806", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:22:31.807", "autor": "plan", "equipo": "ensayo", "accion": "etapa 77/160: marca: barrido: 350 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:22:31.807", "autor": "plan", "equipo": "ensayo", "accion": "etapa 78/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:22:33.824", "autor": "plan", "equipo": "ensayo", "accion": "etapa 79/160: Siglent CH1: consignas: V 12 V, I 0.35 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:22:34.255", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.35}}
+{"hora": "2026-11-18T09:22:35.377", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:22:35.397", "autor": "plan", "equipo": "ensayo", "accion": "etapa 80/160: marca: barrido: 350 mA: apagado, 30 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:22:35.427", "autor": "plan", "equipo": "ensayo", "accion": "etapa 81/160: mantener 30 s", "detalle": null}
+{"hora": "2026-11-18T09:23:05.445", "autor": "plan", "equipo": "ensayo", "accion": "etapa 82/160: Siglent CH1: consignas: V 12 V, I 0.4 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:23:06.011", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.4}}
+{"hora": "2026-11-18T09:23:06.961", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:23:06.962", "autor": "plan", "equipo": "ensayo", "accion": "etapa 83/160: marca: barrido: 400 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:23:06.963", "autor": "plan", "equipo": "ensayo", "accion": "etapa 84/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:23:08.965", "autor": "plan", "equipo": "ensayo", "accion": "etapa 85/160: Siglent CH1: consignas: V 12 V, I 0.4 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:23:09.403", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.4}}
+{"hora": "2026-11-18T09:23:10.496", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:23:10.523", "autor": "plan", "equipo": "ensayo", "accion": "etapa 86/160: marca: barrido: 400 mA: apagado, 30 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:23:10.526", "autor": "plan", "equipo": "ensayo", "accion": "etapa 87/160: mantener 30 s", "detalle": null}
+{"hora": "2026-11-18T09:23:40.533", "autor": "plan", "equipo": "ensayo", "accion": "etapa 88/160: Siglent CH1: consignas: V 12 V, I 0.45 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:23:41.243", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.45}}
+{"hora": "2026-11-18T09:23:42.261", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:23:42.292", "autor": "plan", "equipo": "ensayo", "accion": "etapa 89/160: marca: barrido: 450 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:23:42.292", "autor": "plan", "equipo": "ensayo", "accion": "etapa 90/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:23:44.294", "autor": "plan", "equipo": "ensayo", "accion": "etapa 91/160: Siglent CH1: consignas: V 12 V, I 0.45 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:23:45.073", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.45}}
+{"hora": "2026-11-18T09:23:46.163", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:23:46.163", "autor": "plan", "equipo": "ensayo", "accion": "etapa 92/160: marca: barrido: 450 mA: apagado, 30 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:23:46.180", "autor": "plan", "equipo": "ensayo", "accion": "etapa 93/160: mantener 30 s", "detalle": null}
+{"hora": "2026-11-18T09:24:16.217", "autor": "plan", "equipo": "ensayo", "accion": "etapa 94/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:24:16.842", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T09:24:17.840", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:24:17.870", "autor": "plan", "equipo": "ensayo", "accion": "etapa 95/160: marca: barrido: 500 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:24:17.904", "autor": "plan", "equipo": "ensayo", "accion": "etapa 96/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:24:19.907", "autor": "plan", "equipo": "ensayo", "accion": "etapa 97/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:24:20.325", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T09:24:21.474", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:24:21.478", "autor": "plan", "equipo": "ensayo", "accion": "etapa 98/160: marca: barrido: 500 mA: apagado, 30 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:24:21.508", "autor": "plan", "equipo": "ensayo", "accion": "etapa 99/160: mantener 30 s", "detalle": null}
+{"hora": "2026-11-18T09:24:51.510", "autor": "plan", "equipo": "ensayo", "accion": "etapa 100/160: Siglent CH1: consignas: V 12 V, I 0.55 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:24:51.944", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.55}}
+{"hora": "2026-11-18T09:24:52.921", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:24:52.923", "autor": "plan", "equipo": "ensayo", "accion": "etapa 101/160: marca: barrido: 550 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:24:52.925", "autor": "plan", "equipo": "ensayo", "accion": "etapa 102/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:24:54.934", "autor": "plan", "equipo": "ensayo", "accion": "etapa 103/160: Siglent CH1: consignas: V 12 V, I 0.55 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:24:55.340", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.55}}
+{"hora": "2026-11-18T09:24:56.506", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:24:56.524", "autor": "plan", "equipo": "ensayo", "accion": "etapa 104/160: marca: barrido: 550 mA: apagado, 30 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:24:56.589", "autor": "plan", "equipo": "ensayo", "accion": "etapa 105/160: mantener 30 s", "detalle": null}
+{"hora": "2026-11-18T09:25:26.602", "autor": "plan", "equipo": "ensayo", "accion": "etapa 106/160: Siglent CH1: consignas: V 12 V, I 0.6 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:25:27.148", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.6}}
+{"hora": "2026-11-18T09:25:28.094", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:25:28.094", "autor": "plan", "equipo": "ensayo", "accion": "etapa 107/160: marca: barrido: 600 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:25:28.098", "autor": "plan", "equipo": "ensayo", "accion": "etapa 108/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:25:30.108", "autor": "plan", "equipo": "ensayo", "accion": "etapa 109/160: Siglent CH1: consignas: V 12 V, I 0.6 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:25:30.479", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.6}}
+{"hora": "2026-11-18T09:25:31.561", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:25:31.572", "autor": "plan", "equipo": "ensayo", "accion": "etapa 110/160: marca: barrido: 600 mA: apagado, 30 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:25:31.580", "autor": "plan", "equipo": "ensayo", "accion": "etapa 111/160: mantener 30 s", "detalle": null}
+{"hora": "2026-11-18T09:26:01.583", "autor": "plan", "equipo": "ensayo", "accion": "etapa 112/160: Siglent CH1: consignas: V 12 V, I 0.65 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:26:02.215", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.65}}
+{"hora": "2026-11-18T09:26:03.175", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:26:03.186", "autor": "plan", "equipo": "ensayo", "accion": "etapa 113/160: marca: barrido: 650 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:26:03.186", "autor": "plan", "equipo": "ensayo", "accion": "etapa 114/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:26:05.192", "autor": "plan", "equipo": "ensayo", "accion": "etapa 115/160: Siglent CH1: consignas: V 12 V, I 0.65 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:26:05.657", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.65}}
+{"hora": "2026-11-18T09:26:06.683", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:26:06.683", "autor": "plan", "equipo": "ensayo", "accion": "etapa 116/160: marca: barrido: 650 mA: apagado, 30 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:26:06.693", "autor": "plan", "equipo": "ensayo", "accion": "etapa 117/160: mantener 30 s", "detalle": null}
+{"hora": "2026-11-18T09:26:36.703", "autor": "plan", "equipo": "ensayo", "accion": "etapa 118/160: Siglent CH1: consignas: V 12 V, I 0.7 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:26:37.490", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.7}}
+{"hora": "2026-11-18T09:26:38.513", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:26:38.513", "autor": "plan", "equipo": "ensayo", "accion": "etapa 119/160: marca: barrido: 700 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:26:38.513", "autor": "plan", "equipo": "ensayo", "accion": "etapa 120/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:26:40.521", "autor": "plan", "equipo": "ensayo", "accion": "etapa 121/160: Siglent CH1: consignas: V 12 V, I 0.7 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:26:41.002", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.7}}
+{"hora": "2026-11-18T09:26:42.050", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:26:42.085", "autor": "plan", "equipo": "ensayo", "accion": "etapa 122/160: marca: barrido: 700 mA: apagado, 30 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:26:42.085", "autor": "plan", "equipo": "ensayo", "accion": "etapa 123/160: mantener 30 s", "detalle": null}
+{"hora": "2026-11-18T09:27:12.107", "autor": "plan", "equipo": "ensayo", "accion": "etapa 124/160: Siglent CH1: consignas: V 12 V, I 0.75 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:27:12.862", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.75}}
+{"hora": "2026-11-18T09:27:13.830", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:27:13.834", "autor": "plan", "equipo": "ensayo", "accion": "etapa 125/160: marca: barrido: 750 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:27:13.847", "autor": "plan", "equipo": "ensayo", "accion": "etapa 126/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:27:15.857", "autor": "plan", "equipo": "ensayo", "accion": "etapa 127/160: Siglent CH1: consignas: V 12 V, I 0.75 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:27:16.661", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.75}}
+{"hora": "2026-11-18T09:27:17.759", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:27:17.763", "autor": "plan", "equipo": "ensayo", "accion": "etapa 128/160: marca: barrido: 750 mA: apagado, 30 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:27:17.764", "autor": "plan", "equipo": "ensayo", "accion": "etapa 129/160: mantener 30 s", "detalle": null}
+{"hora": "2026-11-18T09:27:47.772", "autor": "plan", "equipo": "ensayo", "accion": "etapa 130/160: Siglent CH1: consignas: V 12 V, I 0.8 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:27:48.250", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.8}}
+{"hora": "2026-11-18T09:27:49.209", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:27:49.220", "autor": "plan", "equipo": "ensayo", "accion": "etapa 131/160: marca: barrido: 800 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:27:49.220", "autor": "plan", "equipo": "ensayo", "accion": "etapa 132/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:27:51.239", "autor": "plan", "equipo": "ensayo", "accion": "etapa 133/160: Siglent CH1: consignas: V 12 V, I 0.8 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:27:51.610", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.8}}
+{"hora": "2026-11-18T09:27:52.661", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:27:52.662", "autor": "plan", "equipo": "ensayo", "accion": "etapa 134/160: marca: barrido: 800 mA: apagado, 30 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:27:52.664", "autor": "plan", "equipo": "ensayo", "accion": "etapa 135/160: mantener 30 s", "detalle": null}
+{"hora": "2026-11-18T09:28:22.684", "autor": "plan", "equipo": "ensayo", "accion": "etapa 136/160: Siglent CH1: consignas: V 12 V, I 0.85 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:28:23.236", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.85}}
+{"hora": "2026-11-18T09:28:24.204", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:28:24.206", "autor": "plan", "equipo": "ensayo", "accion": "etapa 137/160: marca: barrido: 850 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:28:24.206", "autor": "plan", "equipo": "ensayo", "accion": "etapa 138/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:28:26.220", "autor": "plan", "equipo": "ensayo", "accion": "etapa 139/160: Siglent CH1: consignas: V 12 V, I 0.85 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:28:26.648", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.85}}
+{"hora": "2026-11-18T09:28:27.718", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:28:27.725", "autor": "plan", "equipo": "ensayo", "accion": "etapa 140/160: marca: barrido: 850 mA: apagado, 30 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:28:27.725", "autor": "plan", "equipo": "ensayo", "accion": "etapa 141/160: mantener 30 s", "detalle": null}
+{"hora": "2026-11-18T09:28:57.731", "autor": "plan", "equipo": "ensayo", "accion": "etapa 142/160: Siglent CH1: consignas: V 12 V, I 0.9 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:28:58.446", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.9}}
+{"hora": "2026-11-18T09:28:59.528", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:28:59.565", "autor": "plan", "equipo": "ensayo", "accion": "etapa 143/160: marca: barrido: 900 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:28:59.566", "autor": "plan", "equipo": "ensayo", "accion": "etapa 144/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:29:01.588", "autor": "plan", "equipo": "ensayo", "accion": "etapa 145/160: Siglent CH1: consignas: V 12 V, I 0.9 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:29:01.970", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.9}}
+{"hora": "2026-11-18T09:29:03.064", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:29:03.064", "autor": "plan", "equipo": "ensayo", "accion": "etapa 146/160: marca: barrido: 900 mA: apagado, 30 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:29:03.064", "autor": "plan", "equipo": "ensayo", "accion": "etapa 147/160: mantener 30 s", "detalle": null}
+{"hora": "2026-11-18T09:29:33.064", "autor": "plan", "equipo": "ensayo", "accion": "etapa 148/160: Siglent CH1: consignas: V 12 V, I 0.95 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:29:33.495", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.95}}
+{"hora": "2026-11-18T09:29:34.472", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:29:34.491", "autor": "plan", "equipo": "ensayo", "accion": "etapa 149/160: marca: barrido: 950 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:29:34.579", "autor": "plan", "equipo": "ensayo", "accion": "etapa 150/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:29:36.583", "autor": "plan", "equipo": "ensayo", "accion": "etapa 151/160: Siglent CH1: consignas: V 12 V, I 0.95 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:29:37.117", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.95}}
+{"hora": "2026-11-18T09:29:38.259", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:29:38.283", "autor": "plan", "equipo": "ensayo", "accion": "etapa 152/160: marca: barrido: 950 mA: apagado, 30 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:29:38.288", "autor": "plan", "equipo": "ensayo", "accion": "etapa 153/160: mantener 30 s", "detalle": null}
+{"hora": "2026-11-18T09:30:08.311", "autor": "plan", "equipo": "ensayo", "accion": "etapa 154/160: Siglent CH1: consignas: V 12 V, I 1 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T09:30:09.033", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 1.0}}
+{"hora": "2026-11-18T09:30:10.104", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T09:30:10.133", "autor": "plan", "equipo": "ensayo", "accion": "etapa 155/160: marca: barrido: 1000 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T09:30:10.135", "autor": "plan", "equipo": "ensayo", "accion": "etapa 156/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T09:30:12.194", "autor": "plan", "equipo": "ensayo", "accion": "etapa 157/160: Siglent CH1: consignas: V 12 V, I 1 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T09:30:12.808", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 1.0}}
+{"hora": "2026-11-18T09:30:13.967", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:30:13.980", "autor": "plan", "equipo": "ensayo", "accion": "etapa 158/160: marca: barrido: 1000 mA: apagado, 30 s de reposo", "detalle": null}
+{"hora": "2026-11-18T09:30:14.041", "autor": "plan", "equipo": "ensayo", "accion": "etapa 159/160: mantener 30 s", "detalle": null}
+{"hora": "2026-11-18T09:30:44.052", "autor": "plan", "equipo": "ensayo", "accion": "etapa 160/160: apagar TODAS las salidas", "detalle": null}
+{"hora": "2026-11-18T09:30:45.043", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T09:30:46.130", "autor": "plan", "equipo": "siglent", "accion": "CH2 apagada", "detalle": null}
+{"hora": "2026-11-18T09:30:47.044", "autor": "plan", "equipo": "siglent", "accion": "CH3 apagada", "detalle": null}
+{"hora": "2026-11-18T09:30:47.052", "autor": "plan", "equipo": "ensayo", "accion": "plan terminado", "detalle": null}
+{"hora": "2026-11-18T09:30:47.052", "autor": "plan", "equipo": "ensayo", "accion": "terminar ensayo", "detalle": "se sigue grabando 10 s"}
+{"hora": "2026-11-18T09:30:57.465", "autor": "plan", "equipo": "cdaq", "accion": "registro del cDAQ terminado", "detalle": {"fichero": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_0911_LED_Vf_frio_500_1000_y_barrido\\cdaq.csv", "filas": 116335, "motivo": "fin del ensayo (Terminar)", "tdms": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_0911_LED_Vf_frio_500_1000_y_barrido\\cdaq_tensiones.tdms", "conteo": {"muestras_termopares": 114268, "muestras_tensiones": 228541558, "tasa_termopares_S_s": 100.0, "tasa_tensiones_S_s": 200000.0, "muestras_de_tension_por_termopar": 2000, "retraso_entrega_al_empezar_ms": 62.26, "retraso_entrega_al_terminar_ms": 63.0, "cambio_ms": 0.74, "cuadra": true}}}
+{"hora": "2026-11-18T09:30:57.465", "autor": "plan", "equipo": "siglent", "accion": "registro de la Siglent terminado", "detalle": {"fichero": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_0911_LED_Vf_frio_500_1000_y_barrido\\siglent.csv", "filas": 2596, "motivo": "fin del ensayo (Terminar)"}}
+{"hora": "2026-11-18T09:30:57.490", "autor": "plan", "equipo": "ensayo", "accion": "ensayo terminado", "detalle": {"ruta": "PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_0911_LED_Vf_frio_500_1000_y_barrido", "motivo": "Terminar"}}
+{"hora": "2026-11-18T09:33:07.298", "autor": "panel (automático)", "equipo": "ensayo", "accion": "ensayo compactado sin pérdida", "detalle": {"carpeta": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_0911_LED_Vf_frio_500_1000_y_barrido", "fecha": "2026-11-18T09:31:28", "antes_bytes": 916531582, "despues_bytes": 63633520, "segundos": 98.4, "ficheros": {"cdaq_tensiones.tdms": "compactado y verificado (idéntico al original)"}, "estado": "compactado"}}
+{"hora": "2026-11-18T09:33:18.745", "autor": "panel (automático)", "equipo": "ensayo", "accion": "sincronía: el osciloscopio NO se ha podido alinear con el cDAQ", "detalle": {"osciloscopio_cdaq": "faltan osc.h5 o cdaq_tensiones.h5 (¿ensayo sin compactar o sin cDAQ?)", "carpeta": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_0911_LED_Vf_frio_500_1000_y_barrido"}}
+{"hora": "2026-11-18T10:07:29.208", "autor": "claude", "equipo": "ensayo", "accion": "ensayo preparado para revisar", "detalle": {"proyecto": "PR00769-SMART RADIANT", "plan": "LED Vf en frio 500 y 1000 mA y barrido 50 a 1000 mA reposo 120 s", "hora": 1794992849.2083201}}
+{"hora": "2026-11-18T10:09:20.200", "autor": "claude", "equipo": "siglent", "accion": "registro de la Siglent iniciado", "detalle": {"fichero": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_1009_LED_Vf_frio_500_1000_y_barrido_reposo_120s\\siglent.csv"}}
+{"hora": "2026-11-18T10:09:20.401", "autor": "claude", "equipo": "cdaq", "accion": "registro del cDAQ iniciado", "detalle": {"fichero": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_1009_LED_Vf_frio_500_1000_y_barrido_reposo_120s\\cdaq.csv", "simulado": false, "canales": ["TIrradiada", "TSolderPoint", "TCapsula", "Vf_LED"], "tdms": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_1009_LED_Vf_frio_500_1000_y_barrido_reposo_120s\\cdaq_tensiones.tdms"}}
+{"hora": "2026-11-18T10:09:20.409", "autor": "claude", "equipo": "ensayo", "accion": "ensayo iniciado", "detalle": {"ruta": "PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_1009_LED_Vf_frio_500_1000_y_barrido_reposo_120s", "osciloscopio": null, "apagar_al_terminar": true, "seguir_tras_apagar_s": 10.0, "encender_al_iniciar": false, "plan": "160 etapas; duración 53 min 22 s; Siglent llega a 12 V, 1 A (máx. del plan 12 V, 1 A) · ENCIENDE la Siglent; guardas: cdaq.TSolderPoint >= 100 → apagar todo"}}
+{"hora": "2026-11-18T10:09:21.426", "autor": "claude", "equipo": "ensayo", "accion": "plan «LED Vf en frio 500 y 1000 mA y barrido 50 a 1000 mA reposo 120 s» iniciado (160 etapas)", "detalle": null}
+{"hora": "2026-11-18T10:09:21.478", "autor": "plan", "equipo": "ensayo", "accion": "etapa 1/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T10:09:22.164", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T10:09:23.222", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T10:09:23.223", "autor": "plan", "equipo": "ensayo", "accion": "etapa 2/160: marca: inicio: 30 s apagado, LED a temperatura ambiente", "detalle": null}
+{"hora": "2026-11-18T10:09:23.223", "autor": "plan", "equipo": "ensayo", "accion": "etapa 3/160: mantener 30 s", "detalle": null}
+{"hora": "2026-11-18T10:09:53.228", "autor": "plan", "equipo": "ensayo", "accion": "etapa 4/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T10:09:53.624", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T10:09:54.703", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T10:09:54.724", "autor": "plan", "equipo": "ensayo", "accion": "etapa 5/160: marca: pulso 1 de 3 a 500 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T10:09:54.735", "autor": "plan", "equipo": "ensayo", "accion": "etapa 6/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T10:09:56.739", "autor": "plan", "equipo": "ensayo", "accion": "etapa 7/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T10:09:57.262", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T10:09:58.337", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T10:09:58.347", "autor": "plan", "equipo": "ensayo", "accion": "etapa 8/160: marca: pulso 1 de 3 a 500 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T10:09:58.347", "autor": "plan", "equipo": "ensayo", "accion": "etapa 9/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T10:11:58.348", "autor": "plan", "equipo": "ensayo", "accion": "etapa 10/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T10:11:58.810", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T10:11:59.837", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T10:11:59.868", "autor": "plan", "equipo": "ensayo", "accion": "etapa 11/160: marca: pulso 2 de 3 a 500 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T10:11:59.898", "autor": "plan", "equipo": "ensayo", "accion": "etapa 12/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T10:12:01.902", "autor": "plan", "equipo": "ensayo", "accion": "etapa 13/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T10:12:02.504", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T10:12:03.635", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T10:12:03.637", "autor": "plan", "equipo": "ensayo", "accion": "etapa 14/160: marca: pulso 2 de 3 a 500 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T10:12:03.637", "autor": "plan", "equipo": "ensayo", "accion": "etapa 15/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T10:14:03.652", "autor": "plan", "equipo": "ensayo", "accion": "etapa 16/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T10:14:04.450", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T10:14:05.534", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T10:14:05.578", "autor": "plan", "equipo": "ensayo", "accion": "etapa 17/160: marca: pulso 3 de 3 a 500 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T10:14:05.586", "autor": "plan", "equipo": "ensayo", "accion": "etapa 18/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T10:14:07.603", "autor": "plan", "equipo": "ensayo", "accion": "etapa 19/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T10:14:08.123", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T10:14:09.224", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T10:14:09.231", "autor": "plan", "equipo": "ensayo", "accion": "etapa 20/160: marca: pulso 3 de 3 a 500 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T10:14:09.231", "autor": "plan", "equipo": "ensayo", "accion": "etapa 21/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T10:16:09.246", "autor": "plan", "equipo": "ensayo", "accion": "etapa 22/160: Siglent CH1: consignas: V 12 V, I 1 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T10:16:10.062", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 1.0}}
+{"hora": "2026-11-18T10:16:11.146", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T10:16:11.146", "autor": "plan", "equipo": "ensayo", "accion": "etapa 23/160: marca: pulso 1 de 3 a 1000 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T10:16:11.175", "autor": "plan", "equipo": "ensayo", "accion": "etapa 24/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T10:16:13.183", "autor": "plan", "equipo": "ensayo", "accion": "etapa 25/160: Siglent CH1: consignas: V 12 V, I 1 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T10:16:13.698", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 1.0}}
+{"hora": "2026-11-18T10:16:14.883", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T10:16:14.890", "autor": "plan", "equipo": "ensayo", "accion": "etapa 26/160: marca: pulso 1 de 3 a 1000 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T10:16:14.891", "autor": "plan", "equipo": "ensayo", "accion": "etapa 27/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T10:18:14.915", "autor": "plan", "equipo": "ensayo", "accion": "etapa 28/160: Siglent CH1: consignas: V 12 V, I 1 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T10:18:15.609", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 1.0}}
+{"hora": "2026-11-18T10:18:16.622", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T10:18:16.622", "autor": "plan", "equipo": "ensayo", "accion": "etapa 29/160: marca: pulso 2 de 3 a 1000 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T10:18:16.638", "autor": "plan", "equipo": "ensayo", "accion": "etapa 30/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T10:18:18.646", "autor": "plan", "equipo": "ensayo", "accion": "etapa 31/160: Siglent CH1: consignas: V 12 V, I 1 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T10:18:19.222", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 1.0}}
+{"hora": "2026-11-18T10:18:20.370", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T10:18:20.385", "autor": "plan", "equipo": "ensayo", "accion": "etapa 32/160: marca: pulso 2 de 3 a 1000 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T10:18:20.385", "autor": "plan", "equipo": "ensayo", "accion": "etapa 33/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T10:20:20.399", "autor": "plan", "equipo": "ensayo", "accion": "etapa 34/160: Siglent CH1: consignas: V 12 V, I 1 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T10:20:21.340", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 1.0}}
+{"hora": "2026-11-18T10:20:22.557", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T10:20:22.661", "autor": "plan", "equipo": "ensayo", "accion": "etapa 35/160: marca: pulso 3 de 3 a 1000 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T10:20:22.693", "autor": "plan", "equipo": "ensayo", "accion": "etapa 36/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T10:20:24.709", "autor": "plan", "equipo": "ensayo", "accion": "etapa 37/160: Siglent CH1: consignas: V 12 V, I 1 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T10:20:25.223", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 1.0}}
+{"hora": "2026-11-18T10:20:26.293", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T10:20:26.314", "autor": "plan", "equipo": "ensayo", "accion": "etapa 38/160: marca: pulso 3 de 3 a 1000 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T10:20:26.407", "autor": "plan", "equipo": "ensayo", "accion": "etapa 39/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T10:22:26.423", "autor": "plan", "equipo": "ensayo", "accion": "etapa 40/160: Siglent CH1: consignas: V 12 V, I 0.05 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T10:22:26.929", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.05}}
+{"hora": "2026-11-18T10:22:27.926", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T10:22:27.961", "autor": "plan", "equipo": "ensayo", "accion": "etapa 41/160: marca: barrido: 50 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T10:22:28.031", "autor": "plan", "equipo": "ensayo", "accion": "etapa 42/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T10:22:30.039", "autor": "plan", "equipo": "ensayo", "accion": "etapa 43/160: Siglent CH1: consignas: V 12 V, I 0.05 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T10:22:30.877", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.05}}
+{"hora": "2026-11-18T10:22:31.906", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T10:22:31.916", "autor": "plan", "equipo": "ensayo", "accion": "etapa 44/160: marca: barrido: 50 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T10:22:32.000", "autor": "plan", "equipo": "ensayo", "accion": "etapa 45/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T10:24:32.042", "autor": "plan", "equipo": "ensayo", "accion": "etapa 46/160: Siglent CH1: consignas: V 12 V, I 0.1 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T10:24:32.639", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.1}}
+{"hora": "2026-11-18T10:24:33.650", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T10:24:33.658", "autor": "plan", "equipo": "ensayo", "accion": "etapa 47/160: marca: barrido: 100 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T10:24:33.719", "autor": "plan", "equipo": "ensayo", "accion": "etapa 48/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T10:24:35.737", "autor": "plan", "equipo": "ensayo", "accion": "etapa 49/160: Siglent CH1: consignas: V 12 V, I 0.1 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T10:24:36.204", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.1}}
+{"hora": "2026-11-18T10:24:37.289", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T10:24:37.298", "autor": "plan", "equipo": "ensayo", "accion": "etapa 50/160: marca: barrido: 100 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T10:24:37.313", "autor": "plan", "equipo": "ensayo", "accion": "etapa 51/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T10:26:37.333", "autor": "plan", "equipo": "ensayo", "accion": "etapa 52/160: Siglent CH1: consignas: V 12 V, I 0.15 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T10:26:37.888", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.15}}
+{"hora": "2026-11-18T10:26:38.917", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T10:26:38.917", "autor": "plan", "equipo": "ensayo", "accion": "etapa 53/160: marca: barrido: 150 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T10:26:38.917", "autor": "plan", "equipo": "ensayo", "accion": "etapa 54/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T10:26:40.918", "autor": "plan", "equipo": "ensayo", "accion": "etapa 55/160: Siglent CH1: consignas: V 12 V, I 0.15 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T10:26:41.581", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.15}}
+{"hora": "2026-11-18T10:26:42.629", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T10:26:42.635", "autor": "plan", "equipo": "ensayo", "accion": "etapa 56/160: marca: barrido: 150 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T10:26:42.637", "autor": "plan", "equipo": "ensayo", "accion": "etapa 57/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T10:28:42.682", "autor": "plan", "equipo": "ensayo", "accion": "etapa 58/160: Siglent CH1: consignas: V 12 V, I 0.2 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T10:28:43.489", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.2}}
+{"hora": "2026-11-18T10:28:44.548", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T10:28:44.579", "autor": "plan", "equipo": "ensayo", "accion": "etapa 59/160: marca: barrido: 200 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T10:28:44.626", "autor": "plan", "equipo": "ensayo", "accion": "etapa 60/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T10:28:46.687", "autor": "plan", "equipo": "ensayo", "accion": "etapa 61/160: Siglent CH1: consignas: V 12 V, I 0.2 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T10:28:47.388", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.2}}
+{"hora": "2026-11-18T10:28:48.475", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T10:28:48.479", "autor": "plan", "equipo": "ensayo", "accion": "etapa 62/160: marca: barrido: 200 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T10:28:48.483", "autor": "plan", "equipo": "ensayo", "accion": "etapa 63/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T10:30:48.486", "autor": "plan", "equipo": "ensayo", "accion": "etapa 64/160: Siglent CH1: consignas: V 12 V, I 0.25 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T10:30:49.245", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.25}}
+{"hora": "2026-11-18T10:30:50.329", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T10:30:50.329", "autor": "plan", "equipo": "ensayo", "accion": "etapa 65/160: marca: barrido: 250 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T10:30:50.332", "autor": "plan", "equipo": "ensayo", "accion": "etapa 66/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T10:30:52.346", "autor": "plan", "equipo": "ensayo", "accion": "etapa 67/160: Siglent CH1: consignas: V 12 V, I 0.25 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T10:30:53.213", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.25}}
+{"hora": "2026-11-18T10:30:54.289", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T10:30:54.291", "autor": "plan", "equipo": "ensayo", "accion": "etapa 68/160: marca: barrido: 250 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T10:30:54.321", "autor": "plan", "equipo": "ensayo", "accion": "etapa 69/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T10:32:54.332", "autor": "plan", "equipo": "ensayo", "accion": "etapa 70/160: Siglent CH1: consignas: V 12 V, I 0.3 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T10:32:55.123", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.3}}
+{"hora": "2026-11-18T10:32:56.151", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T10:32:56.159", "autor": "plan", "equipo": "ensayo", "accion": "etapa 71/160: marca: barrido: 300 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T10:32:56.180", "autor": "plan", "equipo": "ensayo", "accion": "etapa 72/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T10:32:58.234", "autor": "plan", "equipo": "ensayo", "accion": "etapa 73/160: Siglent CH1: consignas: V 12 V, I 0.3 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T10:32:58.674", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.3}}
+{"hora": "2026-11-18T10:32:59.755", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T10:32:59.755", "autor": "plan", "equipo": "ensayo", "accion": "etapa 74/160: marca: barrido: 300 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T10:32:59.761", "autor": "plan", "equipo": "ensayo", "accion": "etapa 75/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T10:34:59.785", "autor": "plan", "equipo": "ensayo", "accion": "etapa 76/160: Siglent CH1: consignas: V 12 V, I 0.35 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T10:35:00.543", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.35}}
+{"hora": "2026-11-18T10:35:01.615", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T10:35:01.627", "autor": "plan", "equipo": "ensayo", "accion": "etapa 77/160: marca: barrido: 350 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T10:35:01.671", "autor": "plan", "equipo": "ensayo", "accion": "etapa 78/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T10:35:03.720", "autor": "plan", "equipo": "ensayo", "accion": "etapa 79/160: Siglent CH1: consignas: V 12 V, I 0.35 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T10:35:04.413", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.35}}
+{"hora": "2026-11-18T10:35:05.631", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T10:35:05.683", "autor": "plan", "equipo": "ensayo", "accion": "etapa 80/160: marca: barrido: 350 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T10:35:05.687", "autor": "plan", "equipo": "ensayo", "accion": "etapa 81/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T10:37:05.688", "autor": "plan", "equipo": "ensayo", "accion": "etapa 82/160: Siglent CH1: consignas: V 12 V, I 0.4 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T10:37:06.592", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.4}}
+{"hora": "2026-11-18T10:37:07.633", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T10:37:07.668", "autor": "plan", "equipo": "ensayo", "accion": "etapa 83/160: marca: barrido: 400 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T10:37:07.685", "autor": "plan", "equipo": "ensayo", "accion": "etapa 84/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T10:37:09.748", "autor": "plan", "equipo": "ensayo", "accion": "etapa 85/160: Siglent CH1: consignas: V 12 V, I 0.4 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T10:37:10.355", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.4}}
+{"hora": "2026-11-18T10:37:11.473", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T10:37:11.488", "autor": "plan", "equipo": "ensayo", "accion": "etapa 86/160: marca: barrido: 400 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T10:37:11.521", "autor": "plan", "equipo": "ensayo", "accion": "etapa 87/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T10:39:11.537", "autor": "plan", "equipo": "ensayo", "accion": "etapa 88/160: Siglent CH1: consignas: V 12 V, I 0.45 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T10:39:12.307", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.45}}
+{"hora": "2026-11-18T10:39:13.289", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T10:39:13.330", "autor": "plan", "equipo": "ensayo", "accion": "etapa 89/160: marca: barrido: 450 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T10:39:13.347", "autor": "plan", "equipo": "ensayo", "accion": "etapa 90/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T10:39:15.351", "autor": "plan", "equipo": "ensayo", "accion": "etapa 91/160: Siglent CH1: consignas: V 12 V, I 0.45 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T10:39:16.167", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.45}}
+{"hora": "2026-11-18T10:39:17.257", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T10:39:17.278", "autor": "plan", "equipo": "ensayo", "accion": "etapa 92/160: marca: barrido: 450 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T10:39:17.330", "autor": "plan", "equipo": "ensayo", "accion": "etapa 93/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T10:41:17.348", "autor": "plan", "equipo": "ensayo", "accion": "etapa 94/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T10:41:17.746", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T10:41:18.795", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T10:41:18.820", "autor": "plan", "equipo": "ensayo", "accion": "etapa 95/160: marca: barrido: 500 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T10:41:18.894", "autor": "plan", "equipo": "ensayo", "accion": "etapa 96/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T10:41:20.944", "autor": "plan", "equipo": "ensayo", "accion": "etapa 97/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T10:41:21.418", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T10:41:22.538", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T10:41:22.558", "autor": "plan", "equipo": "ensayo", "accion": "etapa 98/160: marca: barrido: 500 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T10:41:22.569", "autor": "plan", "equipo": "ensayo", "accion": "etapa 99/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T10:43:22.622", "autor": "plan", "equipo": "ensayo", "accion": "etapa 100/160: Siglent CH1: consignas: V 12 V, I 0.55 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T10:43:23.208", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.55}}
+{"hora": "2026-11-18T10:43:24.249", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T10:43:24.259", "autor": "plan", "equipo": "ensayo", "accion": "etapa 101/160: marca: barrido: 550 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T10:43:24.259", "autor": "plan", "equipo": "ensayo", "accion": "etapa 102/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T10:43:26.294", "autor": "plan", "equipo": "ensayo", "accion": "etapa 103/160: Siglent CH1: consignas: V 12 V, I 0.55 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T10:43:26.863", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.55}}
+{"hora": "2026-11-18T10:43:28.147", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T10:43:28.159", "autor": "plan", "equipo": "ensayo", "accion": "etapa 104/160: marca: barrido: 550 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T10:43:28.159", "autor": "plan", "equipo": "ensayo", "accion": "etapa 105/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T10:45:28.204", "autor": "plan", "equipo": "ensayo", "accion": "etapa 106/160: Siglent CH1: consignas: V 12 V, I 0.6 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T10:45:28.630", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.6}}
+{"hora": "2026-11-18T10:45:29.644", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T10:45:29.710", "autor": "plan", "equipo": "ensayo", "accion": "etapa 107/160: marca: barrido: 600 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T10:45:29.813", "autor": "plan", "equipo": "ensayo", "accion": "etapa 108/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T10:45:31.858", "autor": "plan", "equipo": "ensayo", "accion": "etapa 109/160: Siglent CH1: consignas: V 12 V, I 0.6 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T10:45:32.627", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.6}}
+{"hora": "2026-11-18T10:45:33.753", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T10:45:33.776", "autor": "plan", "equipo": "ensayo", "accion": "etapa 110/160: marca: barrido: 600 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T10:45:33.831", "autor": "plan", "equipo": "ensayo", "accion": "etapa 111/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T10:47:33.836", "autor": "plan", "equipo": "ensayo", "accion": "etapa 112/160: Siglent CH1: consignas: V 12 V, I 0.65 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T10:47:34.312", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.65}}
+{"hora": "2026-11-18T10:47:35.282", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T10:47:35.282", "autor": "plan", "equipo": "ensayo", "accion": "etapa 113/160: marca: barrido: 650 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T10:47:35.282", "autor": "plan", "equipo": "ensayo", "accion": "etapa 114/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T10:47:37.282", "autor": "plan", "equipo": "ensayo", "accion": "etapa 115/160: Siglent CH1: consignas: V 12 V, I 0.65 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T10:47:37.734", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.65}}
+{"hora": "2026-11-18T10:47:38.834", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T10:47:38.845", "autor": "plan", "equipo": "ensayo", "accion": "etapa 116/160: marca: barrido: 650 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T10:47:38.845", "autor": "plan", "equipo": "ensayo", "accion": "etapa 117/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T10:49:38.852", "autor": "plan", "equipo": "ensayo", "accion": "etapa 118/160: Siglent CH1: consignas: V 12 V, I 0.7 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T10:49:39.191", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.7}}
+{"hora": "2026-11-18T10:49:40.184", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T10:49:40.185", "autor": "plan", "equipo": "ensayo", "accion": "etapa 119/160: marca: barrido: 700 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T10:49:40.186", "autor": "plan", "equipo": "ensayo", "accion": "etapa 120/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T10:49:42.201", "autor": "plan", "equipo": "ensayo", "accion": "etapa 121/160: Siglent CH1: consignas: V 12 V, I 0.7 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T10:49:42.582", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.7}}
+{"hora": "2026-11-18T10:49:43.621", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T10:49:43.621", "autor": "plan", "equipo": "ensayo", "accion": "etapa 122/160: marca: barrido: 700 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T10:49:43.621", "autor": "plan", "equipo": "ensayo", "accion": "etapa 123/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T10:51:43.627", "autor": "plan", "equipo": "ensayo", "accion": "etapa 124/160: Siglent CH1: consignas: V 12 V, I 0.75 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T10:51:44.345", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.75}}
+{"hora": "2026-11-18T10:51:45.287", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T10:51:45.287", "autor": "plan", "equipo": "ensayo", "accion": "etapa 125/160: marca: barrido: 750 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T10:51:45.315", "autor": "plan", "equipo": "ensayo", "accion": "etapa 126/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T10:51:47.318", "autor": "plan", "equipo": "ensayo", "accion": "etapa 127/160: Siglent CH1: consignas: V 12 V, I 0.75 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T10:51:48.077", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.75}}
+{"hora": "2026-11-18T10:51:49.078", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T10:51:49.078", "autor": "plan", "equipo": "ensayo", "accion": "etapa 128/160: marca: barrido: 750 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T10:51:49.088", "autor": "plan", "equipo": "ensayo", "accion": "etapa 129/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T10:53:49.089", "autor": "plan", "equipo": "ensayo", "accion": "etapa 130/160: Siglent CH1: consignas: V 12 V, I 0.8 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T10:53:49.547", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.8}}
+{"hora": "2026-11-18T10:53:50.533", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T10:53:50.535", "autor": "plan", "equipo": "ensayo", "accion": "etapa 131/160: marca: barrido: 800 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T10:53:50.535", "autor": "plan", "equipo": "ensayo", "accion": "etapa 132/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T10:53:52.535", "autor": "plan", "equipo": "ensayo", "accion": "etapa 133/160: Siglent CH1: consignas: V 12 V, I 0.8 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T10:53:52.914", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.8}}
+{"hora": "2026-11-18T10:53:53.934", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T10:53:53.936", "autor": "plan", "equipo": "ensayo", "accion": "etapa 134/160: marca: barrido: 800 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T10:53:53.936", "autor": "plan", "equipo": "ensayo", "accion": "etapa 135/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T10:55:53.942", "autor": "plan", "equipo": "ensayo", "accion": "etapa 136/160: Siglent CH1: consignas: V 12 V, I 0.85 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T10:55:54.624", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.85}}
+{"hora": "2026-11-18T10:55:55.574", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T10:55:55.587", "autor": "plan", "equipo": "ensayo", "accion": "etapa 137/160: marca: barrido: 850 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T10:55:55.587", "autor": "plan", "equipo": "ensayo", "accion": "etapa 138/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T10:55:57.588", "autor": "plan", "equipo": "ensayo", "accion": "etapa 139/160: Siglent CH1: consignas: V 12 V, I 0.85 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T10:55:57.964", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.85}}
+{"hora": "2026-11-18T10:55:59.022", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T10:55:59.024", "autor": "plan", "equipo": "ensayo", "accion": "etapa 140/160: marca: barrido: 850 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T10:55:59.026", "autor": "plan", "equipo": "ensayo", "accion": "etapa 141/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T10:57:59.028", "autor": "plan", "equipo": "ensayo", "accion": "etapa 142/160: Siglent CH1: consignas: V 12 V, I 0.9 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T10:57:59.775", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.9}}
+{"hora": "2026-11-18T10:58:00.728", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T10:58:00.737", "autor": "plan", "equipo": "ensayo", "accion": "etapa 143/160: marca: barrido: 900 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T10:58:00.737", "autor": "plan", "equipo": "ensayo", "accion": "etapa 144/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T10:58:02.743", "autor": "plan", "equipo": "ensayo", "accion": "etapa 145/160: Siglent CH1: consignas: V 12 V, I 0.9 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T10:58:03.169", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.9}}
+{"hora": "2026-11-18T10:58:04.210", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T10:58:04.215", "autor": "plan", "equipo": "ensayo", "accion": "etapa 146/160: marca: barrido: 900 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T10:58:04.215", "autor": "plan", "equipo": "ensayo", "accion": "etapa 147/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T11:00:04.216", "autor": "plan", "equipo": "ensayo", "accion": "etapa 148/160: Siglent CH1: consignas: V 12 V, I 0.95 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T11:00:04.572", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.95}}
+{"hora": "2026-11-18T11:00:05.501", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T11:00:05.501", "autor": "plan", "equipo": "ensayo", "accion": "etapa 149/160: marca: barrido: 950 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T11:00:05.501", "autor": "plan", "equipo": "ensayo", "accion": "etapa 150/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T11:00:07.511", "autor": "plan", "equipo": "ensayo", "accion": "etapa 151/160: Siglent CH1: consignas: V 12 V, I 0.95 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T11:00:07.919", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.95}}
+{"hora": "2026-11-18T11:00:08.962", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T11:00:08.964", "autor": "plan", "equipo": "ensayo", "accion": "etapa 152/160: marca: barrido: 950 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T11:00:08.966", "autor": "plan", "equipo": "ensayo", "accion": "etapa 153/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T11:02:08.967", "autor": "plan", "equipo": "ensayo", "accion": "etapa 154/160: Siglent CH1: consignas: V 12 V, I 1 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T11:02:09.415", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 1.0}}
+{"hora": "2026-11-18T11:02:10.372", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T11:02:10.402", "autor": "plan", "equipo": "ensayo", "accion": "etapa 155/160: marca: barrido: 1000 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T11:02:10.402", "autor": "plan", "equipo": "ensayo", "accion": "etapa 156/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T11:02:12.415", "autor": "plan", "equipo": "ensayo", "accion": "etapa 157/160: Siglent CH1: consignas: V 12 V, I 1 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T11:02:12.777", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 1.0}}
+{"hora": "2026-11-18T11:02:13.826", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T11:02:13.826", "autor": "plan", "equipo": "ensayo", "accion": "etapa 158/160: marca: barrido: 1000 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T11:02:13.829", "autor": "plan", "equipo": "ensayo", "accion": "etapa 159/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T11:04:13.829", "autor": "plan", "equipo": "ensayo", "accion": "etapa 160/160: apagar TODAS las salidas", "detalle": null}
+{"hora": "2026-11-18T11:04:14.814", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T11:04:15.824", "autor": "plan", "equipo": "siglent", "accion": "CH2 apagada", "detalle": null}
+{"hora": "2026-11-18T11:04:16.711", "autor": "plan", "equipo": "siglent", "accion": "CH3 apagada", "detalle": null}
+{"hora": "2026-11-18T11:04:16.724", "autor": "plan", "equipo": "ensayo", "accion": "plan terminado", "detalle": null}
+{"hora": "2026-11-18T11:04:16.724", "autor": "plan", "equipo": "ensayo", "accion": "terminar ensayo", "detalle": "se sigue grabando 10 s"}
+{"hora": "2026-11-18T11:04:27.167", "autor": "plan", "equipo": "cdaq", "accion": "registro del cDAQ terminado", "detalle": {"fichero": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_1009_LED_Vf_frio_500_1000_y_barrido_reposo_120s\\cdaq.csv", "filas": 340184, "motivo": "fin del ensayo (Terminar)", "tdms": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_1009_LED_Vf_frio_500_1000_y_barrido_reposo_120s\\cdaq_tensiones.tdms", "conteo": {"muestras_termopares": 330646, "muestras_tensiones": 661293799, "tasa_termopares_S_s": 100.0, "tasa_tensiones_S_s": 200000.0, "muestras_de_tension_por_termopar": 2000, "retraso_entrega_al_empezar_ms": 64.02, "retraso_entrega_al_terminar_ms": 65.43, "cambio_ms": 1.41, "cuadra": true}}}
+{"hora": "2026-11-18T11:04:27.172", "autor": "plan", "equipo": "siglent", "accion": "registro de la Siglent terminado", "detalle": {"fichero": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_1009_LED_Vf_frio_500_1000_y_barrido_reposo_120s\\siglent.csv", "filas": 7502, "motivo": "fin del ensayo (Terminar)"}}
+{"hora": "2026-11-18T11:04:27.180", "autor": "plan", "equipo": "ensayo", "accion": "ensayo terminado", "detalle": {"ruta": "PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_1009_LED_Vf_frio_500_1000_y_barrido_reposo_120s", "motivo": "Terminar"}}
+{"hora": "2026-11-18T11:09:13.892", "autor": "panel (automático)", "equipo": "ensayo", "accion": "ensayo compactado sin pérdida", "detalle": {"carpeta": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_1009_LED_Vf_frio_500_1000_y_barrido_reposo_120s", "fecha": "2026-11-18T11:04:58", "antes_bytes": 2650080510, "despues_bytes": 185849509, "segundos": 255.2, "ficheros": {"cdaq_tensiones.tdms": "compactado y verificado (idéntico al original)"}, "estado": "compactado"}}
+{"hora": "2026-11-18T11:09:43.019", "autor": "panel (automático)", "equipo": "ensayo", "accion": "sincronía: el osciloscopio NO se ha podido alinear con el cDAQ", "detalle": {"osciloscopio_cdaq": "faltan osc.h5 o cdaq_tensiones.h5 (¿ensayo sin compactar o sin cDAQ?)", "carpeta": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_1009_LED_Vf_frio_500_1000_y_barrido_reposo_120s"}}
+{"hora": "2026-11-18T11:18:52.095", "autor": "panel (automático)", "equipo": "cdaq", "accion": "cDAQ error", "detalle": "DAQmx -50808: A USB transfer failed due to a transaction error reported by the USB host controller. This may be due to a fault in the system's USB host controller, a USB cable, or a USB device."}
+{"hora": "2026-11-18T11:18:54.551", "autor": "panel (automático)", "equipo": "siglent", "accion": "Siglent sin comunicación", "detalle": "Sin comunicación más de 3 s (ConnectionError). NO se ha podido mandar apagar: revisa la fuente (no tiene vigilante propio)."}
+{"hora": "2026-11-18T11:19:02.115", "autor": "panel (automático)", "equipo": "cdaq", "accion": "cDAQ no_disponible", "detalle": "NI-DAQmx no ve ningún dispositivo (¿cDAQ-9178 conectado por USB y alimentado?)"}
+{"hora": "2026-11-18T11:21:02.471", "autor": "panel (automático)", "equipo": "cdaq", "accion": "cDAQ midiendo", "detalle": ""}
+{"hora": "2026-11-18T11:21:10.429", "autor": "panel (automático)", "equipo": "siglent", "accion": "Siglent: comunicación recuperada", "detalle": "comunicación recuperada tras el corte: las salidas ya estaban apagadas (CH3 mandado apagar)"}
+{"hora": "2026-11-18T11:49:15.831", "autor": "claude", "equipo": "siglent", "accion": "registro de la Siglent iniciado", "detalle": {"fichero": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_1149_LED_Vf_frio_500_1000_y_barrido_reposo_120s_TSP_revestido\\siglent.csv"}}
+{"hora": "2026-11-18T11:49:15.969", "autor": "claude", "equipo": "cdaq", "accion": "registro del cDAQ iniciado", "detalle": {"fichero": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_1149_LED_Vf_frio_500_1000_y_barrido_reposo_120s_TSP_revestido\\cdaq.csv", "simulado": false, "canales": ["TIrradiada", "TSolderPoint", "TCapsula", "Vf_LED"], "tdms": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_1149_LED_Vf_frio_500_1000_y_barrido_reposo_120s_TSP_revestido\\cdaq_tensiones.tdms"}}
+{"hora": "2026-11-18T11:49:15.974", "autor": "claude", "equipo": "ensayo", "accion": "ensayo iniciado", "detalle": {"ruta": "PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_1149_LED_Vf_frio_500_1000_y_barrido_reposo_120s_TSP_revestido", "osciloscopio": null, "apagar_al_terminar": true, "seguir_tras_apagar_s": 10.0, "encender_al_iniciar": false, "plan": "160 etapas; duración 53 min 22 s; Siglent llega a 12 V, 1 A (máx. del plan 12 V, 1 A) · ENCIENDE la Siglent; guardas: cdaq.TSolderPoint >= 100 → apagar todo"}}
+{"hora": "2026-11-18T11:49:16.977", "autor": "claude", "equipo": "ensayo", "accion": "plan «LED Vf en frio 500 y 1000 mA y barrido 50 a 1000 mA reposo 120 s» iniciado (160 etapas)", "detalle": null}
+{"hora": "2026-11-18T11:49:16.977", "autor": "plan", "equipo": "ensayo", "accion": "etapa 1/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T11:49:17.407", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T11:49:18.446", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T11:49:18.446", "autor": "plan", "equipo": "ensayo", "accion": "etapa 2/160: marca: inicio: 30 s apagado, LED a temperatura ambiente", "detalle": null}
+{"hora": "2026-11-18T11:49:18.453", "autor": "plan", "equipo": "ensayo", "accion": "etapa 3/160: mantener 30 s", "detalle": null}
+{"hora": "2026-11-18T11:49:48.455", "autor": "plan", "equipo": "ensayo", "accion": "etapa 4/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T11:49:48.935", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T11:49:49.914", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T11:49:49.914", "autor": "plan", "equipo": "ensayo", "accion": "etapa 5/160: marca: pulso 1 de 3 a 500 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T11:49:49.914", "autor": "plan", "equipo": "ensayo", "accion": "etapa 6/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T11:49:51.915", "autor": "plan", "equipo": "ensayo", "accion": "etapa 7/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T11:49:52.294", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T11:49:53.347", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T11:49:53.377", "autor": "plan", "equipo": "ensayo", "accion": "etapa 8/160: marca: pulso 1 de 3 a 500 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T11:49:53.378", "autor": "plan", "equipo": "ensayo", "accion": "etapa 9/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T11:51:53.390", "autor": "plan", "equipo": "ensayo", "accion": "etapa 10/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T11:51:53.749", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T11:51:54.717", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T11:51:54.719", "autor": "plan", "equipo": "ensayo", "accion": "etapa 11/160: marca: pulso 2 de 3 a 500 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T11:51:54.719", "autor": "plan", "equipo": "ensayo", "accion": "etapa 12/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T11:51:56.726", "autor": "plan", "equipo": "ensayo", "accion": "etapa 13/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T11:51:57.122", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T11:51:58.158", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T11:51:58.167", "autor": "plan", "equipo": "ensayo", "accion": "etapa 14/160: marca: pulso 2 de 3 a 500 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T11:51:58.168", "autor": "plan", "equipo": "ensayo", "accion": "etapa 15/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T11:53:58.169", "autor": "plan", "equipo": "ensayo", "accion": "etapa 16/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T11:53:58.870", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T11:53:59.829", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T11:53:59.831", "autor": "plan", "equipo": "ensayo", "accion": "etapa 17/160: marca: pulso 3 de 3 a 500 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T11:53:59.831", "autor": "plan", "equipo": "ensayo", "accion": "etapa 18/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T11:54:01.842", "autor": "plan", "equipo": "ensayo", "accion": "etapa 19/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T11:54:02.308", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T11:54:03.340", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T11:54:03.340", "autor": "plan", "equipo": "ensayo", "accion": "etapa 20/160: marca: pulso 3 de 3 a 500 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T11:54:03.350", "autor": "plan", "equipo": "ensayo", "accion": "etapa 21/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T11:56:03.353", "autor": "plan", "equipo": "ensayo", "accion": "etapa 22/160: Siglent CH1: consignas: V 12 V, I 1 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T11:56:03.770", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 1.0}}
+{"hora": "2026-11-18T11:56:04.689", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T11:56:04.689", "autor": "plan", "equipo": "ensayo", "accion": "etapa 23/160: marca: pulso 1 de 3 a 1000 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T11:56:04.699", "autor": "plan", "equipo": "ensayo", "accion": "etapa 24/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T11:56:06.707", "autor": "plan", "equipo": "ensayo", "accion": "etapa 25/160: Siglent CH1: consignas: V 12 V, I 1 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T11:56:07.644", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 1.0}}
+{"hora": "2026-11-18T11:56:08.637", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T11:56:08.637", "autor": "plan", "equipo": "ensayo", "accion": "etapa 26/160: marca: pulso 1 de 3 a 1000 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T11:56:08.645", "autor": "plan", "equipo": "ensayo", "accion": "etapa 27/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T11:58:08.650", "autor": "plan", "equipo": "ensayo", "accion": "etapa 28/160: Siglent CH1: consignas: V 12 V, I 1 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T11:58:09.369", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 1.0}}
+{"hora": "2026-11-18T11:58:10.359", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T11:58:10.399", "autor": "plan", "equipo": "ensayo", "accion": "etapa 29/160: marca: pulso 2 de 3 a 1000 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T11:58:10.491", "autor": "plan", "equipo": "ensayo", "accion": "etapa 30/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T11:58:12.573", "autor": "plan", "equipo": "ensayo", "accion": "etapa 31/160: Siglent CH1: consignas: V 12 V, I 1 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T11:58:13.474", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 1.0}}
+{"hora": "2026-11-18T11:58:14.552", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T11:58:14.590", "autor": "plan", "equipo": "ensayo", "accion": "etapa 32/160: marca: pulso 2 de 3 a 1000 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T11:58:14.661", "autor": "plan", "equipo": "ensayo", "accion": "etapa 33/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T12:00:14.672", "autor": "plan", "equipo": "ensayo", "accion": "etapa 34/160: Siglent CH1: consignas: V 12 V, I 1 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T12:00:15.379", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 1.0}}
+{"hora": "2026-11-18T12:00:16.350", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T12:00:16.350", "autor": "plan", "equipo": "ensayo", "accion": "etapa 35/160: marca: pulso 3 de 3 a 1000 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T12:00:16.350", "autor": "plan", "equipo": "ensayo", "accion": "etapa 36/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T12:00:18.357", "autor": "plan", "equipo": "ensayo", "accion": "etapa 37/160: Siglent CH1: consignas: V 12 V, I 1 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T12:00:18.968", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 1.0}}
+{"hora": "2026-11-18T12:00:20.093", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T12:00:20.124", "autor": "plan", "equipo": "ensayo", "accion": "etapa 38/160: marca: pulso 3 de 3 a 1000 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T12:00:20.206", "autor": "plan", "equipo": "ensayo", "accion": "etapa 39/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T12:02:20.285", "autor": "plan", "equipo": "ensayo", "accion": "etapa 40/160: Siglent CH1: consignas: V 12 V, I 0.05 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T12:02:21.004", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.05}}
+{"hora": "2026-11-18T12:02:21.962", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T12:02:21.962", "autor": "plan", "equipo": "ensayo", "accion": "etapa 41/160: marca: barrido: 50 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T12:02:21.965", "autor": "plan", "equipo": "ensayo", "accion": "etapa 42/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T12:02:23.966", "autor": "plan", "equipo": "ensayo", "accion": "etapa 43/160: Siglent CH1: consignas: V 12 V, I 0.05 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T12:02:24.704", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.05}}
+{"hora": "2026-11-18T12:02:25.818", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T12:02:25.851", "autor": "plan", "equipo": "ensayo", "accion": "etapa 44/160: marca: barrido: 50 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T12:02:25.881", "autor": "plan", "equipo": "ensayo", "accion": "etapa 45/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T12:04:25.964", "autor": "plan", "equipo": "ensayo", "accion": "etapa 46/160: Siglent CH1: consignas: V 12 V, I 0.1 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T12:04:26.793", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.1}}
+{"hora": "2026-11-18T12:04:27.827", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T12:04:27.878", "autor": "plan", "equipo": "ensayo", "accion": "etapa 47/160: marca: barrido: 100 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T12:04:27.889", "autor": "plan", "equipo": "ensayo", "accion": "etapa 48/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T12:04:29.976", "autor": "plan", "equipo": "ensayo", "accion": "etapa 49/160: Siglent CH1: consignas: V 12 V, I 0.1 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T12:04:30.528", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.1}}
+{"hora": "2026-11-18T12:04:31.691", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T12:04:31.724", "autor": "plan", "equipo": "ensayo", "accion": "etapa 50/160: marca: barrido: 100 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T12:04:31.842", "autor": "plan", "equipo": "ensayo", "accion": "etapa 51/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T12:06:31.864", "autor": "plan", "equipo": "ensayo", "accion": "etapa 52/160: Siglent CH1: consignas: V 12 V, I 0.15 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T12:06:32.487", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.15}}
+{"hora": "2026-11-18T12:06:33.536", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T12:06:33.615", "autor": "plan", "equipo": "ensayo", "accion": "etapa 53/160: marca: barrido: 150 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T12:06:33.617", "autor": "plan", "equipo": "ensayo", "accion": "etapa 54/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T12:06:35.640", "autor": "plan", "equipo": "ensayo", "accion": "etapa 55/160: Siglent CH1: consignas: V 12 V, I 0.15 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T12:06:36.550", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.15}}
+{"hora": "2026-11-18T12:06:37.632", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T12:06:37.640", "autor": "plan", "equipo": "ensayo", "accion": "etapa 56/160: marca: barrido: 150 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T12:06:37.642", "autor": "plan", "equipo": "ensayo", "accion": "etapa 57/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T12:08:37.651", "autor": "plan", "equipo": "ensayo", "accion": "etapa 58/160: Siglent CH1: consignas: V 12 V, I 0.2 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T12:08:38.413", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.2}}
+{"hora": "2026-11-18T12:08:39.451", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T12:08:39.511", "autor": "plan", "equipo": "ensayo", "accion": "etapa 59/160: marca: barrido: 200 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T12:08:39.578", "autor": "plan", "equipo": "ensayo", "accion": "etapa 60/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T12:08:41.585", "autor": "plan", "equipo": "ensayo", "accion": "etapa 61/160: Siglent CH1: consignas: V 12 V, I 0.2 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T12:08:42.286", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.2}}
+{"hora": "2026-11-18T12:08:43.397", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T12:08:43.400", "autor": "plan", "equipo": "ensayo", "accion": "etapa 62/160: marca: barrido: 200 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T12:08:43.402", "autor": "plan", "equipo": "ensayo", "accion": "etapa 63/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T12:10:43.424", "autor": "plan", "equipo": "ensayo", "accion": "etapa 64/160: Siglent CH1: consignas: V 12 V, I 0.25 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T12:10:44.427", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.25}}
+{"hora": "2026-11-18T12:10:45.561", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T12:10:45.567", "autor": "plan", "equipo": "ensayo", "accion": "etapa 65/160: marca: barrido: 250 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T12:10:45.569", "autor": "plan", "equipo": "ensayo", "accion": "etapa 66/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T12:10:47.597", "autor": "plan", "equipo": "ensayo", "accion": "etapa 67/160: Siglent CH1: consignas: V 12 V, I 0.25 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T12:10:48.243", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.25}}
+{"hora": "2026-11-18T12:10:49.327", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T12:10:49.395", "autor": "plan", "equipo": "ensayo", "accion": "etapa 68/160: marca: barrido: 250 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T12:10:49.415", "autor": "plan", "equipo": "ensayo", "accion": "etapa 69/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T12:12:49.430", "autor": "plan", "equipo": "ensayo", "accion": "etapa 70/160: Siglent CH1: consignas: V 12 V, I 0.3 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T12:12:50.442", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.3}}
+{"hora": "2026-11-18T12:12:51.564", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T12:12:51.574", "autor": "plan", "equipo": "ensayo", "accion": "etapa 71/160: marca: barrido: 300 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T12:12:51.576", "autor": "plan", "equipo": "ensayo", "accion": "etapa 72/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T12:12:53.597", "autor": "plan", "equipo": "ensayo", "accion": "etapa 73/160: Siglent CH1: consignas: V 12 V, I 0.3 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T12:12:54.465", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.3}}
+{"hora": "2026-11-18T12:12:55.654", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T12:12:55.732", "autor": "plan", "equipo": "ensayo", "accion": "etapa 74/160: marca: barrido: 300 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T12:12:55.732", "autor": "plan", "equipo": "ensayo", "accion": "etapa 75/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T12:14:55.816", "autor": "plan", "equipo": "ensayo", "accion": "etapa 76/160: Siglent CH1: consignas: V 12 V, I 0.35 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T12:14:56.535", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.35}}
+{"hora": "2026-11-18T12:14:57.543", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T12:14:57.647", "autor": "plan", "equipo": "ensayo", "accion": "etapa 77/160: marca: barrido: 350 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T12:14:57.674", "autor": "plan", "equipo": "ensayo", "accion": "etapa 78/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T12:14:59.741", "autor": "plan", "equipo": "ensayo", "accion": "etapa 79/160: Siglent CH1: consignas: V 12 V, I 0.35 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T12:15:00.270", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.35}}
+{"hora": "2026-11-18T12:15:01.467", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T12:15:01.471", "autor": "plan", "equipo": "ensayo", "accion": "etapa 80/160: marca: barrido: 350 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T12:15:01.477", "autor": "plan", "equipo": "ensayo", "accion": "etapa 81/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T12:17:01.482", "autor": "plan", "equipo": "ensayo", "accion": "etapa 82/160: Siglent CH1: consignas: V 12 V, I 0.4 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T12:17:02.041", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.4}}
+{"hora": "2026-11-18T12:17:03.103", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T12:17:03.129", "autor": "plan", "equipo": "ensayo", "accion": "etapa 83/160: marca: barrido: 400 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T12:17:03.219", "autor": "plan", "equipo": "ensayo", "accion": "etapa 84/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T12:17:05.270", "autor": "plan", "equipo": "ensayo", "accion": "etapa 85/160: Siglent CH1: consignas: V 12 V, I 0.4 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T12:17:05.860", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.4}}
+{"hora": "2026-11-18T12:17:06.968", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T12:17:07.050", "autor": "plan", "equipo": "ensayo", "accion": "etapa 86/160: marca: barrido: 400 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T12:17:07.092", "autor": "plan", "equipo": "ensayo", "accion": "etapa 87/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T12:19:07.175", "autor": "plan", "equipo": "ensayo", "accion": "etapa 88/160: Siglent CH1: consignas: V 12 V, I 0.45 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T12:19:08.009", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.45}}
+{"hora": "2026-11-18T12:19:09.111", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T12:19:09.111", "autor": "plan", "equipo": "ensayo", "accion": "etapa 89/160: marca: barrido: 450 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T12:19:09.123", "autor": "plan", "equipo": "ensayo", "accion": "etapa 90/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T12:19:11.144", "autor": "plan", "equipo": "ensayo", "accion": "etapa 91/160: Siglent CH1: consignas: V 12 V, I 0.45 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T12:19:11.756", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.45}}
+{"hora": "2026-11-18T12:19:12.856", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T12:19:12.918", "autor": "plan", "equipo": "ensayo", "accion": "etapa 92/160: marca: barrido: 450 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T12:19:12.969", "autor": "plan", "equipo": "ensayo", "accion": "etapa 93/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T12:21:12.993", "autor": "plan", "equipo": "ensayo", "accion": "etapa 94/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T12:21:13.796", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T12:21:14.868", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T12:21:14.888", "autor": "plan", "equipo": "ensayo", "accion": "etapa 95/160: marca: barrido: 500 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T12:21:14.928", "autor": "plan", "equipo": "ensayo", "accion": "etapa 96/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T12:21:17.003", "autor": "plan", "equipo": "ensayo", "accion": "etapa 97/160: Siglent CH1: consignas: V 12 V, I 0.5 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T12:21:17.587", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.5}}
+{"hora": "2026-11-18T12:21:18.657", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T12:21:18.660", "autor": "plan", "equipo": "ensayo", "accion": "etapa 98/160: marca: barrido: 500 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T12:21:18.664", "autor": "plan", "equipo": "ensayo", "accion": "etapa 99/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T12:23:18.675", "autor": "plan", "equipo": "ensayo", "accion": "etapa 100/160: Siglent CH1: consignas: V 12 V, I 0.55 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T12:23:19.353", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.55}}
+{"hora": "2026-11-18T12:23:20.476", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T12:23:20.488", "autor": "plan", "equipo": "ensayo", "accion": "etapa 101/160: marca: barrido: 550 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T12:23:20.493", "autor": "plan", "equipo": "ensayo", "accion": "etapa 102/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T12:23:22.542", "autor": "plan", "equipo": "ensayo", "accion": "etapa 103/160: Siglent CH1: consignas: V 12 V, I 0.55 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T12:23:23.561", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.55}}
+{"hora": "2026-11-18T12:23:24.763", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T12:23:24.774", "autor": "plan", "equipo": "ensayo", "accion": "etapa 104/160: marca: barrido: 550 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T12:23:24.826", "autor": "plan", "equipo": "ensayo", "accion": "etapa 105/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T12:25:24.919", "autor": "plan", "equipo": "ensayo", "accion": "etapa 106/160: Siglent CH1: consignas: V 12 V, I 0.6 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T12:25:25.707", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.6}}
+{"hora": "2026-11-18T12:25:26.842", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T12:25:26.932", "autor": "plan", "equipo": "ensayo", "accion": "etapa 107/160: marca: barrido: 600 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T12:25:26.988", "autor": "plan", "equipo": "ensayo", "accion": "etapa 108/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T12:25:29.059", "autor": "plan", "equipo": "ensayo", "accion": "etapa 109/160: Siglent CH1: consignas: V 12 V, I 0.6 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T12:25:29.689", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.6}}
+{"hora": "2026-11-18T12:25:30.810", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T12:25:30.902", "autor": "plan", "equipo": "ensayo", "accion": "etapa 110/160: marca: barrido: 600 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T12:25:30.942", "autor": "plan", "equipo": "ensayo", "accion": "etapa 111/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T12:27:31.061", "autor": "plan", "equipo": "ensayo", "accion": "etapa 112/160: Siglent CH1: consignas: V 12 V, I 0.65 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T12:27:31.692", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.65}}
+{"hora": "2026-11-18T12:27:32.720", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T12:27:32.758", "autor": "plan", "equipo": "ensayo", "accion": "etapa 113/160: marca: barrido: 650 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T12:27:32.758", "autor": "plan", "equipo": "ensayo", "accion": "etapa 114/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T12:27:34.836", "autor": "plan", "equipo": "ensayo", "accion": "etapa 115/160: Siglent CH1: consignas: V 12 V, I 0.65 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T12:27:35.488", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.65}}
+{"hora": "2026-11-18T12:27:36.682", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T12:27:36.683", "autor": "plan", "equipo": "ensayo", "accion": "etapa 116/160: marca: barrido: 650 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T12:27:36.685", "autor": "plan", "equipo": "ensayo", "accion": "etapa 117/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T12:29:36.688", "autor": "plan", "equipo": "ensayo", "accion": "etapa 118/160: Siglent CH1: consignas: V 12 V, I 0.7 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T12:29:37.245", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.7}}
+{"hora": "2026-11-18T12:29:38.215", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T12:29:38.215", "autor": "plan", "equipo": "ensayo", "accion": "etapa 119/160: marca: barrido: 700 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T12:29:38.225", "autor": "plan", "equipo": "ensayo", "accion": "etapa 120/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T12:29:40.231", "autor": "plan", "equipo": "ensayo", "accion": "etapa 121/160: Siglent CH1: consignas: V 12 V, I 0.7 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T12:29:40.830", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.7}}
+{"hora": "2026-11-18T12:29:41.866", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T12:29:41.866", "autor": "plan", "equipo": "ensayo", "accion": "etapa 122/160: marca: barrido: 700 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T12:29:41.866", "autor": "plan", "equipo": "ensayo", "accion": "etapa 123/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T12:31:41.868", "autor": "plan", "equipo": "ensayo", "accion": "etapa 124/160: Siglent CH1: consignas: V 12 V, I 0.75 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T12:31:42.537", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.75}}
+{"hora": "2026-11-18T12:31:43.627", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T12:31:43.670", "autor": "plan", "equipo": "ensayo", "accion": "etapa 125/160: marca: barrido: 750 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T12:31:43.690", "autor": "plan", "equipo": "ensayo", "accion": "etapa 126/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T12:31:45.701", "autor": "plan", "equipo": "ensayo", "accion": "etapa 127/160: Siglent CH1: consignas: V 12 V, I 0.75 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T12:31:46.151", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.75}}
+{"hora": "2026-11-18T12:31:47.221", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T12:31:47.221", "autor": "plan", "equipo": "ensayo", "accion": "etapa 128/160: marca: barrido: 750 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T12:31:47.223", "autor": "plan", "equipo": "ensayo", "accion": "etapa 129/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T12:33:47.227", "autor": "plan", "equipo": "ensayo", "accion": "etapa 130/160: Siglent CH1: consignas: V 12 V, I 0.8 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T12:33:47.851", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.8}}
+{"hora": "2026-11-18T12:33:48.798", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T12:33:48.808", "autor": "plan", "equipo": "ensayo", "accion": "etapa 131/160: marca: barrido: 800 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T12:33:48.808", "autor": "plan", "equipo": "ensayo", "accion": "etapa 132/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T12:33:50.808", "autor": "plan", "equipo": "ensayo", "accion": "etapa 133/160: Siglent CH1: consignas: V 12 V, I 0.8 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T12:33:51.164", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.8}}
+{"hora": "2026-11-18T12:33:52.170", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T12:33:52.170", "autor": "plan", "equipo": "ensayo", "accion": "etapa 134/160: marca: barrido: 800 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T12:33:52.178", "autor": "plan", "equipo": "ensayo", "accion": "etapa 135/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T12:35:52.179", "autor": "plan", "equipo": "ensayo", "accion": "etapa 136/160: Siglent CH1: consignas: V 12 V, I 0.85 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T12:35:52.772", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.85}}
+{"hora": "2026-11-18T12:35:53.699", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T12:35:53.699", "autor": "plan", "equipo": "ensayo", "accion": "etapa 137/160: marca: barrido: 850 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T12:35:53.699", "autor": "plan", "equipo": "ensayo", "accion": "etapa 138/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T12:35:55.699", "autor": "plan", "equipo": "ensayo", "accion": "etapa 139/160: Siglent CH1: consignas: V 12 V, I 0.85 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T12:35:56.069", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.85}}
+{"hora": "2026-11-18T12:35:57.099", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T12:35:57.099", "autor": "plan", "equipo": "ensayo", "accion": "etapa 140/160: marca: barrido: 850 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T12:35:57.099", "autor": "plan", "equipo": "ensayo", "accion": "etapa 141/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T12:37:57.117", "autor": "plan", "equipo": "ensayo", "accion": "etapa 142/160: Siglent CH1: consignas: V 12 V, I 0.9 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T12:37:57.778", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.9}}
+{"hora": "2026-11-18T12:37:58.748", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T12:37:58.803", "autor": "plan", "equipo": "ensayo", "accion": "etapa 143/160: marca: barrido: 900 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T12:37:58.807", "autor": "plan", "equipo": "ensayo", "accion": "etapa 144/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T12:38:00.824", "autor": "plan", "equipo": "ensayo", "accion": "etapa 145/160: Siglent CH1: consignas: V 12 V, I 0.9 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T12:38:01.682", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.9}}
+{"hora": "2026-11-18T12:38:02.728", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T12:38:02.730", "autor": "plan", "equipo": "ensayo", "accion": "etapa 146/160: marca: barrido: 900 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T12:38:02.730", "autor": "plan", "equipo": "ensayo", "accion": "etapa 147/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T12:40:02.731", "autor": "plan", "equipo": "ensayo", "accion": "etapa 148/160: Siglent CH1: consignas: V 12 V, I 0.95 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T12:40:03.336", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.95}}
+{"hora": "2026-11-18T12:40:04.299", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T12:40:04.299", "autor": "plan", "equipo": "ensayo", "accion": "etapa 149/160: marca: barrido: 950 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T12:40:04.299", "autor": "plan", "equipo": "ensayo", "accion": "etapa 150/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T12:40:06.303", "autor": "plan", "equipo": "ensayo", "accion": "etapa 151/160: Siglent CH1: consignas: V 12 V, I 0.95 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T12:40:06.704", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 0.95}}
+{"hora": "2026-11-18T12:40:07.704", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T12:40:07.704", "autor": "plan", "equipo": "ensayo", "accion": "etapa 152/160: marca: barrido: 950 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T12:40:07.714", "autor": "plan", "equipo": "ensayo", "accion": "etapa 153/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T12:42:07.736", "autor": "plan", "equipo": "ensayo", "accion": "etapa 154/160: Siglent CH1: consignas: V 12 V, I 1 A, salida ON", "detalle": null}
+{"hora": "2026-11-18T12:42:08.096", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 1.0}}
+{"hora": "2026-11-18T12:42:09.008", "autor": "plan", "equipo": "siglent", "accion": "CH1 ENCENDIDA", "detalle": null}
+{"hora": "2026-11-18T12:42:09.008", "autor": "plan", "equipo": "ensayo", "accion": "etapa 155/160: marca: barrido: 1000 mA: encendido 2 s", "detalle": null}
+{"hora": "2026-11-18T12:42:09.016", "autor": "plan", "equipo": "ensayo", "accion": "etapa 156/160: mantener 2 s", "detalle": null}
+{"hora": "2026-11-18T12:42:11.017", "autor": "plan", "equipo": "ensayo", "accion": "etapa 157/160: Siglent CH1: consignas: V 12 V, I 1 A, salida OFF", "detalle": null}
+{"hora": "2026-11-18T12:42:11.793", "autor": "plan", "equipo": "siglent", "accion": "CH1: consignas", "detalle": {"V": 12.0, "I": 1.0}}
+{"hora": "2026-11-18T12:42:12.822", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T12:42:12.822", "autor": "plan", "equipo": "ensayo", "accion": "etapa 158/160: marca: barrido: 1000 mA: apagado, 120 s de reposo", "detalle": null}
+{"hora": "2026-11-18T12:42:12.822", "autor": "plan", "equipo": "ensayo", "accion": "etapa 159/160: mantener 2 min 00 s", "detalle": null}
+{"hora": "2026-11-18T12:44:12.840", "autor": "plan", "equipo": "ensayo", "accion": "etapa 160/160: apagar TODAS las salidas", "detalle": null}
+{"hora": "2026-11-18T12:44:13.715", "autor": "plan", "equipo": "siglent", "accion": "CH1 apagada", "detalle": null}
+{"hora": "2026-11-18T12:44:14.735", "autor": "plan", "equipo": "siglent", "accion": "CH2 apagada", "detalle": null}
+{"hora": "2026-11-18T12:44:15.632", "autor": "plan", "equipo": "siglent", "accion": "CH3 apagada", "detalle": null}
+{"hora": "2026-11-18T12:44:15.632", "autor": "plan", "equipo": "ensayo", "accion": "plan terminado", "detalle": null}
+{"hora": "2026-11-18T12:44:15.632", "autor": "plan", "equipo": "ensayo", "accion": "terminar ensayo", "detalle": "se sigue grabando 10 s"}
+{"hora": "2026-11-18T12:44:26.023", "autor": "plan", "equipo": "cdaq", "accion": "registro del cDAQ terminado", "detalle": {"fichero": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_1149_LED_Vf_frio_500_1000_y_barrido_reposo_120s_TSP_revestido\\cdaq.csv", "filas": 343094, "motivo": "fin del ensayo (Terminar)", "tdms": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_1149_LED_Vf_frio_500_1000_y_barrido_reposo_120s_TSP_revestido\\cdaq_tensiones.tdms", "conteo": {"muestras_termopares": 330982, "muestras_tensiones": 661967015, "tasa_termopares_S_s": 100.0, "tasa_tensiones_S_s": 200000.0, "muestras_de_tension_por_termopar": 2000, "retraso_entrega_al_empezar_ms": 59.21, "retraso_entrega_al_terminar_ms": 69.64, "cambio_ms": 10.43, "cuadra": false}}}
+{"hora": "2026-11-18T12:44:26.026", "autor": "panel (automático)", "equipo": "cdaq", "accion": "¡OJO! el conteo de muestras entre los dos módulos NO cuadra", "detalle": {"muestras_termopares": 330982, "muestras_tensiones": 661967015, "tasa_termopares_S_s": 100.0, "tasa_tensiones_S_s": 200000.0, "muestras_de_tension_por_termopar": 2000, "retraso_entrega_al_empezar_ms": 59.21, "retraso_entrega_al_terminar_ms": 69.64, "cambio_ms": 10.43, "cuadra": false}}
+{"hora": "2026-11-18T12:44:26.028", "autor": "plan", "equipo": "siglent", "accion": "registro de la Siglent terminado", "detalle": {"fichero": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_1149_LED_Vf_frio_500_1000_y_barrido_reposo_120s_TSP_revestido\\siglent.csv", "filas": 7347, "motivo": "fin del ensayo (Terminar)"}}
+{"hora": "2026-11-18T12:44:26.035", "autor": "plan", "equipo": "ensayo", "accion": "ensayo terminado", "detalle": {"ruta": "PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_1149_LED_Vf_frio_500_1000_y_barrido_reposo_120s_TSP_revestido", "motivo": "Terminar"}}
+{"hora": "2026-11-18T12:47:22.463", "autor": "panel (automático)", "equipo": "ensayo", "accion": "ensayo compactado sin pérdida", "detalle": {"carpeta": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_1149_LED_Vf_frio_500_1000_y_barrido_reposo_120s_TSP_revestido", "fecha": "2026-11-18T12:44:56", "antes_bytes": 2651745628, "despues_bytes": 185769832, "segundos": 145.6, "ficheros": {"cdaq_tensiones.tdms": "compactado y verificado (idéntico al original)"}, "estado": "compactado"}}
+{"hora": "2026-11-18T12:47:34.655", "autor": "panel (automático)", "equipo": "ensayo", "accion": "sincronía: el osciloscopio NO se ha podido alinear con el cDAQ", "detalle": {"osciloscopio_cdaq": "faltan osc.h5 o cdaq_tensiones.h5 (¿ensayo sin compactar o sin cDAQ?)", "carpeta": "C:\\Proyectos\\Osciloscopio\\PR00769-SMART RADIANT\\ensayos\\Caracterizacion_diodo_frio\\20261118_1149_LED_Vf_frio_500_1000_y_barrido_reposo_120s_TSP_revestido"}}
+{"hora": "2026-11-18T15:11:13.282", "autor": "panel (automático)", "equipo": "cdaq", "accion": "cDAQ error", "detalle": "DAQmx -200324: NI-DAQmx is unable to communicate with the device. Make sure the device is present in and accessible to the system, and is not currently being reset."}
+{"hora": "2026-11-18T15:11:23.294", "autor": "panel (automático)", "equipo": "cdaq", "accion": "cDAQ no_disponible", "detalle": "No aparece el NI 9213 (termopares) en el chasis cDAQ1"}
+{"hora": "2026-11-18T15:11:24.945", "autor": "panel (automático)", "equipo": "siglent", "accion": "Siglent sin comunicación", "detalle": "Sin comunicación más de 3 s (ConnectionError). NO se ha podido mandar apagar: revisa la fuente (no tiene vigilante propio)."}
+{"hora": "2026-11-18T15:11:54.804", "autor": "panel (automático)", "equipo": "siglent", "accion": "Siglent: comunicación recuperada", "detalle": "comunicación recuperada tras el corte: las salidas ya estaban apagadas (CH3 mandado apagar)"}
+{"hora": "2026-11-18T16:07:52.580", "autor": "panel (automático)", "equipo": "siglent", "accion": "Siglent sin comunicación", "detalle": "Sin comunicación más de 3 s (ConnectionError). NO se ha podido mandar apagar: revisa la fuente (no tiene vigilante propio)."}
+{"hora": "2026-11-18T16:16:50.178", "autor": "panel (cierre)", "equipo": "fuente", "accion": "desconectar", "detalle": null}
+{"hora": "2026-11-18T16:16:50.180", "autor": "panel (cierre)", "equipo": "osciloscopio", "accion": "modo manual", "detalle": "el panel (y Claude) no envían nada al osciloscopio hasta «Volver a modo panel»"}

@@ -1,0 +1,3 @@
+{"hora": "2026-12-12T09:52:13.467", "autor": "panel", "equipo": "osciloscopio", "accion": "sin respuesta al ping", "detalle": "no se reconecta hasta que su puerto SCPI acepte conexiones"}
+{"hora": "2026-12-12T23:40:58.509", "autor": "panel (cierre)", "equipo": "fuente", "accion": "desconectar", "detalle": null}
+{"hora": "2026-12-12T23:40:58.512", "autor": "panel (cierre)", "equipo": "osciloscopio", "accion": "modo manual", "detalle": "el panel (y Claude) no envían nada al osciloscopio hasta «Volver a modo panel»"}

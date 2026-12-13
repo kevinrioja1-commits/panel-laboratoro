@@ -1,0 +1,6 @@
+{"hora": "2026-11-27T12:04:08.998", "autor": "panel (automático)", "equipo": "cdaq", "accion": "cDAQ no_disponible", "detalle": "NI-DAQmx no ve ningún dispositivo (¿cDAQ-9178 conectado por USB y alimentado?)"}
+{"hora": "2026-11-27T12:50:53.178", "autor": "claude", "equipo": "panel", "accion": "cerrar panel (para reiniciarlo)", "detalle": null}
+{"hora": "2026-11-27T12:50:53.178", "autor": "panel (cierre)", "equipo": "fuente", "accion": "desconectar", "detalle": null}
+{"hora": "2026-11-27T12:50:53.178", "autor": "panel (cierre)", "equipo": "osciloscopio", "accion": "modo manual", "detalle": "el panel (y Claude) no envían nada al osciloscopio hasta «Volver a modo panel»"}
+{"hora": "2026-11-27T12:50:57.130", "autor": "panel (automático)", "equipo": "cdaq", "accion": "cDAQ no_disponible", "detalle": "NI-DAQmx no ve ningún dispositivo (¿cDAQ-9178 conectado por USB y alimentado?)"}
+{"hora": "2026-11-27T12:51:15.765", "autor": "panel", "equipo": "osciloscopio", "accion": "sin respuesta al ping", "detalle": "no se reconecta hasta que su puerto SCPI acepte conexiones"}
