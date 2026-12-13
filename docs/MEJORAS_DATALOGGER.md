@@ -158,6 +158,15 @@ Estas ideas no vienen del código: las propone Claude a partir de cómo funciona
 - Surgió al preguntar si el tiempo de guardado se tiene en cuenta (A9).
 - Estado: aceptada por Kevin el 13-dic-2026 como base de la idea 4. Es el primer paso. Preparada como D1.
 
+### Idea 7. MXO AI Connect como herramienta previa para validar comandos SCPI
+
+- Propone usar MXO AI Connect (servidor MCP gratuito de R&S, con la ayuda del MXO 3 dentro) como primera herramienta antes de probar a ciegas cualquier comando: consultar la ayuda, probar la orden suelta con aprobación una a una y mirar la pantalla. Ejemplo que Kevin recuerda sin resolver: apagar el osciloscopio por SCPI.
+- Criterio de Kevin (13-dic-2026): en pruebas, mejoras o validación de comandos, el osciloscopio pasa siempre por él antes de hacer ensayo y error. Hay que contemplarlo en serio y dejarlo como regla.
+- Origen: auditoría del 2-dic-2026 (Manu). Hoy solo se usa su búsqueda en la ayuda del MXO 3. Las otras funciones están sin usar por la norma de no conectarlo a la vez que el panel. Nada se ha probado: la auditoría fue solo de lectura.
+- Pistas que enlazan con el datalogger: exportar varios canales de una vez, hoy canal a canal (idea 4), y `EXPort:WAVeform:DATA?` frente a `CHANnel:DATA:VALues?`, aún sin probar en Roll.
+- Normas si se amplía su uso: panel en «Modo manual» y sin datalogger ni ensayo; `--scpi-idle-timeout` corto; aprobación en cada `scpi_write` y `scpi_query`; guardar `*SAV 99` y restaurar al terminar; usar señales sin datos de proyecto.
+- Estado: aceptada como regla de trabajo para validar comandos, pendiente de definir cómo se aplica y de la primera sesión de prueba. No es una mejora del datalogger en sí, sino de método.
+
 ---
 
 ## Parte C. Pendientes
