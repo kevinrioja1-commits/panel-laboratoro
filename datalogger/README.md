@@ -9,6 +9,10 @@ Herramienta: `datalogger.py` (uso: `python datalogger.py --help`). Lectura de re
 
 Para registros largos de señales lentas o medias. **No sirve para conmutaciones.**
 
+## Mejoras en estudio (13-dic-2026)
+
+Cómo funciona el empalme, el margen de la ventana, las ideas de mejora y su plan de pruebas están en `docs\MEJORAS_DATALOGGER.md`. La primera prueba, D1 (perfil del ciclo: cuánto tarda la lectura, el empalme y la escritura, y qué margen real hay), está en `pruebas_mejora.py` y registrada en `pruebas\pendientes.json` (id `datalogger_d1_perfil_ciclo`): `python pruebas\lanzar_pendientes.py --solo datalogger_d1_perfil_ciclo`. Mide `datalogger.py` sin modificarlo.
+
 ## Cambio 2026-11-10: `.parar` en uso y conversión desde el principio
 
 En el ensayo del LED (SMART RADIANT) no se pudo borrar `osc.h5.parar` (WinError 32, abierto por otro proceso) y esa excepción se saltó el cierre. Los datos quedaron completos, pero el fichero se quedó sin conversión a V y sin hora de inicio (después se reparó a mano; el original es `osc.h5.original_incompleto`).

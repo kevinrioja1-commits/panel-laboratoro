@@ -1262,6 +1262,26 @@
       "instrucciones": "Pasado al panel real el 10-dic-2026 desde el banco (commit 89b2388 + pagina): agrupado nuevo de bloques (incluye la ultima vuelta a medias, vueltas no_ultima), vista de lectura por tarjetas, texto propio en esperar y mantener, y la espera dice «o Siguiente». Probado solo con equipos simulados. Con la fuente EA real: (1) abrir en Ensayo > Programado un barrido de HDPOWER y ver que sale UN bloque de 11 vueltas; (2) correr un plan corto con un mantener y un esperar con texto: el texto debe salir en el mensaje en marcha y en los eventos de fuente.csv, y Siguiente debe saltar la espera. Volver atras: copias *.antes_20261210_bloques (plan.py, plan_bloques.py, servidor.py, static\\\\index.html, pruebas\\\\prueba_plan_bloques.py).",
       "estado": "pendiente",
       "historial": []
+    },
+    {
+      "id": "datalogger_d1_perfil_ciclo",
+      "tipo": "automatica",
+      "titulo": "Mejora del datalogger, D1: perfil del ciclo (lectura, empalme, escritura) y margen real con el MXO (1, 2 y 4 canales a 100 kSa/s y 1 MSa/s)",
+      "cambio": "13-dic-2026: primera prueba del plan de mejoras del datalogger (docs\\MEJORAS_DATALOGGER.md, ideas 4 y 6). Mide, sin modificar datalogger.py, cuanto tarda cada fase del ciclo y el margen ventana / ciclo maximo; tambien deja el residuo de avance del reloj del PC (idea 1). No valida nada: mide. Una configuracion JUSTA o INSEGURA sale como AVISO. Informe en pruebas\\informes\\datalogger_D1_<fecha>\\INFORME_D1.md. La version larga (600 s por configuracion, y con el PC cargado) se lanza a mano: python datalogger\\pruebas_mejora.py [--con-carga].",
+      "desde": "2026-12-13",
+      "necesita": [
+        "osc"
+      ],
+      "aprovecha": [],
+      "enciende_salida": false,
+      "montaje": "Una senal en cada canal a probar (vale la del compensador de sonda en C1, C2, C3 y C4; sin senal en un canal, ese empalme sale ambiguo y la medida no es representativa). El osciloscopio no se toca desde el panel mientras dura (unos 16 min). Si mxo34-102098.local no resuelve, lanzar a mano con --host <IP>.",
+      "comando": [
+        "..\\datalogger\\pruebas_mejora.py",
+        "--duracion",
+        "120"
+      ],
+      "estado": "pendiente",
+      "historial": []
     }
   ]
 }

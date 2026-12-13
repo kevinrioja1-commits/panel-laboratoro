@@ -15,3 +15,6 @@ pruebas/informes/
 docs/cdaq_descubrimiento_*
 # Descubrimiento de la Siglent (herramientas/siglent_descubrir.py): lleva el número de serie
 docs/siglent_descubrimiento_*
+
+# Parada de las pruebas de mejora del datalogger (datalogger/pruebas_mejora.py)
+datalogger/*.parar
